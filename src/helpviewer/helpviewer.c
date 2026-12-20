@@ -796,6 +796,28 @@ static void scroll_by(LONG dy, LONG dx)
 }
 
 /**
+ * @brief Let the HTML gadget scroll with a key (html.gadget 1.3).
+ *
+ * HTMLM_HandleKey knows the cursor keys (with Shift a page, with Ctrl to
+ * the edge), Page Up/Down, Home, End and the wheel codes. Versions before
+ * 1.3 return 0 for the unknown method; then the caller's own keys apply.
+ * The method informs the vertical scroller itself; the horizontal one is
+ * not connected (sync_hscroll()).
+ *
+ * @param code The raw key code (WMHI_RAWKEY).
+ * @return Non-zero if the gadget used the key.
+ */
+static int class_key(ULONG code)
+{
+    ULONG qual = 0;
+    GetAttr(WINDOW_Qualifier, hv.winobj, &qual);
+    if (!DoGadgetMethod((struct Gadget *)hv.html, hv.win, NULL, HTMLM_HandleKey, 0, code, qual))
+        return 0;
+    sync_hscroll();
+    return 1;
+}
+
+/**
  * @brief Scroll by a page.
  * @param dir 1 down, -1 up.
  */
@@ -1304,6 +1326,7 @@ static int handle_input(void)
             }
             break;
         case WMHI_RAWKEY:
+            if (class_key(result & WMHI_KEYMASK)) break;
             switch (result & WMHI_KEYMASK) {
             case 0x4C: scroll_by(-16, 0); break;    /* cursor up */
             case 0x4D: scroll_by(16, 0); break;     /* cursor down */

@@ -459,9 +459,10 @@ below the tree's root.
   (sample in `tests/data/guide_parser/`, ISO-8859-1).
 - `amiga-devkit/`: git submodule (pinned tag) with shared Amiga tools and AI
   guidelines; see `CLAUDE.md`. Do not edit files inside the submodule.
-- `external/html_gadget/`: git submodule (tag `v1.2`), html.gadget, for
-  the headers the HelpViewer is built with (the class itself is installed
-  separately). Do not edit it.
+- `external/html_gadget/`: git submodule (version 1.3, commit `f6e361b`,
+  not tagged yet), html.gadget, for the headers the HelpViewer is built
+  with (the class itself is installed separately; 1.2 is enough, the keys
+  of `HTMLM_HandleKey` need 1.3). Do not edit it.
 - `external/openurl/`: git submodule (tag `7.18`), for the headers of
   `openurl.library` (`developer/C/include`), with which the HelpViewer opens
   `http:` and `https:` links. The library is optional and opened at the
