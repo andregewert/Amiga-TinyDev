@@ -216,3 +216,16 @@ redrawn in parts by hand; licence in `fonts/Holstein/LICENSE`.
 Tamzen is [Tamzen](https://github.com/sunaku/tamzen-font) by Suraj N. Kurapati,
 a fork of Tamsyn by Scott Fial, with the missing ISO-8859-1 glyphs added;
 licence in `fonts/Tamzen/LICENSE`.
+
+## Author
+
+**André Gewert**  
+Elisenstraße 4  
+23554 Lübeck, Germany  
+[agewert@ubergeek.de](mailto:agewert@ubergeek.de) · [www.ubergeek.de](https://www.ubergeek.de)
+
+If you like this software and want to say thank you or support me, please send a postcard
+to the address above.
+
+Most of the code was written with [Claude Code](https://claude.com/claude-code) (Anthropic).
+Concept, decisions and tests on the Amiga: André Gewert.
