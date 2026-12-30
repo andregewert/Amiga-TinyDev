@@ -21,9 +21,94 @@ erweiterte Funktionen wie etwa eine Erkennung von Symboldefinitionen,
 die (einfache) Erkennung von Fehlern im Quelltext, eine Autovervollständigung
 im Editor und das Springen zu Definitionen oder eingebundenen Dateien.</p>
 <p>Für die Analyse-Funktionen kommt mit Scout ein Commodity zum Einsatz.
-Diese wird von TinyDev bei Bedarf automatisch gestartet. Es muss also
+Dieses wird von TinyDev bei Bedarf automatisch gestartet. Es muss also
 nicht in das Verzeichnis <code>WBStartup</code> kopiert werden (ein automatischer
 Start beim Laden der Workbench wäre in den seltensten Fällen sinnvoll).</p>
+<p>Die Analyse kann unter <em>Einstellungen / Erweitert</em> abgeschaltet werden.
+Ihren aktuellen Zustand zeigt das Ampelsymbol in der
+<a href="02-edit.html">Statuszeile</a>.</p>
+<h2 id="unterstützte-sprachen">Unterstützte Sprachen</h2>
+<ul>
+<li>C</li>
+<li>Assembler (68k, Motorola-Syntax)</li>
+<li>AmigaE</li>
+<li>Free Pascal</li>
+<li>ACE BASIC</li>
+<li>ARexx</li>
+<li>AmigaDOS-Skripte</li>
+<li>Makefiles</li>
+<li>HTML und XML</li>
+<li>Markdown</li>
+<li>AmigaGuide</li>
+<li>JSON</li>
+</ul>
+<p>Weitere Sprachen lassen sich über
+<a href="07-extending-tinydev.html">eigene Parser</a> hinzufügen.</p>
+<h2 id="syntax-hervorhebung">Syntax-Hervorhebung</h2>
+<p>Kommentare, Zeichenketten und Schlüsselwörter werden sofort beim Tippen
+eingefärbt. Namen von Typen, Funktionen, Makros und Variablen
+folgen nach einer kurzen Tipp-Pause, weil Scout den Quelltext dafür erst
+analysieren muss. Die Farben werden unter <em>Einstellungen / Farben</em>
+festgelegt.</p>
+<h2 id="symbolliste">Symbolliste</h2>
+<p>Das Fenster <em>Ansicht / Symbolliste</em> zeigt die gefundenen Definitionen der
+aktuellen Datei oder des gesamten Projektes, also zum Beispiel Funktionen,
+Strukturen und Makros oder bei Markdown- und HTML-Dateien die Überschriften.
+Die Liste kann nach Namen und Art gefiltert werden. <em>Gehe zu</em> springt zur
+jeweiligen Stelle im Quelltext.</p>
+<h2 id="problemliste">Problemliste</h2>
+<p>Das Fenster <em>Ansicht / Problemliste</em> führt die Stellen auf, an denen ein
+Parser einen Fehler vermutet. Im Editor sind sie zusätzlich im linken Rand
+markiert.</p>
+<p>Die Parser ersetzen keinen Compiler: Sie prüfen den Quelltext nur
+oberflächlich und finden längst nicht jeden Fehler. In seltenen Fällen
+melden sie auch ein Problem, wo keines ist.</p>
+<h2 id="navigation">Navigation</h2>
+<ul>
+<li><em>Gehe zu Definition</em> (Amiga+T) springt zur Definition des Namens unter dem
+Cursor. Gibt es mehrere Definitionen, führt jeder weitere Aufruf zur
+nächsten.</li>
+<li><em>Eingebundene Datei öffnen</em> (Amiga+H) öffnet die Datei, die in der
+aktuellen Zeile eingebunden oder verlinkt ist.</li>
+<li><em>Zurückspringen</em> (Amiga+U) kehrt an die vorherige Stelle zurück, auch über
+Dateigrenzen hinweg.</li>
+</ul>
+<p>Damit auch Definitionen aus den System-Includes gefunden werden, müssen die
+entsprechenden Verzeichnisse in den
+<a href="03-projects.html">Projekteinstellungen</a> hinterlegt sein.</p>
+<h2 id="vervollständigung">Vervollständigung</h2>
+<p><em>Vervollständigen</em> (Amiga+L) öffnet am Cursor eine Liste passender Namen.
+Sie enthält lokale Variablen, Symbole der Datei und des Projektes,
+Schlüsselwörter sowie weitere Wörter aus dem aktuellen Dokument.</p>
+<table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cursor hoch, Cursor runter</td>
+<td>Eintrag auswählen</td>
+</tr>
+<tr>
+<td>Return, Tab</td>
+<td>Eintrag übernehmen</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Liste schließen</td>
+</tr>
+<tr>
+<td>Weitertippen, Backspace</td>
+<td>Auswahl eingrenzen oder erweitern</td>
+</tr>
+</tbody>
+</table>
+<p>Unter der Liste steht die vollständige Deklaration des gewählten Eintrags.
+Eine kontextabhängige Auswahl, zum Beispiel nur die Felder einer Struktur
+nach <code>-&gt;</code>, gibt es nicht.</p>
 
 
 <br>

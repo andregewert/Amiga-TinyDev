@@ -1,31 +1,28 @@
 # Einstellungsdateien
 
-## Bookmarks file: `bookmarks.json`
+TinyDev speichert seine Daten in Textdateien im JSON-Format (ISO-8859-1). Sie
+können auch von Hand bearbeitet werden. Unbekannte Einträge bleiben beim
+Speichern erhalten. Eine Datei, die sich nicht lesen lässt, wird nicht
+überschrieben.
 
-The bookmarks of a project are kept in `.tinydev/bookmarks.json` in the
-project directory, a file you may edit by hand (JSON, ISO-8859-1; `line`
-counts from 1, `text` finds the line again after changes outside TinyDev):
+## Globale Einstellungen: `TinyDev.json`
 
-    {
-      "version": 1,
-      "bookmarks": [
-        { "file": "src/ui.c", "line": 99, "text": "void tree_handle_event(EditorApp *app)" }
-      ]
-    }
+Diese Datei liegt im Programmverzeichnis von TinyDev und enthält alles, was im
+Einstellungsfenster festgelegt wird. Wird sie gelöscht, startet TinyDev mit den
+Standardwerten.
+
+|Bereich|Inhalt|
+|---|---|
+|`settings`|Fenster, Ansicht, Farben, Symbolleiste, Projektvorgaben, Scout und Git|
+|`filetypes`|Tab-Breite, Einrückung und weitere Werte je Dateityp|
+
+Zugangsdaten für Git stehen nicht in dieser Datei, siehe
+[Git-Integration](../05-git.md).
 
 ## Projekteinstellungen: `project.json`
 
-The project settings are kept in `.tinydev/project.json` in the project
-directory, a file you may edit by hand and keep with the project (JSON,
-ISO-8859-1). `name` is the project's name, shown by the icon of the
-iconified TinyDev (otherwise the directory's name). Each action has a list of commands; `command` is a Shell
-command line or a list of lines run as a script, `name` and `dir` (relative
-to the project) are optional, `default` marks the command the action runs.
-`include` lists drawers with headers (relative to the project or absolute,
-e.g. the NDK's) that TinyDev-Scout indexes for Go to Definition and
-completion. `{file}`, `{base}` (without extension) and `{project}` are
-replaced with the active document and the project directory, `{tinydev}` with
-TinyDev's drawer (`"{tinydev}mdtohtml" ...`, as it is not on the command path):
+Die Einstellungen eines Projektes stehen in dessen Verzeichnis unter
+`.tinydev/project.json`. Die Datei kann mit dem Projekt weitergegeben werden:
 
     {
       "version": 1,
@@ -35,5 +32,40 @@ TinyDev's drawer (`"{tinydev}mdtohtml" ...`, as it is not on the command path):
         { "name": "Clean", "command": ["Delete build ALL QUIET", "Delete bin/TinyDev QUIET"] }
       ],
       "run": [ { "command": "TinyDev", "dir": "bin" } ],
-      "debug": []
+      "debug": [],
+      "include": [ "include", "NDK:Include_H" ],
+      "languages": { "s/Startup-Sequence": "amigados" }
     }
+
+|Schlüssel|Bedeutung|
+|---|---|
+|`name`|Name des Projektes; ohne Angabe gilt der Name des Verzeichnisses|
+|`build`, `run`, `debug`|Befehle für Erstellen, Ausführen und Debuggen|
+|`include`|Include-Verzeichnisse, relativ zum Projekt oder absolut|
+|`languages`|Von Hand gewählte Dateitypen; ein leerer Wert steht für einfachen Text|
+
+Jeder Befehl kann folgende Angaben enthalten:
+
+|Schlüssel|Bedeutung|
+|---|---|
+|`command`|Befehlszeile oder eine Liste von Zeilen, die als Skript ausgeführt werden|
+|`name`|Angezeigter Name (optional)|
+|`dir`|Verzeichnis, in dem der Befehl läuft, relativ zum Projekt (optional)|
+|`default`|`true` markiert den Standardbefehl; ohne Markierung gilt der erste|
+
+Die möglichen Platzhalter wie `{file}` sind unter
+[Projektverwaltung](../03-projects.md) beschrieben.
+
+## Lesezeichen: `bookmarks.json`
+
+Die Lesezeichen eines Projektes stehen in `.tinydev/bookmarks.json`:
+
+    {
+      "version": 1,
+      "bookmarks": [
+        { "file": "src/ui.c", "line": 99, "text": "void tree_handle_event(EditorApp *app)" }
+      ]
+    }
+
+Die Zeilen zählen ab 1. Anhand von `text` findet TinyDev die Zeile auch dann
+wieder, wenn die Datei außerhalb von TinyDev verändert wurde.

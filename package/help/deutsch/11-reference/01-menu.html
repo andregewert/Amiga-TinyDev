@@ -16,7 +16,431 @@
 <hr>
 
 <h1 id="anwendungsmenü">Anwendungsmenü</h1>
-<p>...</p>
+<h2 id="projekt">Projekt</h2>
+<table>
+<thead>
+<tr>
+<th>Menüpunkt</th>
+<th>Kürzel</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neue Datei</td>
+<td>Amiga+N</td>
+<td>Legt ein leeres Dokument an</td>
+</tr>
+<tr>
+<td>Neue Datei aus Vorlage...</td>
+<td></td>
+<td>Erstellt Dateien aus einer Dateivorlage</td>
+</tr>
+<tr>
+<td>Datei öffnen...</td>
+<td>Amiga+O</td>
+<td>Öffnet eine Datei</td>
+</tr>
+<tr>
+<td>Projekt öffnen...</td>
+<td></td>
+<td>Öffnet ein Verzeichnis als Projekt</td>
+</tr>
+<tr>
+<td>Neues Projekt...</td>
+<td></td>
+<td>Legt ein Projekt aus einer Vorlage an</td>
+</tr>
+<tr>
+<td>Verzeichnisbaum</td>
+<td></td>
+<td>Untermenü, siehe unten</td>
+</tr>
+<tr>
+<td>Datei speichern</td>
+<td>Amiga+S</td>
+<td>Speichert das aktuelle Dokument</td>
+</tr>
+<tr>
+<td>Datei speichern als...</td>
+<td></td>
+<td>Speichert unter einem anderen Namen</td>
+</tr>
+<tr>
+<td>Datei schließen</td>
+<td>Amiga+W</td>
+<td>Schließt das aktuelle Dokument</td>
+</tr>
+<tr>
+<td>Alle Dateien schließen</td>
+<td></td>
+<td>Schließt alle Dokumente</td>
+</tr>
+<tr>
+<td>Projekt schließen</td>
+<td></td>
+<td>Schließt das Projekt</td>
+</tr>
+<tr>
+<td>Neue Shell</td>
+<td></td>
+<td>Öffnet eine Shell im Projektverzeichnis</td>
+</tr>
+<tr>
+<td>Projekteinstellungen...</td>
+<td></td>
+<td>Befehle, Include-Verzeichnisse und Git-Adresse des Projektes</td>
+</tr>
+<tr>
+<td>Einstellungen...</td>
+<td>Amiga+,</td>
+<td>Einstellungen von TinyDev</td>
+</tr>
+<tr>
+<td>Hilfe...</td>
+<td></td>
+<td>Öffnet diese Hilfe</td>
+</tr>
+<tr>
+<td>Über...</td>
+<td>Amiga+?</td>
+<td>Version und Copyright</td>
+</tr>
+<tr>
+<td>Ikonifizieren</td>
+<td>Amiga+I</td>
+<td>Legt TinyDev als Icon auf der Workbench ab</td>
+</tr>
+<tr>
+<td>Beenden</td>
+<td>Amiga+Q</td>
+<td>Beendet TinyDev</td>
+</tr>
+</tbody>
+</table>
+<p>Das Untermenü <em>Verzeichnisbaum</em> bezieht sich auf den Eintrag, der im
+Verzeichnisbaum ausgewählt ist:</p>
+<table>
+<thead>
+<tr>
+<th>Menüpunkt</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neue Datei aus Vorlage...</td>
+<td>Erstellt Dateien aus einer Dateivorlage</td>
+</tr>
+<tr>
+<td>Neue Datei...</td>
+<td>Legt eine leere Datei an</td>
+</tr>
+<tr>
+<td>Neue Schublade...</td>
+<td>Legt ein Verzeichnis an</td>
+</tr>
+<tr>
+<td>Umbenennen...</td>
+<td>Benennt den Eintrag um</td>
+</tr>
+<tr>
+<td>Löschen...</td>
+<td>Löscht den Eintrag nach einer Rückfrage</td>
+</tr>
+<tr>
+<td>Aktualisieren</td>
+<td>Liest den Baum neu ein</td>
+</tr>
+<tr>
+<td>Info-Dateien ausblenden</td>
+<td>Blendet <code>.info</code>-Dateien aus oder ein</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bearbeiten">Bearbeiten</h2>
+<table>
+<thead>
+<tr>
+<th>Menüpunkt</th>
+<th>Kürzel</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rückgängig</td>
+<td>Amiga+Z</td>
+<td>Nimmt die letzte Änderung zurück</td>
+</tr>
+<tr>
+<td>Wiederherstellen</td>
+<td>Amiga+Y</td>
+<td>Stellt eine zurückgenommene Änderung wieder her</td>
+</tr>
+<tr>
+<td>Ausschneiden</td>
+<td>Amiga+X</td>
+<td>Verschiebt die Auswahl in die Zwischenablage</td>
+</tr>
+<tr>
+<td>Kopieren</td>
+<td>Amiga+C</td>
+<td>Kopiert die Auswahl in die Zwischenablage</td>
+</tr>
+<tr>
+<td>Einfügen</td>
+<td>Amiga+V</td>
+<td>Fügt den Inhalt der Zwischenablage ein</td>
+</tr>
+<tr>
+<td>Alles auswählen</td>
+<td>Amiga+A</td>
+<td>Markiert den gesamten Text</td>
+</tr>
+<tr>
+<td>Rechteckige Auswahl</td>
+<td></td>
+<td>Schaltet zwischen zeilenweiser und rechteckiger Auswahl um</td>
+</tr>
+<tr>
+<td>Zeilen kommentieren</td>
+<td>Amiga+P</td>
+<td>Kommentiert Zeilen oder entfernt den Kommentar</td>
+</tr>
+<tr>
+<td>Suchen...</td>
+<td>Amiga+F</td>
+<td>Öffnet das Fenster zum Suchen und Ersetzen</td>
+</tr>
+<tr>
+<td>Weitersuchen</td>
+<td>Amiga+G</td>
+<td>Springt zum nächsten Treffer</td>
+</tr>
+<tr>
+<td>Gehe zu Zeile...</td>
+<td>Amiga+M</td>
+<td>Springt zu einer Zeile, z. B. <code>12</code> oder <code>12:5</code> mit Spalte</td>
+</tr>
+<tr>
+<td>Gehe zu Definition</td>
+<td>Amiga+T</td>
+<td>Springt zur Definition des Namens am Cursor</td>
+</tr>
+<tr>
+<td>Eingebundene Datei öffnen</td>
+<td>Amiga+H</td>
+<td>Öffnet das Include oder den Link der Zeile</td>
+</tr>
+<tr>
+<td>Zurückspringen</td>
+<td>Amiga+U</td>
+<td>Kehrt zur vorherigen Stelle zurück</td>
+</tr>
+<tr>
+<td>Vervollständigen</td>
+<td>Amiga+L</td>
+<td>Schlägt Namen für das angefangene Wort vor</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dateityp">Dateityp</h2>
+<table>
+<thead>
+<tr>
+<th>Menüpunkt</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Automatisch</td>
+<td>TinyDev bestimmt den Dateityp selbst</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>Behandelt die Datei als einfachen Text</td>
+</tr>
+<tr>
+<td>(Sprachen)</td>
+<td>Legt eine der von Scout unterstützten Sprachen fest</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lesezeichen">Lesezeichen</h2>
+<table>
+<thead>
+<tr>
+<th>Menüpunkt</th>
+<th>Kürzel</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lesezeichen setzen/entfernen</td>
+<td>Amiga+B</td>
+<td>Schaltet das Lesezeichen der aktuellen Zeile um</td>
+</tr>
+<tr>
+<td>Nächstes Lesezeichen</td>
+<td>Amiga+J</td>
+<td>Springt vorwärts</td>
+</tr>
+<tr>
+<td>Vorheriges Lesezeichen</td>
+<td>Amiga+K</td>
+<td>Springt rückwärts</td>
+</tr>
+<tr>
+<td>Alle in dieser Datei entfernen</td>
+<td></td>
+<td>Löscht alle Lesezeichen des Dokumentes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="erstellen">Erstellen</h2>
+<table>
+<thead>
+<tr>
+<th>Menüpunkt</th>
+<th>Kürzel</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Projekt erstellen</td>
+<td>Amiga+E</td>
+<td>Speichert geänderte Dokumente und startet den Standardbefehl für <em>Erstellen</em></td>
+</tr>
+<tr>
+<td>Ausführen</td>
+<td>Amiga+R</td>
+<td>Startet den Standardbefehl für <em>Ausführen</em></td>
+</tr>
+<tr>
+<td>Debuggen</td>
+<td>Amiga+D</td>
+<td>Startet den Standardbefehl für <em>Debuggen</em></td>
+</tr>
+<tr>
+<td>Erstellen abbrechen</td>
+<td></td>
+<td>Bricht einen laufenden Vorgang ab</td>
+</tr>
+<tr>
+<td>Erstellen-Befehl, Ausführen-Befehl, Debuggen-Befehl</td>
+<td></td>
+<td>Wählt den Standardbefehl der jeweiligen Aktion</td>
+</tr>
+</tbody>
+</table>
+<h2 id="git">Git</h2>
+<p>Dieses Menü ist nur sichtbar, wenn die
+<a href="../05-git.html">Git-Integration</a> eingeschaltet ist.</p>
+<table>
+<thead>
+<tr>
+<th>Menüpunkt</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Commit...</td>
+<td>Dateien auswählen und committen</td>
+</tr>
+<tr>
+<td>Änderungen der Datei zeigen...</td>
+<td>Unterschiede des Dokumentes zum letzten Commit</td>
+</tr>
+<tr>
+<td>Konflikte lösen...</td>
+<td>Dateien mit Konflikten bearbeiten</td>
+</tr>
+<tr>
+<td>Zweige...</td>
+<td>Zweige anlegen, wechseln, löschen und mergen</td>
+</tr>
+<tr>
+<td>Verlauf...</td>
+<td>Commits anzeigen, Tags setzen und löschen</td>
+</tr>
+<tr>
+<td>Fetch</td>
+<td>Neue Commits vom Server laden</td>
+</tr>
+<tr>
+<td>Pull</td>
+<td>Neue Commits laden und übernehmen</td>
+</tr>
+<tr>
+<td>Push</td>
+<td>Eigene Commits zum Server übertragen</td>
+</tr>
+<tr>
+<td>Status aktualisieren</td>
+<td>Dateistatus neu einlesen</td>
+</tr>
+<tr>
+<td>Repository anlegen...</td>
+<td>Projekt als Git-Repository initialisieren</td>
+</tr>
+<tr>
+<td>Repository klonen...</td>
+<td>Repository von einem Server laden</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ansicht">Ansicht</h2>
+<table>
+<thead>
+<tr>
+<th>Menüpunkt</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verzeichnisbaum</td>
+<td>Blendet den Verzeichnisbaum ein oder aus</td>
+</tr>
+<tr>
+<td>Zeilennummern</td>
+<td>Blendet die Zeilennummern ein oder aus</td>
+</tr>
+<tr>
+<td>Minimap</td>
+<td>Blendet die Minimap ein oder aus</td>
+</tr>
+<tr>
+<td>Lesezeichen</td>
+<td>Öffnet oder schließt die Lesezeichen-Liste</td>
+</tr>
+<tr>
+<td>Symbolliste</td>
+<td>Öffnet oder schließt die Symbolliste</td>
+</tr>
+<tr>
+<td>Problemliste</td>
+<td>Öffnet oder schließt die Problemliste</td>
+</tr>
+<tr>
+<td>Ausgabefenster</td>
+<td>Öffnet oder schließt das Ausgabefenster</td>
+</tr>
+<tr>
+<td>Werkzeugfenster fixieren</td>
+<td>Speichert die Anordnung der Werkzeugfenster</td>
+</tr>
+<tr>
+<td>Werkzeugfenster freigeben</td>
+<td>Stellt die Standardanordnung wieder her</td>
+</tr>
+</tbody>
+</table>
 
 
 <br>

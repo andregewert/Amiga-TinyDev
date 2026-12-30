@@ -16,29 +16,37 @@
 <hr>
 
 <h1 id="einstellungsdateien">Einstellungsdateien</h1>
-<h2 id="bookmarks-file-bookmarksjson">Bookmarks file: <code>bookmarks.json</code></h2>
-<p>The bookmarks of a project are kept in <code>.tinydev/bookmarks.json</code> in the
-project directory, a file you may edit by hand (JSON, ISO-8859-1; <code>line</code>
-counts from 1, <code>text</code> finds the line again after changes outside TinyDev):</p>
-<pre><code>{
-  &quot;version&quot;: 1,
-  &quot;bookmarks&quot;: [
-    { &quot;file&quot;: &quot;src/ui.c&quot;, &quot;line&quot;: 99, &quot;text&quot;: &quot;void tree_handle_event(EditorApp *app)&quot; }
-  ]
-}
-</code></pre>
+<p>TinyDev speichert seine Daten in Textdateien im JSON-Format (ISO-8859-1). Sie
+können auch von Hand bearbeitet werden. Unbekannte Einträge bleiben beim
+Speichern erhalten. Eine Datei, die sich nicht lesen lässt, wird nicht
+überschrieben.</p>
+<h2 id="globale-einstellungen-tinydevjson">Globale Einstellungen: <code>TinyDev.json</code></h2>
+<p>Diese Datei liegt im Programmverzeichnis von TinyDev und enthält alles, was im
+Einstellungsfenster festgelegt wird. Wird sie gelöscht, startet TinyDev mit den
+Standardwerten.</p>
+<table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>settings</code></td>
+<td>Fenster, Ansicht, Farben, Symbolleiste, Projektvorgaben, Scout und Git</td>
+</tr>
+<tr>
+<td><code>filetypes</code></td>
+<td>Tab-Breite, Einrückung und weitere Werte je Dateityp</td>
+</tr>
+</tbody>
+</table>
+<p>Zugangsdaten für Git stehen nicht in dieser Datei, siehe
+<a href="../05-git.html">Git-Integration</a>.</p>
 <h2 id="projekteinstellungen-projectjson">Projekteinstellungen: <code>project.json</code></h2>
-<p>The project settings are kept in <code>.tinydev/project.json</code> in the project
-directory, a file you may edit by hand and keep with the project (JSON,
-ISO-8859-1). <code>name</code> is the project&#x27;s name, shown by the icon of the
-iconified TinyDev (otherwise the directory&#x27;s name). Each action has a list of commands; <code>command</code> is a Shell
-command line or a list of lines run as a script, <code>name</code> and <code>dir</code> (relative
-to the project) are optional, <code>default</code> marks the command the action runs.
-<code>include</code> lists drawers with headers (relative to the project or absolute,
-e.g. the NDK&#x27;s) that TinyDev-Scout indexes for Go to Definition and
-completion. <code>{file}</code>, <code>{base}</code> (without extension) and <code>{project}</code> are
-replaced with the active document and the project directory, <code>{tinydev}</code> with
-TinyDev&#x27;s drawer (<code>&quot;{tinydev}mdtohtml&quot; ...</code>, as it is not on the command path):</p>
+<p>Die Einstellungen eines Projektes stehen in dessen Verzeichnis unter
+<code>.tinydev/project.json</code>. Die Datei kann mit dem Projekt weitergegeben werden:</p>
 <pre><code>{
   &quot;version&quot;: 1,
   &quot;name&quot;: &quot;TinyDev&quot;,
@@ -47,9 +55,77 @@ TinyDev&#x27;s drawer (<code>&quot;{tinydev}mdtohtml&quot; ...</code>, as it is 
     { &quot;name&quot;: &quot;Clean&quot;, &quot;command&quot;: [&quot;Delete build ALL QUIET&quot;, &quot;Delete bin/TinyDev QUIET&quot;] }
   ],
   &quot;run&quot;: [ { &quot;command&quot;: &quot;TinyDev&quot;, &quot;dir&quot;: &quot;bin&quot; } ],
-  &quot;debug&quot;: []
+  &quot;debug&quot;: [],
+  &quot;include&quot;: [ &quot;include&quot;, &quot;NDK:Include_H&quot; ],
+  &quot;languages&quot;: { &quot;s/Startup-Sequence&quot;: &quot;amigados&quot; }
 }
 </code></pre>
+<table>
+<thead>
+<tr>
+<th>Schlüssel</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Name des Projektes; ohne Angabe gilt der Name des Verzeichnisses</td>
+</tr>
+<tr>
+<td><code>build</code>, <code>run</code>, <code>debug</code></td>
+<td>Befehle für Erstellen, Ausführen und Debuggen</td>
+</tr>
+<tr>
+<td><code>include</code></td>
+<td>Include-Verzeichnisse, relativ zum Projekt oder absolut</td>
+</tr>
+<tr>
+<td><code>languages</code></td>
+<td>Von Hand gewählte Dateitypen; ein leerer Wert steht für einfachen Text</td>
+</tr>
+</tbody>
+</table>
+<p>Jeder Befehl kann folgende Angaben enthalten:</p>
+<table>
+<thead>
+<tr>
+<th>Schlüssel</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>command</code></td>
+<td>Befehlszeile oder eine Liste von Zeilen, die als Skript ausgeführt werden</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Angezeigter Name (optional)</td>
+</tr>
+<tr>
+<td><code>dir</code></td>
+<td>Verzeichnis, in dem der Befehl läuft, relativ zum Projekt (optional)</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td><code>true</code> markiert den Standardbefehl; ohne Markierung gilt der erste</td>
+</tr>
+</tbody>
+</table>
+<p>Die möglichen Platzhalter wie <code>{file}</code> sind unter
+<a href="../03-projects.html">Projektverwaltung</a> beschrieben.</p>
+<h2 id="lesezeichen-bookmarksjson">Lesezeichen: <code>bookmarks.json</code></h2>
+<p>Die Lesezeichen eines Projektes stehen in <code>.tinydev/bookmarks.json</code>:</p>
+<pre><code>{
+  &quot;version&quot;: 1,
+  &quot;bookmarks&quot;: [
+    { &quot;file&quot;: &quot;src/ui.c&quot;, &quot;line&quot;: 99, &quot;text&quot;: &quot;void tree_handle_event(EditorApp *app)&quot; }
+  ]
+}
+</code></pre>
+<p>Die Zeilen zählen ab 1. Anhand von <code>text</code> findet TinyDev die Zeile auch dann
+wieder, wenn die Datei außerhalb von TinyDev verändert wurde.</p>
 
 
 <br>

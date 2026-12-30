@@ -16,6 +16,34 @@
 <hr>
 
 <h1 id="sonstige-funktionen">Sonstige Funktionen</h1>
+<h2 id="werkzeugfenster">Werkzeugfenster</h2>
+<p>Lesezeichen, Symbolliste, Problemliste und Ausgabefenster sind eigenständige
+Fenster, die über das Menü <em>Ansicht</em> ein- und ausgeblendet werden und neben
+dem Hauptfenster geöffnet bleiben können.</p>
+<p>Während einer Sitzung merkt sich TinyDev Größe und Position dieser Fenster.
+Dauerhaft gespeichert wird die Anordnung erst mit
+<em>Ansicht / Werkzeugfenster fixieren</em>. <em>Werkzeugfenster freigeben</em> stellt
+die Standardwerte wieder her.</p>
+<h2 id="minimap">Minimap</h2>
+<p>Die Minimap (<em>Ansicht / Minimap</em>) zeigt neben dem Editor eine verkleinerte
+Darstellung des gesamten Textes. Der sichtbare Ausschnitt ist hervorgehoben.
+Durch Klicken oder Ziehen lässt sich schnell an eine andere Stelle springen.</p>
+<h2 id="neue-shell">Neue Shell</h2>
+<p><em>Projekt / Neue Shell</em> öffnet ein Shell-Fenster, dessen aktuelles Verzeichnis
+das Projektverzeichnis ist. Welche Konsole dafür verwendet
+wird, kann unter <em>Einstellungen / Erweitert</em> festgelegt werden.</p>
+<h2 id="letztes-projekt-öffnen">Letztes Projekt öffnen</h2>
+<p>Auf Wunsch öffnet TinyDev beim Start das zuletzt verwendete Projekt. Die
+Option <em>Letztes Projekt</em> befindet sich unter <em>Einstellungen / Allgemein</em>.
+Sie wirkt nur, wenn TinyDev ohne Dateien gestartet wird.</p>
+<h2 id="mitgelieferte-schriften">Mitgelieferte Schriften</h2>
+<p>Der Editor verwendet immer die Standardschrift des Bildschirms. TinyDev
+bringt mit <em>Holstein</em> (16 und 17 Pixel) und <em>Tamzen</em> (15 und 16 Pixel) zwei
+Bitmap-Schriften mit fester Zeichenbreite mit, die sich für Quelltexte gut
+eignen. Der Installer kopiert sie auf Wunsch nach <code>FONTS:</code>. Eingestellt
+werden sie im Voreinsteller <em>Font</em> von AmigaOS.</p>
+<p>Für das Ausgabefenster lässt sich unter <em>Einstellungen / Erweitert</em> eine
+eigene Schrift wählen.</p>
 <h2 id="hilfeseiten">Hilfeseiten</h2>
 <p>Die Hilfeseiten werden mit einem kleinen HTML-Anzeigeprogramm
 dargestellt, das neben dem eigentlichen Inhalt eine Spalte mit
@@ -43,13 +71,13 @@ Ergebnisse liefern.</p>
 <tbody>
 <tr>
 <td>TTF</td>
-<td></td>
-<td>Schaltet den Truetype-Renderer ein oder aus</td>
+<td>aus</td>
+<td>Schaltet den Truetype-Renderer ein; benötigt <code>htmlttf.gadget</code></td>
 </tr>
 <tr>
 <td>FONTSET</td>
 <td>Vera</td>
-<td>Die zu verwendende Schriftartfamilie, wenn der Truetype-Render aktiv ist.</td>
+<td>Die zu verwendende Schriftartfamilie, wenn der Truetype-Renderer aktiv ist.</td>
 </tr>
 <tr>
 <td>SIZE</td>
@@ -58,6 +86,9 @@ Ergebnisse liefern.</p>
 </tr>
 </tbody>
 </table>
+<p>Tooltypes in runden Klammern sind abgeschaltet: Um Truetype zu aktivieren,
+wird also aus <code>(TTF)</code> der Eintrag <code>TTF</code>. Alle Optionen beschreibt die Seite
+<a href="10-components/01-helpviewer.html">HelpViewer</a>.</p>
 
 
 <br>

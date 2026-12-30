@@ -38,6 +38,97 @@ damit noch als experimentell zu betrachten.</p>
 schneller Amiga und eine möglichst schnelle Festplatte
 benötigt. Alleine das Executable von am-git ist immerhin
 fast 5 MB groß!</p>
+<h2 id="einrichtung">Einrichtung</h2>
+<p>Unter <em>Einstellungen / Git</em> wird die Integration eingeschaltet. Danach steht
+das Menü <em>Git</em> zur Verfügung. Auf derselben Seite befinden sich folgende
+Angaben:</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Befehl</td>
+<td>Pfad zu am-git; ohne Pfad wird es im Suchpfad gesucht</td>
+</tr>
+<tr>
+<td>Name, E-Mail-Adresse</td>
+<td>Werden als Autor in Commits eingetragen</td>
+</tr>
+<tr>
+<td>Benutzername, Passwort oder Token</td>
+<td>Zugangsdaten für den Server</td>
+</tr>
+<tr>
+<td>ssh-Client</td>
+<td>Externes Programm für Verbindungen über ssh</td>
+</tr>
+<tr>
+<td>Zugänge pro Server</td>
+<td>Unterschiedliche Zugangsdaten für mehrere Server</td>
+</tr>
+</tbody>
+</table>
+<p>Für Adressen mit <code>https</code> wird AmiSSL benötigt.</p>
+<p>Identität und Zugangsdaten speichert TinyDev nicht in seinen eigenen
+Einstellungen, sondern in den Umgebungsvariablen von am-git (<code>AM_GIT_...</code>).
+Sie gelten damit auch in der Shell. <strong>Achtung:</strong> Passwörter und Tokens liegen
+dort unverschlüsselt in <code>ENV:</code> und <code>ENVARC:</code>. Ein Token mit eingeschränkten
+Rechten ist deshalb einem Passwort vorzuziehen.</p>
+<p>Bei ssh muss die Verbindung zu einem neuen Server einmal in der Shell
+hergestellt werden, um die Rückfrage nach der Vertrauenswürdigkeit zu
+beantworten. Aus TinyDev heraus ist das nicht möglich.</p>
+<h2 id="ein-repository-anlegen-oder-klonen">Ein Repository anlegen oder klonen</h2>
+<p>Ein neues Projekt kann bereits beim Anlegen als Repository initialisiert
+werden. Für ein vorhandenes Projekt erledigt dies
+<em>Git / Repository anlegen...</em>.</p>
+<p><em>Git / Repository klonen...</em> lädt ein Repository von einem Server in ein neues
+Verzeichnis und öffnet es anschließend als Projekt.</p>
+<h2 id="dateistatus">Dateistatus</h2>
+<p>Neue, vorgemerkte und geänderte Dateien sowie Dateien mit Konflikten werden im
+Verzeichnisbaum farbig dargestellt. Die Farben lassen sich unter
+<em>Einstellungen / Farben</em> ändern. Der aktuelle Zweig steht in der
+Statuszeile. Nach Änderungen außerhalb von TinyDev hilft bei Bedarf
+<em>Git / Status aktualisieren</em>.</p>
+<h2 id="Änderungen-committen">Änderungen committen</h2>
+<p>Das Fenster <em>Git / Commit...</em> listet alle geänderten Dateien auf. Ausgewählte
+Dateien werden Teil des Commits. <em>Änderungen zeigen...</em> stellt die
+Unterschiede zum letzten Commit dar. Zu beachten ist:</p>
+<ul>
+<li>Nur gespeicherte Änderungen werden berücksichtigt.</li>
+<li>Die Commit-Nachricht ist einzeilig.</li>
+</ul>
+<h2 id="fetch-pull-und-push">Fetch, Pull und Push</h2>
+<p>Diese Funktionen benötigen ein Remote namens <code>origin</code>, dessen Adresse
+in den <a href="03-projects.html">Projekteinstellungen</a> auf der Seite <em>Git</em> eingetragen
+wird. Sie laufen im Hintergrund, die Meldungen von am-git erscheinen
+im Ausgabefenster. Vor einem <em>Pull</em> werden die offenen Dokumente
+gespeichert und danach bei Bedarf neu geladen.</p>
+<h2 id="konflikte-lösen">Konflikte lösen</h2>
+<p>Wurden dieselben Stellen einer Datei auf beiden Seiten geändert, entsteht ein
+Konflikt:</p>
+<ol>
+<li><em>Git / Konflikte lösen...</em> aufrufen und die betroffene Datei öffnen.</li>
+<li>Die mit <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> und <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> markierten Stellen
+bereinigen und die Datei speichern.</li>
+<li>Die Datei <em>als gelöst markieren</em>.</li>
+<li>Sind alle Konflikte gelöst, den Merge mit <em>Commit...</em> abschließen.</li>
+</ol>
+<h2 id="zweige">Zweige</h2>
+<p>Im Fenster <em>Git / Zweige...</em> können Zweige angelegt, gewechselt, gelöscht und
+in den aktuellen Zweig gemergt werden. Zum Wechseln und Mergen müssen alle
+Änderungen gespeichert und committet sein.</p>
+<p><strong>Vorsicht:</strong> am-git 0.12.1 kann beim Wechsel unversionierte Dateien löschen,
+auch <code>.info</code>-Dateien. TinyDev warnt vorher, falls solche Dateien vorhanden
+sind.</p>
+<h2 id="verlauf-und-tags">Verlauf und Tags</h2>
+<p><em>Git / Verlauf...</em> zeigt die letzten 200 Commits mit den jeweils geänderten
+Dateien und deren Unterschieden. Dort lassen sich auch Tags setzen und
+löschen. Diese bleiben lokal, weil am-git keine Tags zum Server
+übertragen kann.</p>
 
 
 <br>

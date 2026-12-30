@@ -16,6 +16,65 @@
 <hr>
 
 <h1 id="bekannte-probleme">Bekannte Probleme</h1>
+<h2 id="editor">Editor</h2>
+<ul>
+<li>TinyDev arbeitet mit 8-Bit-Texten (ISO-8859-1). Dateien in UTF-8 können zwar
+geöffnet werden, Umlaute und Sonderzeichen erscheinen dann aber als
+mehrere falsche Zeichen.</li>
+<li>Der Editor verwendet immer die Standardschrift des Bildschirms. Eine eigene
+Schrift lässt sich nicht einstellen.</li>
+<li>Der Hintergrund des Editors hat immer die Hintergrundfarbe der Workbench.
+Dies ist eine Einschränkung des <code>texteditor.gadget</code> von AmigaOS 3.2.</li>
+<li>Dateien, die Null-Bytes enthalten (also Binärdateien), werden nicht
+geöffnet.</li>
+<li>Die Vervollständigungsliste kann etwas neben dem Cursor erscheinen, weil der
+Editor dessen genaue Position nicht mitteilt.</li>
+</ul>
+<h2 id="verzeichnisbaum">Verzeichnisbaum</h2>
+<ul>
+<li>Der Baum zeigt höchstens 16 Verzeichnisebenen und 2048 Einträge an.</li>
+<li>Manche Dateisysteme melden Änderungen nicht. Dann muss der Baum über
+<em>Projekt / Verzeichnisbaum / Aktualisieren</em> neu eingelesen werden.</li>
+</ul>
+<h2 id="quelltext-analyse">Quelltext-Analyse</h2>
+<ul>
+<li>Die Parser untersuchen jede Datei für sich und ersetzen keinen Compiler.
+Fehler können übersehen oder fälschlich gemeldet werden.</li>
+<li>Nach dem Öffnen eines großen Projektes stehen Symbole und Definitionen erst
+vollständig zur Verfügung, wenn Scout alle Dateien eingelesen hat.
+Währenddessen ist das Ampelsymbol gelb.</li>
+<li>Ein Parser, der auch auf einen Abbruch nicht reagiert, wird
+abgeschaltet. Im Fenster von Scout (Ctrl+Alt+S) kann er wieder aktiviert
+werden.</li>
+</ul>
+<h2 id="git">Git</h2>
+<p>Die folgenden Punkte betreffen am-git 0.12.1:</p>
+<ul>
+<li>Beim Wechseln eines Zweiges können unversionierte Dateien gelöscht werden,
+auch <code>.info</code>-Dateien. TinyDev fragt deshalb vorher nach.</li>
+<li>Nach einem Merge können die zusammengeführten Dateien in einem
+Verzeichnis namens <code>.</code> landen. TinyDev bietet an, sie an die richtige
+Stelle zu verschieben.</li>
+<li>Tags können nicht zum Server übertragen werden.</li>
+<li>Ein begonnener Merge lässt sich nicht abbrechen, sondern nur abschließen.</li>
+<li>Dateinamen mit Umlauten sehen in anderen Git-Programmen falsch aus.</li>
+</ul>
+<h2 id="hilfe-und-symbolleiste">Hilfe und Symbolleiste</h2>
+<ul>
+<li>Fehlen die Bilder in der Symbolleiste, ist AISS nicht installiert oder das
+Assign <code>TBIMAGES:</code> nicht vorhanden. Siehe
+<a href="01-introduction.html">Anforderungen</a>.</li>
+<li>Global in <code>SYS:Classes/Gadgets</code> installierte Klassen haben Vorrang vor den
+mitgelieferten. Verhält sich ein Teil der Oberfläche merkwürdig, kann eine
+veraltete Version die Ursache sein. Auskunft gibt in der Shell zum Beispiel
+<code>Version gadgets/html.gadget FULL</code>.</li>
+</ul>
+<h2 id="fehler-melden">Fehler melden</h2>
+<p>Fehler können im
+<a href="https://github.com/andregewert/Amiga-TinyDev/issues">Github-Projekt</a> oder per
+<a href="12-author-and-credits.html">E-Mail</a> gemeldet werden. Hilfreich sind
+Angaben zur TinyDev-Version, zum verwendeten Amiga und dazu, wie sich
+der Fehler auslösen lässt.</p>
 
 
 <br>

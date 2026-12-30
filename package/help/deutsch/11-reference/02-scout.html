@@ -16,62 +16,276 @@
 <hr>
 
 <h1 id="scout">Scout</h1>
-<p><code>TinyDev-Scout</code> is a commodity that analyses source code for editors. It
-runs language parsers, small standalone programs (one per language, in
-<code>Parsers/</code>), keeps their results and answers questions through its ARexx
-port <code>TINYDEV_SCOUT</code>, in JSON: symbols, diagnostics, &quot;go to definition&quot;,
-completion and highlighting. Its ideas come from the Language Server
-Protocol, but it is not LSP.</p>
+<p><code>TinyDev-Scout</code> ist ein Commodity, das Quelltexte für Editoren analysiert. Es
+startet die Parser aus dem Verzeichnis <code>parsers</code> (kleine, eigenständige
+Programme für die einzelnen Sprachen), bewahrt ihre Ergebnisse auf und
+beantwortet Anfragen über den ARexx-Port <code>TINYDEV_SCOUT</code> im JSON-Format.</p>
+<p>Einige Ideen stammen vom <em>Language Server Protocol</em>. Scout ist damit aber
+nicht kompatibel.</p>
+<h2 id="das-fenster-von-scout">Das Fenster von Scout</h2>
+<p>Mit der Tastenkombination Ctrl+Alt+S, über das Programm <em>Exchange</em> oder durch
+einen erneuten Start öffnet sich das Fenster von Scout. Es zeigt den aktuellen
+Zustand, die Sitzungen und die gefundenen Parser. Von hier aus lassen
+sich Sitzungen schließen, das Parser-Verzeichnis neu einlesen, abgeschaltete
+Parser wieder aktivieren und Scout beenden.</p>
 <h2 id="tooltypes">Tooltypes</h2>
-<p>Tool types of its icon (or Shell arguments of the same names):</p>
+<p>Die folgenden Angaben sind als Tooltypes des Icons oder als gleichnamige
+Argumente in der Shell möglich:</p>
 <table>
 <thead>
 <tr>
-<th>Tool type</th>
-<th>Default</th>
-<th>Meaning</th>
+<th>Tooltype</th>
+<th>Standard</th>
+<th>Bedeutung</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>TEMPDIR</code></td>
 <td><code>T:</code></td>
-<td>drawer for temporary files</td>
+<td>Verzeichnis für temporäre Dateien</td>
 </tr>
 <tr>
 <td><code>PARSERS</code></td>
 <td><code>PROGDIR:Parsers</code></td>
-<td>drawer of the parsers</td>
+<td>Verzeichnis der Parser</td>
 </tr>
 <tr>
 <td><code>TIMEOUT</code></td>
 <td><code>10</code></td>
-<td>seconds a parser may take per file</td>
+<td>Sekunden, die ein Parser pro Datei benötigen darf</td>
 </tr>
 <tr>
 <td><code>MINFREE</code></td>
 <td><code>1024</code></td>
-<td>free memory (KB) below which idle sessions are closed, 0: never</td>
+<td>Freier Speicher in KB, unterhalb dessen unbenutzte Sitzungen geschlossen werden (0: nie)</td>
 </tr>
 <tr>
 <td><code>CX_POPKEY</code></td>
 <td><code>ctrl alt s</code></td>
-<td>hotkey that shows Scout&#x27;s window</td>
+<td>Tastenkombination zum Öffnen des Fensters</td>
 </tr>
 <tr>
 <td><code>CX_POPUP</code></td>
 <td><code>NO</code></td>
-<td><code>YES</code> shows the window at the start</td>
+<td><code>YES</code> öffnet das Fenster beim Start</td>
 </tr>
 <tr>
 <td><code>CX_PRIORITY</code></td>
 <td><code>0</code></td>
-<td>commodity priority</td>
+<td>Priorität des Commoditys</td>
 </tr>
 </tbody>
 </table>
 <h2 id="arexx-befehle">ARexx-Befehle</h2>
-<p>...</p>
+<p>Die Argumente werden wie bei AmigaDOS-Befehlen angegeben, Pfade mit
+Leerzeichen in Anführungszeichen. Die Groß- und Kleinschreibung spielt keine
+Rolle.</p>
+<p>Bei Erfolg ist <code>RC</code> 0 und <code>RESULT</code> enthält die Antwort. Dafür ist im Skript
+<code>OPTIONS RESULTS</code> erforderlich. Zeilen und Spalten zählen ab 1.</p>
+<h3 id="sitzungen">Sitzungen</h3>
+<p>Eine Sitzung umfasst ein Projekt. Ohne Sitzung lassen sich nur einzelne
+Dateien untersuchen.</p>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Argumente</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OPEN</code></td>
+<td><code>PROJECT/A,INCLUDE/M</code></td>
+<td>Öffnet eine Sitzung und liefert ihre Nummer</td>
+</tr>
+<tr>
+<td><code>CLOSE</code></td>
+<td><code>SESSION/N/A</code></td>
+<td>Schließt eine Sitzung</td>
+</tr>
+<tr>
+<td><code>INCLUDE</code></td>
+<td><code>SESSION/N/A,PATHS/M,CLEAR/S</code></td>
+<td>Legt die Include-Verzeichnisse fest</td>
+</tr>
+<tr>
+<td><code>ERROR</code></td>
+<td><code>SESSION/K/N</code></td>
+<td>Liefert Nummer und Text des letzten Fehlers</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dateien">Dateien</h3>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Argumente</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ANALYZE</code></td>
+<td><code>SESSION/K/N,FILE/A,TEXT/K,VERSION/K/N,LANG/K</code></td>
+<td>Analysiert eine Datei; <code>TEXT</code> nennt eine Datei mit dem noch ungespeicherten Stand</td>
+</tr>
+<tr>
+<td><code>FORGET</code></td>
+<td><code>SESSION/K/N,FILE/A</code></td>
+<td>Verwirft die Ergebnisse eines ungespeicherten Standes</td>
+</tr>
+<tr>
+<td><code>SYMBOLS</code></td>
+<td><code>SESSION/K/N,FILE/K,NAME/K,TO/K</code></td>
+<td>Symbole einer Datei oder des Projektes, mit <code>NAME</code> nach einem Muster gefiltert</td>
+</tr>
+<tr>
+<td><code>DIAGNOSTICS</code></td>
+<td><code>SESSION/K/N,FILE/K,TO/K</code></td>
+<td>Probleme einer Datei oder des Projektes</td>
+</tr>
+<tr>
+<td><code>TOKENS</code></td>
+<td><code>SESSION/K/N,FILE/A,TO/K</code></td>
+<td>Farbinformationen für die Syntax-Hervorhebung</td>
+</tr>
+<tr>
+<td><code>DEFINITION</code></td>
+<td><code>SESSION/K/N,FILE/A,LINE/N/A,COLUMN/N/A,NAME/K</code></td>
+<td>Findet die Definition eines Namens</td>
+</tr>
+<tr>
+<td><code>COMPLETE</code></td>
+<td><code>SESSION/K/N,FILE/A,LINE/N/A,COLUMN/N/A,PREFIX/K,MAX/K/N</code></td>
+<td>Vorschläge zur Vervollständigung</td>
+</tr>
+<tr>
+<td><code>REFERENCE</code></td>
+<td><code>SESSION/K/N,FILE/A,LINE/N/A,COLUMN/N/A</code></td>
+<td>Findet die Datei hinter einem Include oder Link</td>
+</tr>
+</tbody>
+</table>
+<p>Ein ARexx-Ergebnis darf höchstens 65535 Zeichen lang sein. Für größere
+Antworten wird mit <code>TO</code> eine Datei angegeben, in die Scout das Ergebnis
+schreibt.</p>
+<h3 id="sprachen-und-parser">Sprachen und Parser</h3>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Argumente</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LANGUAGES</code></td>
+<td></td>
+<td>Listet die unterstützten Sprachen auf</td>
+</tr>
+<tr>
+<td><code>LANGUAGE</code></td>
+<td><code>SESSION/K/N,FILE/A,SET/K,TEXT/S,AUTO/S</code></td>
+<td>Liefert oder ändert die Sprache einer Datei</td>
+</tr>
+<tr>
+<td><code>SYNTAX</code></td>
+<td><code>LANG/A,TO/K</code></td>
+<td>Regeln für die Syntax-Hervorhebung einer Sprache</td>
+</tr>
+<tr>
+<td><code>REGISTER</code></td>
+<td><code>EXTENSION/A,PARSER/A</code></td>
+<td>Ordnet einer Dateiendung einen Parser zu</td>
+</tr>
+<tr>
+<td><code>RESCAN</code></td>
+<td></td>
+<td>Liest das Parser-Verzeichnis neu ein</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scout-selbst">Scout selbst</h3>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Argumente</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STATUS</code></td>
+<td><code>SESSION/K/N</code></td>
+<td>Zustand, Version, Parser und Warteschlange</td>
+</tr>
+<tr>
+<td><code>SHOW</code></td>
+<td></td>
+<td>Öffnet das Fenster</td>
+</tr>
+<tr>
+<td><code>QUIT</code></td>
+<td></td>
+<td>Beendet Scout</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fehlernummern">Fehlernummern</h3>
+<p>Im Fehlerfall ist <code>RC</code> 10 und <code>RC2</code> enthält eine der folgenden Nummern:</p>
+<table>
+<thead>
+<tr>
+<th>RC2</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ungültige Argumente</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Unbekannte Sitzung</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ergebnis zu groß für ARexx, <code>TO</code> verwenden</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Kein Parser für diese Datei oder Sprache</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Der Parser ist gescheitert oder Scout ist deaktiviert</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Datei nicht gefunden oder nicht lesbar</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Durch eine neuere Anfrage ersetzt</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Nicht genug Speicher</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Der Parser unterstützt diese Funktion nicht</td>
+</tr>
+</tbody>
+</table>
+<p>Ein Beispielskript steht unter
+<a href="../10-components/03-scout.html">Scout als Komponente</a>.</p>
 
 
 <br>

@@ -16,7 +16,7 @@
 <hr>
 
 <h1 id="scout">Scout</h1>
-<p>Die Komponenten für die Quelltext-Analyse - sowohl Scout als die
+<p>Die Komponenten für die Quelltext-Analyse - sowohl Scout als auch die
 einzelnen Parser - können in eigene Anwendungen integriert werden.</p>
 <p>Grundsätzlich gilt: die Parser untersuchen mit einem Programmaufruf
 nur jeweils <em>eine</em> Datei. Scout dagegen kümmert sich um Sitzungen,
@@ -26,6 +26,33 @@ kann es sinnvoll sein, direkt einen Parser aufzurufen.</p>
 <p>In beiden Szenarien werden Anfragen und Antworten im JSON-Format
 ausgetauscht, dementsprechend muss für eine Einbindung in eigene
 Anwendungen mindestens ein JSON-Parser vorhanden sein.</p>
+<h2 id="scout-über-arexx-ansprechen">Scout über ARexx ansprechen</h2>
+<p>Scout stellt den ARexx-Port <code>TINYDEV_SCOUT</code> bereit. Das folgende Skript
+analysiert eine einzelne Datei und gibt ihre Symbole im JSON-Format aus:</p>
+<pre><code>/* Symbole einer Datei anzeigen */
+OPTIONS RESULTS
+ADDRESS &#x27;TINYDEV_SCOUT&#x27;
+&#x27;SYMBOLS FILE &quot;Work:Hello/hello.c&quot;&#x27;
+IF RC = 0 THEN SAY RESULT
+ELSE DO
+    &#x27;ERROR&#x27;
+    SAY &#x27;Fehler:&#x27; RESULT
+END
+</code></pre>
+<p>Scout muss dafür bereits laufen. Für ein ganzes Projekt wird zunächst eine
+Sitzung eröffnet, deren Nummer bei allen weiteren Befehlen angegeben wird:</p>
+<pre><code>&#x27;OPEN &quot;Work:Hello&quot;&#x27;
+&#x27;SYMBOLS SESSION 1&#x27;
+&#x27;DEFINITION SESSION 1 FILE &quot;Work:Hello/hello.c&quot; LINE 5 COLUMN 3&#x27;
+&#x27;CLOSE 1&#x27;
+</code></pre>
+<p>Die Nummer der Sitzung steht in der Antwort auf <code>OPEN</code>, im Beispiel ist es
+die 1. Alle Befehle sind in der <a href="../11-reference/02-scout.html">Scout-Referenz</a>
+aufgeführt.</p>
+<h2 id="einen-parser-direkt-aufrufen">Einen Parser direkt aufrufen</h2>
+<p>Parser sind einfache Shell-Programme, die JSON-Anfragen von der
+Standardeingabe lesen. Mehr dazu steht unter
+<a href="../07-extending-tinydev.html">TinyDev erweitern</a>.</p>
 
 
 <br>

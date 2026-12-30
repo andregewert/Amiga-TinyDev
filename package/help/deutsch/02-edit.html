@@ -26,17 +26,156 @@ und andere Funktionen bereitzustellen. Ist die Quelltext-Analyse
 ausgeschaltet, werden alle Dateien als <em>plain text</em> behandelt und
 erweiterte Funktionen wie Symbolliste und Problemliste sind nicht
 verfügbar.</p>
+<p>Wurde ein Dateityp nicht richtig erkannt, lässt er sich über das Menü
+<em>Dateityp</em> von Hand festlegen. Für Dateien eines Projektes merkt sich
+TinyDev diese Auswahl.</p>
+<p>Beim Speichern bleiben die Zeilenenden (LF, CR oder CRLF) einer Datei so,
+wie sie beim Laden waren. Wird eine geöffnete Datei von einem anderen
+Programm verändert, lädt TinyDev sie neu. Enthält das Dokument ungespeicherte
+Änderungen, wird vorher nachgefragt.</p>
 <h2 id="wichtige-tastaturkürzel">Wichtige Tastaturkürzel</h2>
-<p>...</p>
+<table>
+<thead>
+<tr>
+<th>Kürzel</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amiga+N</td>
+<td>Neue Datei</td>
+</tr>
+<tr>
+<td>Amiga+O</td>
+<td>Datei öffnen</td>
+</tr>
+<tr>
+<td>Amiga+S</td>
+<td>Datei speichern</td>
+</tr>
+<tr>
+<td>Amiga+W</td>
+<td>Datei schließen</td>
+</tr>
+<tr>
+<td>Amiga+Z, Amiga+Y</td>
+<td>Rückgängig, Wiederherstellen</td>
+</tr>
+<tr>
+<td>Amiga+X, Amiga+C, Amiga+V</td>
+<td>Ausschneiden, Kopieren, Einfügen</td>
+</tr>
+<tr>
+<td>Amiga+A</td>
+<td>Alles auswählen</td>
+</tr>
+<tr>
+<td>Amiga+P</td>
+<td>Zeilen kommentieren oder Kommentar entfernen</td>
+</tr>
+<tr>
+<td>Amiga+F, Amiga+G</td>
+<td>Suchen, Weitersuchen</td>
+</tr>
+<tr>
+<td>Amiga+M</td>
+<td>Gehe zu Zeile</td>
+</tr>
+<tr>
+<td>Amiga+T</td>
+<td>Gehe zu Definition</td>
+</tr>
+<tr>
+<td>Amiga+H</td>
+<td>Eingebundene Datei öffnen</td>
+</tr>
+<tr>
+<td>Amiga+U</td>
+<td>Zurückspringen</td>
+</tr>
+<tr>
+<td>Amiga+L</td>
+<td>Vervollständigen</td>
+</tr>
+<tr>
+<td>Amiga+B</td>
+<td>Lesezeichen setzen oder entfernen</td>
+</tr>
+<tr>
+<td>Amiga+J, Amiga+K</td>
+<td>Nächstes, vorheriges Lesezeichen</td>
+</tr>
+<tr>
+<td>Amiga+E, Amiga+R, Amiga+D</td>
+<td>Projekt erstellen, ausführen, debuggen</td>
+</tr>
+</tbody>
+</table>
+<p>Eine vollständige Übersicht bietet die <a href="11-reference/01-menu.html">Menü-Referenz</a>.</p>
+<h2 id="zeilen-kommentieren">Zeilen kommentieren</h2>
+<p><em>Bearbeiten / Zeilen kommentieren</em> wandelt die markierten Zeilen (oder die
+Zeile, in der der Cursor steht) in Kommentare um. Ein zweiter Aufruf macht
+das wieder rückgängig. Welche Kommentarzeichen verwendet werden, ergibt sich
+aus dem Dateityp. Die Funktion steht deshalb nur zur Verfügung, wenn die
+Quelltext-Analyse eingeschaltet ist und die Sprache Kommentare kennt.</p>
+<h2 id="lesezeichen">Lesezeichen</h2>
+<p>Lesezeichen lassen sich über das Menü, per Tastaturkürzel oder mit einem
+Mausklick in den schmalen Rand links neben dem Text setzen und
+wieder entfernen. Beim Einfügen und Löschen von Zeilen wandern sie mit dem
+Text mit.</p>
+<p>Das Fenster <em>Ansicht / Lesezeichen</em> listet die Lesezeichen der aktuellen
+Datei, aller geöffneten Dateien oder des gesamten Projektes auf. Die
+Lesezeichen eines Projektes werden im Projektverzeichnis gespeichert und
+stehen beim nächsten Öffnen wieder zur Verfügung.</p>
+<h2 id="einrückung-und-tabulatoren">Einrückung und Tabulatoren</h2>
+<p>Tab-Breite, Einrückung mit Leerzeichen oder Tabulatoren, automatische
+Einrückung, das Verhalten der Tab-Taste und die Anzeige der Zeilennummern
+werden unter <em>Einstellungen / Dateitypen</em> festgelegt. Die Werte
+unter <em>Standard (Text)</em> gelten für alle Dateitypen, für die keine eigenen
+Einstellungen hinterlegt sind. So kann für Makefiles beispielsweise
+die Einrückung mit Tabulatoren eingestellt werden, während alle anderen
+Dateien Leerzeichen verwenden.</p>
 <h2 id="dateien-durchsuchen">Dateien durchsuchen</h2>
 <p>Die Suchfunktion ist in der Lage, neben der geöffneten Datei auch in
 <em>allen</em> geöffneten Dateien zu suchen oder in allen Projektdateien.</p>
 <p>Optional können reguläre Ausdrücke in der Suche verwendet werden.
 Dabei kommt die Syntax der <em>POSIX Extended Regular Expressions</em> zum
 Einsatz.</p>
+<p>Einige Beispiele:</p>
+<table>
+<thead>
+<tr>
+<th>Ausdruck</th>
+<th>Findet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[[:digit:]]+</code></td>
+<td>eine oder mehrere Ziffern (statt <code>\d+</code>)</td>
+</tr>
+<tr>
+<td><code>^#include</code></td>
+<td><code>#include</code> am Zeilenanfang</td>
+</tr>
+<tr>
+<td><code>[[:space:]]+$</code></td>
+<td>Leerraum am Zeilenende</td>
+</tr>
+</tbody>
+</table>
+<p>Alternativen werden mit einem senkrechten Strich getrennt:
+<code>(Open|Close)Window</code> findet <code>OpenWindow</code> und <code>CloseWindow</code>.</p>
+<p>Im Ersetzungstext steht <code>\0</code> für den gesamten Treffer, <code>\1</code> bis <code>\9</code> stehen
+für die geklammerten Teilausdrücke und <code>\\</code> für einen Backslash. Ein Treffer
+kann sich nicht über mehrere Zeilen erstrecken.</p>
+<p>Bei der Suche in Projektdateien schränkt das <em>Dateimuster</em> die durchsuchten
+Dateien ein. Es verwendet die Muster von AmigaDOS, zum Beispiel <code>#?.(c|h)</code>.
+Die Treffer werden im Suchfenster aufgelistet.</p>
 <h2 id="statuszeile">Statuszeile</h2>
 <p>In der Statuszeile werden folgende Informationen angezeigt
-(von links nach recht):</p>
+(von links nach rechts):</p>
 <ul>
 <li>Anzahl der geöffneten Dokumente</li>
 <li>Anzahl der Zeilen im angezeigten Dokument</li>
@@ -44,14 +183,14 @@ Einsatz.</p>
 <li>Anzahl der vom Parser gefundenen Probleme im angezeigten Dokument</li>
 <li>Art der Einrückung (Leerzeichen / Tabs)</li>
 <li>Eingestellter Dateityp bzw. verwendeter Parser</li>
-<li>Art der Zeilenenden (LF oder CRLF)</li>
+<li>Art der Zeilenenden (LF, CR oder CRLF)</li>
 </ul>
 <p>In der rechten unteren Ecke zeigt ein Ampelfarben-Symbol den aktuellen
 Status von Scout:</p>
 <ul>
 <li>Grün: Scout ist bereit und wartet auf Befehle</li>
 <li>Gelb: Scout ist aktuell beschäftigt</li>
-<li>Rot: Scout ist nicht erreichbar bzw. nicht gestartet</li>
+<li>Rot: Scout ließ sich nicht starten</li>
 <li>Grau: Die Scout-Nutzung wurde in den Einstellungen abgeschaltet</li>
 </ul>
 

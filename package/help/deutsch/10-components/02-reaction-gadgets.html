@@ -26,16 +26,124 @@ darzustellen, als auch von HelpViewer, der damit das Inhaltsverzeichnis
 anzeigt. Die Verwendung in HelpViewer demonstriert unter anderem, wie
 statt der tatsächlichen Dateinamen über einen Hook auch andere Titel
 dargestellt werden können.</p>
-<p>...</p>
+<p>Die Superklasse ist <code>listbrowser.gadget</code>. Das Gadget liest Verzeichnisse erst
+beim Aufklappen ein, zeichnet eigene Symbole und beobachtet die angezeigten
+Verzeichnisse auf Änderungen. Die wichtigsten Attribute:</p>
+<table>
+<thead>
+<tr>
+<th>Attribut</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DIRTREE_Root</code></td>
+<td>Verzeichnis, dessen Inhalt angezeigt wird</td>
+</tr>
+<tr>
+<td><code>DIRTREE_HideIcons</code></td>
+<td><code>.info</code>-Dateien ausblenden</td>
+</tr>
+<tr>
+<td><code>DIRTREE_Pattern</code></td>
+<td>AmigaDOS-Muster der angezeigten Dateien</td>
+</tr>
+<tr>
+<td><code>DIRTREE_HideEmpty</code></td>
+<td>Verzeichnisse ohne passende Dateien ausblenden</td>
+</tr>
+<tr>
+<td><code>DIRTREE_Sort</code></td>
+<td>Sortierung: Verzeichnisse zuerst oder natürliche Reihenfolge</td>
+</tr>
+<tr>
+<td><code>DIRTREE_NameHook</code></td>
+<td>Hook für die angezeigten Namen</td>
+</tr>
+<tr>
+<td><code>DIRTREE_PenHook</code></td>
+<td>Hook für die Textfarbe der Einträge</td>
+</tr>
+<tr>
+<td><code>DIRTREE_SelectedPath</code></td>
+<td>Pfad des ausgewählten Eintrags</td>
+</tr>
+</tbody>
+</table>
+<p>Dateizugriffe sind während der Eingabeverarbeitung von Intuition nicht
+erlaubt. Deshalb meldet das Gadget nur, <em>dass</em> etwas passiert ist. Die
+Anwendung stößt die eigentliche Arbeit nach jedem <code>WMHI_GADGETUP</code> selbst an:</p>
+<pre><code>ULONG ev = DIRTREE_EV_NONE;
+SetGadgetAttrs((struct Gadget *)tree, window, NULL,
+               DIRTREE_HandleEvent, TRUE, TAG_END);
+GetAttr(DIRTREE_Event, tree, &amp;ev);
+if (ev == DIRTREE_EV_ACTIVATE) {
+    STRPTR path = NULL;
+    GetAttr(DIRTREE_ActivePath, tree, (ULONG *)&amp;path);
+    /* Datei öffnen */
+}
+</code></pre>
+<p>Für die automatische Aktualisierung wartet die Anwendung zusätzlich auf die
+Signale aus <code>DIRTREE_SignalMask</code> und setzt dann <code>DIRTREE_Refresh</code> auf
+<code>DIRTREE_RF_CHANGED</code>.</p>
 <h2 id="editor-minimap-minimapgadget">Editor-Minimap: minimap.gadget</h2>
-<p>...</p>
+<p>Dieses Gadget stellt den Text eines <code>texteditor.gadget</code> verkleinert dar und
+hebt den sichtbaren Bereich hervor. Gezeichnet wird in einem eigenen Prozess,
+sodass die Anwendung auch bei langen Texten bedienbar bleibt.</p>
+<table>
+<thead>
+<tr>
+<th>Attribut</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MINIMAP_TextEditor</code></td>
+<td>Der Editor, dessen Text angezeigt wird</td>
+</tr>
+<tr>
+<td><code>MINIMAP_ColorHook</code></td>
+<td>Hook, der die Zeilen einfärbt</td>
+</tr>
+<tr>
+<td><code>MINIMAP_TextChanged</code></td>
+<td>Mitteilung, dass sich der Text geändert hat</td>
+</tr>
+<tr>
+<td><code>MINIMAP_Update</code></td>
+<td>Fertiges Bild anzeigen und bei Bedarf neu zeichnen</td>
+</tr>
+<tr>
+<td><code>MINIMAP_SignalMask</code></td>
+<td>Signale, auf die die Anwendung warten muss</td>
+</tr>
+<tr>
+<td><code>MINIMAP_Top</code></td>
+<td>Zeile, zu der der Editor scrollen soll</td>
+</tr>
+</tbody>
+</table>
+<p>Das Gadget bemerkt Änderungen im Editor nicht von selbst. Die Anwendung setzt
+deshalb <code>MINIMAP_TextChanged</code> nach jeder Textänderung und <code>MINIMAP_Update</code>
+nach jeder Verarbeitung von Eingaben sowie beim Eintreffen eines Signals.</p>
+<p>Bevor der Editor freigegeben wird, muss <code>MINIMAP_TextEditor</code> auf <code>NULL</code>
+gesetzt werden.</p>
 <h2 id="html-anzeige-htmlgadget">HTML-Anzeige: html.gadget</h2>
 <p>Das HTML-Gadget ist nicht Bestandteil des TinyDev-Projektes,
 sondern stammt aus einem eigenen
-<a href="http://github.com/andregewert/Amiga-HTML-Gadget">Projekt</a>
-und muss separat installiert werden.
-Es wird allerdings vom <code>HelpViewer</code> verwendet und wird der
-Vollständigkeit halber an dieser Stelle erwähnt.</p>
+<a href="http://github.com/andregewert/Amiga-HTML-Gadget">Projekt</a>.
+Es wird vom <code>HelpViewer</code> verwendet und deshalb in der Variante für
+Bitmap-Schriften mit TinyDev ausgeliefert. Die Truetype-Variante
+<code>htmlttf.gadget</code>, die Dokumentation und Beispiele sind im eigenständigen
+<a href="http://aminet.net/package/dev/gui/html_gadget">Paket</a> enthalten.</p>
+<h2 id="verwendung-in-eigenen-programmen">Verwendung in eigenen Programmen</h2>
+<p>Die Header-Dateien <code>gadgets/dirtree.h</code> und <code>gadgets/minimap.h</code> liegen im
+<a href="https://github.com/andregewert/Amiga-TinyDev">Github-Projekt</a> im Verzeichnis
+<code>include</code>. Sie enthalten auch die vollständige Beschreibung aller Attribute.
+Die Gadgets stehen unter der MIT-Lizenz und dürfen mit eigenen Programmen
+weitergegeben werden.</p>
 
 
 <br>

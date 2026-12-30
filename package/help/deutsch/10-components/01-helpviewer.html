@@ -16,70 +16,118 @@
 <hr>
 
 <h1 id="helpviewer">HelpViewer</h1>
-<p><code>HelpViewer</code> shows a directory of HTML help pages: the pages by their
-titles in a tree on the left, the page on the right, with Home, Back and
-Forward; Project/Print prints the page, also as PostScript or PDF. TinyDev
-uses it for its own help, but it works with any directory of HTML pages.</p>
-<pre><code>HelpViewer [DIR] &lt;directory or page&gt; [TTF] [FONTSET Vera|DejaVu|Noto] [SIZE n]
-           [PORTNAME &lt;name&gt;]
+<p>Der <code>HelpViewer</code> zeigt ein Verzeichnis mit HTML-Seiten an: links ein
+Inhaltsverzeichnis mit den Titeln der Seiten, rechts die ausgewählte Seite.
+TinyDev verwendet ihn für die eigene Hilfe, er funktioniert aber mit jedem
+Verzeichnis aus HTML-Seiten.</p>
+<h2 id="aufruf">Aufruf</h2>
+<pre><code>HelpViewer [DIR] &lt;Verzeichnis oder Seite&gt; [TTF] [FONTSET Vera|DejaVu|Noto]
+           [SIZE n] [PORTNAME &lt;Name&gt;]
 </code></pre>
+<p>Die Optionen können in der Shell oder als Tooltypes angegeben werden:</p>
 <table>
 <thead>
 <tr>
-<th>Option / tool type</th>
-<th>Meaning</th>
+<th>Option</th>
+<th>Bedeutung</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>DIR</code></td>
-<td>Directory or page to show; without it, a welcome text</td>
+<td>Anzuzeigendes Verzeichnis oder Seite; ohne Angabe erscheint ein Begrüßungstext</td>
 </tr>
 <tr>
 <td><code>TTF</code></td>
-<td>Use htmlttf.gadget (TrueType fonts) instead of html.gadget</td>
+<td><code>htmlttf.gadget</code> (Truetype-Schriften) statt <code>html.gadget</code> verwenden</td>
 </tr>
 <tr>
 <td><code>FONTSET</code>, <code>SIZE</code></td>
-<td>Font family and text size for <code>TTF</code> (default size 10)</td>
+<td>Schriftfamilie und Schriftgröße für <code>TTF</code> (Standardgröße: 10)</td>
 </tr>
 <tr>
 <td><code>PORTNAME</code></td>
-<td>Only one viewer per name: a later start with the same name shows its page in the running viewer</td>
-</tr>
-<tr>
-<td><code>WINDOW=l,t,w,h</code></td>
-<td>Window position and size (tool type, written by Project/Snapshot Window)</td>
-</tr>
-<tr>
-<td><code>PRINT_MODE=PRINTER|PS|PDF</code>, <code>PS_LEVEL=1|2</code>, <code>PRINT_TO=FILE|PRT|PS|DEVICE</code>, <code>PRINT_DEVICE</code>, <code>PRINT_IMAGEDPI</code></td>
-<td>Print options: kind of output, PostScript level and destination, picture resolution (tool types, written by the print window)</td>
-</tr>
-<tr>
-<td><code>PAPER=A4|A5|LETTER|LEGAL</code>, <code>MARGINS=l,t,r,b</code>, <code>PRINT_SERIF</code>, <code>PRINT_SIZE</code>, <code>NOPAGENUMBERS</code>, <code>NOPRINTBACKGROUNDS</code></td>
-<td>Page options: paper, margins in mm, font and size for PostScript/PDF, footer, background colours</td>
+<td>Nur ein Fenster pro Name: Ein weiterer Start mit demselben Namen zeigt seine Seite im bereits laufenden HelpViewer an</td>
 </tr>
 </tbody>
 </table>
+<p>Die folgenden Tooltypes werden vom Programm selbst geschrieben:</p>
+<table>
+<thead>
+<tr>
+<th>Tooltype</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WINDOW=l,t,w,h</code></td>
+<td>Position und Größe des Fensters (<em>Projekt / Fenster fixieren</em>)</td>
+</tr>
+<tr>
+<td><code>PRINT_MODE</code></td>
+<td>Art der Ausgabe: <code>PRINTER</code>, <code>PS</code> oder <code>PDF</code></td>
+</tr>
+<tr>
+<td><code>PS_LEVEL</code></td>
+<td>PostScript-Level: 1 oder 2</td>
+</tr>
+<tr>
+<td><code>PRINT_TO</code>, <code>PRINT_DEVICE</code></td>
+<td>Ziel der PostScript-Ausgabe: <code>FILE</code>, <code>PRT</code>, <code>PS</code> oder <code>DEVICE</code></td>
+</tr>
+<tr>
+<td><code>PRINT_IMAGEDPI</code></td>
+<td>Auflösung der Bilder</td>
+</tr>
+<tr>
+<td><code>PAPER</code></td>
+<td>Papierformat: <code>A4</code>, <code>A5</code>, <code>LETTER</code> oder <code>LEGAL</code></td>
+</tr>
+<tr>
+<td><code>MARGINS=l,t,r,b</code></td>
+<td>Seitenränder in Millimetern</td>
+</tr>
+<tr>
+<td><code>PRINT_SERIF</code>, <code>PRINT_SIZE</code></td>
+<td>Schriftart und Schriftgröße für PostScript und PDF</td>
+</tr>
+<tr>
+<td><code>NOPAGENUMBERS</code></td>
+<td>Keine Fußzeile</td>
+</tr>
+<tr>
+<td><code>NOPRINTBACKGROUNDS</code></td>
+<td>Keine Hintergrundfarben</td>
+</tr>
+</tbody>
+</table>
+<h2 id="aufbau-eines-hilfeverzeichnisses">Aufbau eines Hilfeverzeichnisses</h2>
 <ul>
-<li>The tree lists the HTML files of the directory in natural order of their
-names (<code>2-...</code> before <code>10-...</code>); a drawer is shown by the title of its
-<code>index.html</code>. The <code>index.html</code> of the directory itself is the home page,
-its title the header of the tree.</li>
-<li>A help directory may hold one drawer per language, named like the Amiga
-locales (<code>english</code>, <code>deutsch</code> ...); the viewer opens the one of your
-language.</li>
-<li>Links between the pages are followed; <code>http:</code> and <code>https:</code> links open in
-a browser with OpenURL (without <code>openurl.library</code> the status line says so),
-other external links are only shown there.</li>
-<li>Project/Iconify (Amiga+I) or the iconify gadget puts the viewer on the
-Workbench as its icon, titled with the help&#x27;s home page; a later start
-with the same <code>PORTNAME</code> opens it again.</li>
-<li>Printing needs html.gadget 1.2. It prints to the default printer as
-graphics, or writes PostScript (to a file, <code>PRT:</code>, TurboPrint&#x27;s <code>PS:</code> or
-a device) or PDF; with TurboPrint only through PostScript.</li>
+<li>Die Seiten werden nach ihren Dateinamen sortiert, wobei Zahlen als Ganzes
+zählen: <code>2-...</code> steht vor <code>10-...</code>. Angezeigt wird der Titel der Seite.</li>
+<li>Ein Unterverzeichnis erscheint mit dem Titel seiner <code>index.html</code>.</li>
+<li>Die <code>index.html</code> im Hauptverzeichnis ist die Startseite. Ihr Titel steht
+über dem Inhaltsverzeichnis.</li>
+<li>Für mehrere Sprachen erhält jede Sprache ein eigenes Verzeichnis, benannt
+wie die Sprachen von AmigaOS (<code>english</code>, <code>deutsch</code> usw.). Der HelpViewer
+öffnet automatisch die passende Sprache.</li>
 </ul>
-<p><code>src/helpviewer/sample/</code> is a small help directory to try it with.</p>
+<p>Links zwischen den Seiten funktionieren wie gewohnt. Links ins Internet
+(<code>http:</code> und <code>https:</code>) werden mit OpenURL im Browser geöffnet.</p>
+<h2 id="drucken">Drucken</h2>
+<p>Die angezeigte Seite kann über den eingestellten Drucker als Grafik
+ausgegeben oder als PostScript oder PDF gespeichert werden. Bei Verwendung von
+TurboPrint ist nur der Weg über PostScript möglich.</p>
+<h2 id="eigene-hilfeseiten-erstellen">Eigene Hilfeseiten erstellen</h2>
+<p>Hilfeseiten lassen sich bequem in Markdown schreiben und mit dem
+mitgelieferten Programm <code>mdtohtml</code> in HTML umwandeln:</p>
+<pre><code>mdtohtml FROM src ALL TO Help TEMPLATE template.html
+</code></pre>
+<p>Die Projektvorlage &raquo;Hilfeseiten&laquo; richtet alles Notwendige ein:
+<em>Erstellen</em> erzeugt die HTML-Seiten und meldet tote Links, <em>Ausführen</em> zeigt
+das Ergebnis im HelpViewer an. Auch diese Hilfe ist auf diesem Weg
+entstanden.</p>
 
 
 <br>

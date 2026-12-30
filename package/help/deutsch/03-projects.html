@@ -29,13 +29,90 @@ ausgeblendet werden. Außerdem steht nun der Menüpunkt
 <h2 id="ein-neues-projekt-anlegen">Ein neues Projekt anlegen</h2>
 <p>Über den Menüpunkt <em>Projekt / Neues Projekt...</em> wird der Dialog für die
 Erstellung eines neuen Projektes geöffnet. Der Dialog erlaubt die Auswahl
-einer Projektvorlage einschließlich der Auswahl eine Zielverzeichnisses.</p>
+einer Projektvorlage einschließlich der Auswahl eines Zielverzeichnisses.</p>
 <p>Ist die Git-Integration eingeschaltet, lässt sich auf Wunsch das anzulegende
 Projektverzeichnis als Git-Repository initialisieren.</p>
 <p>Auf der zweiten Dialogseite werden - abhängig von der Vorlage - verschiedene
 Optionen abgefragt.</p>
+<p>Folgende Projektvorlagen werden mitgeliefert:</p>
+<table>
+<thead>
+<tr>
+<th>Vorlage</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hallo Welt</td>
+<td>Kleines C-Programm für die Shell (vbcc, gcc oder SAS/C)</td>
+</tr>
+<tr>
+<td>ReAction-Anwendung</td>
+<td>C-Programm mit ReAction-Oberfläche</td>
+</tr>
+<tr>
+<td>Commodity-Programm</td>
+<td>Commodity in C</td>
+</tr>
+<tr>
+<td>Shared Library</td>
+<td>Eigene Amiga-Bibliothek</td>
+</tr>
+<tr>
+<td>ReAction-Gadget-Klasse</td>
+<td>Eigene Gadget-Klasse</td>
+</tr>
+<tr>
+<td>Assembler-Programm</td>
+<td>68k-Assembler</td>
+</tr>
+<tr>
+<td>AmigaE-Programm</td>
+<td>Programm in AmigaE</td>
+</tr>
+<tr>
+<td>Free-Pascal-Programm</td>
+<td>Programm in Free Pascal</td>
+</tr>
+<tr>
+<td>ACE-BASIC-Programm</td>
+<td>Programm in ACE BASIC</td>
+</tr>
+<tr>
+<td>ARexx-Skript</td>
+<td>Skript in ARexx</td>
+</tr>
+<tr>
+<td>Hilfeseiten</td>
+<td>Hilfeseiten in Markdown für den <a href="10-components/01-helpviewer.html">HelpViewer</a></td>
+</tr>
+<tr>
+<td>Vorlage für Sprout</td>
+<td>Grundgerüst für <a href="07-extending-tinydev.html">eigene Vorlagen</a></td>
+</tr>
+</tbody>
+</table>
+<p>Name und E-Mail-Adresse des Autors sowie das übliche Verzeichnis für neue
+Projekte lassen sich unter <em>Einstellungen / Projektvorgaben</em> hinterlegen und
+werden dann vorgeschlagen.</p>
+<h2 id="neue-dateien-aus-vorlagen">Neue Dateien aus Vorlagen</h2>
+<p>Auch für einzelne Dateien gibt es Vorlagen, etwa für ein C-Modul mit
+Header-Datei, ein Makefile oder eine Aminet-Readme. Sie werden über
+<em>Projekt / Neue Datei aus Vorlage...</em> angelegt.</p>
+<h2 id="der-verzeichnisbaum">Der Verzeichnisbaum</h2>
+<p>Ein Doppelklick auf eine Datei öffnet diese im Editor, ein Doppelklick auf
+ein Verzeichnis klappt es auf oder zu. Änderungen, die andere Programme
+im Projektverzeichnis vornehmen, werden automatisch übernommen, sofern
+das Dateisystem dies unterstützt. Ansonsten hilft der Menüpunkt
+<em>Projekt / Verzeichnisbaum / Aktualisieren</em>.</p>
+<p>Mit den kleinen Schaltflächen über dem Baum (und im Menü
+<em>Projekt / Verzeichnisbaum</em>) lassen sich Dateien und Verzeichnisse
+anlegen, umbenennen und löschen. Zugehörige <code>.info</code>-Dateien
+werden dabei mit umbenannt bzw. gelöscht. Vor dem Löschen erfolgt eine
+Rückfrage.</p>
 <h2 id="projekteinstellungen">Projekteinstellungen</h2>
-<p>Im Dailog <em>Projekteinstellungen</em> (Menü: Projekt / Projekteinstellungen...)
+<p>Im Dialog <em>Projekteinstellungen</em> (Menü: Projekt / Projekteinstellungen...)
 stehen folgende Einstellungen zur Verfügung:</p>
 <h3 id="projektname">Projektname</h3>
 <p>Der Projektname kann von Vorlagen ausgewertet werden und wird von TinyDev
@@ -46,13 +123,49 @@ liegt darin, dass jede der drei Aktionen einen eigenen Befehl in Symbolleiste,
 im Menü und in den Tastaturkürzeln besitzt.</p>
 <p>Für jede Aktion können AmigaDOS-Befehle hinterlegt werden, die beim Auslösen
 der Aktion ausgeführt werden. Mehrere Befehle müssen in jeweils einer
-einzelnen Zeile notiert werden. Die mitgeleiferten Projektvorlagen liefern
+einzelnen Zeile notiert werden. Die mitgelieferten Projektvorlagen liefern
 gute Beispiele für mögliche Skripte.</p>
 <p>Es können jeweils mehrere Befehle für die Aktionen definiert werden und
-jeweils ein Standardwert festgelegt werden. Für die Aktion &raquo;Erstellen&ldquo;
+jeweils ein Standardwert festgelegt werden. Für die Aktion &raquo;Erstellen&laquo;
 ist es beispielsweise üblich, zwischen Release Build und Debug Build zu
 unterscheiden. Ein schneller Wechsel zwischen den Einträgen ist über das
 Menü <em>Erstellen</em> möglich.</p>
+<p>In den Befehlen können folgende Platzhalter verwendet werden:</p>
+<table>
+<thead>
+<tr>
+<th>Platzhalter</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{project}</code></td>
+<td>Projektverzeichnis</td>
+</tr>
+<tr>
+<td><code>{file}</code></td>
+<td>Aktives Dokument mit vollständigem Pfad</td>
+</tr>
+<tr>
+<td><code>{base}</code></td>
+<td>Wie <code>{file}</code>, aber ohne Dateiendung</td>
+</tr>
+<tr>
+<td><code>{tinydev}</code></td>
+<td>Programmverzeichnis von TinyDev, z. B. <code>{tinydev}mdtohtml</code></td>
+</tr>
+</tbody>
+</table>
+<p>Können in einem Pfad Leerzeichen vorkommen, muss der Platzhalter in
+Anführungszeichen stehen: <code>&quot;{file}&quot;</code>.</p>
+<p>Der Befehl für <em>Erstellen</em> läuft im Hintergrund. Seine Ausgaben erscheinen
+im Ausgabefenster (<em>Ansicht / Ausgabefenster</em>), über das er sich auch
+abbrechen lässt. Ein Doppelklick auf eine Fehlermeldung des Compilers öffnet
+die betroffene Datei an der entsprechenden Zeile. Dies funktioniert
+mit den Meldungen von gcc, vbcc, vasm, BAsm, SAS/C, Free Pascal und AmigaE.
+Die Befehle für <em>Ausführen</em> und <em>Debuggen</em> werden dagegen in einem eigenen
+Konsolenfenster gestartet.</p>
 <h3 id="include-verzeichnisse">Include-Verzeichnisse</h3>
 <p>An dieser Stelle können (und sollten!) Include-Verzeichnisse hinterlegt
 werden, die außerhalb des Projektes liegen und zusätzlich von Scout
@@ -61,9 +174,24 @@ machen zu können.</p>
 <p>Bei C-Projekten ist es sinnvoll, hier die Compiler-spezifischen
 Include-Verzeichnisse sowie das Verzeichnis <code>Include_H</code> des NDK zu
 hinterlegen. Zu beachten ist, dass die Quelltext-Analyse des NDK-Verzeichnisses
-auf langsamen Amiga eine Weile dauern kann.</p>
+auf langsamen Amigas eine Weile dauern kann.</p>
+<p>Bei E-Projekten sollte hier das Modulverzeichnis hinterlegt werden.
+Der E-Parser extrahiert auch aus kompilierten Modulen die Symboldefinitionen,
+die dann für die Code-Vervollständigung zur Verfügung stehen.</p>
 <h3 id="git">Git</h3>
-<p>...</p>
+<p>Diese Seite ist nur vorhanden, wenn die <a href="05-git.html">Git-Integration</a>
+eingeschaltet und das Projekt ein Git-Repository ist. Hier wird die Adresse
+des Remotes <code>origin</code> eingetragen, die für <em>Fetch</em>, <em>Pull</em> und <em>Push</em>
+verwendet wird.</p>
+<h2 id="wo-werden-die-projektdaten-gespeichert">Wo werden die Projektdaten gespeichert?</h2>
+<p>TinyDev legt die Daten im Unterverzeichnis <code>.tinydev</code> des Projektes ab:</p>
+<ul>
+<li><code>project.json</code> enthält die Projekteinstellungen. Diese Datei enthält nichts
+Persönliches und kann mit dem Projekt weitergegeben werden.</li>
+<li><code>bookmarks.json</code> enthält die Lesezeichen.</li>
+</ul>
+<p>Beide Dateien können auch von Hand bearbeitet werden. Der Aufbau ist unter
+<a href="11-reference/04-settings-files.html">Einstellungsdateien</a> beschrieben.</p>
 
 
 <br>

@@ -16,19 +16,73 @@
 <hr>
 
 <h1 id="sprout">Sprout</h1>
-<p><code>Sprout</code> creates a project from a template: it makes the project drawer,
-copies the template&#x27;s files and fills in placeholders (<code>{$NAME}</code>) in file
-names and texts; files can depend on a value (e.g. a Makefile per
-compiler). A file template copies its files into an existing
-drawer instead. Templates are LhA archives (<code>&lt;name&gt;.lha</code>) or drawers in
-<code>Templates/</code>.</p>
-<pre><code>Sprout &lt;template&gt; &lt;project drawer&gt; [KEY=value ...] [VALUES &lt;file&gt;] [DIR &lt;drawer&gt;] [FORCE] [QUIET]
-Sprout LIST [DIR &lt;drawer&gt;]
-Sprout &lt;template&gt; INFO [ICON &lt;file&gt;]
+<p><code>Sprout</code> legt in der Shell ein Projekt aus einer Vorlage an: Es erstellt das
+Projektverzeichnis, kopiert die Dateien der Vorlage und ersetzt die Platzhalter
+in Dateinamen und Texten. Eine Dateivorlage kopiert ihre Dateien dagegen
+in ein bereits vorhandenes Verzeichnis. Auch der Dialog <em>Neues Projekt</em>
+von TinyDev verwendet Sprout.</p>
+<h2 id="aufruf">Aufruf</h2>
+<pre><code>Sprout &lt;Vorlage&gt; &lt;Projektverzeichnis&gt; [KEY=Wert ...] [VALUES &lt;Datei&gt;]
+       [DIR &lt;Verzeichnis&gt;] [FORCE] [QUIET]
+Sprout LIST [DIR &lt;Verzeichnis&gt;]
+Sprout &lt;Vorlage&gt; INFO [ICON &lt;Datei&gt;]
 </code></pre>
-<p>For example <code>Sprout HelloWorld Work:Hello AUTHOR=Me</code>; keys may be written
-in any case, and <code>PROJECT=&lt;name&gt;</code> names the project (otherwise it is named
-after its drawer).</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;Vorlage&gt;</code></td>
+<td>Name einer Vorlage aus <code>Templates</code> oder Pfad zu einem Verzeichnis oder Archiv</td>
+</tr>
+<tr>
+<td><code>KEY=Wert</code></td>
+<td>Wert für einen Platzhalter; die Groß- und Kleinschreibung des Namens ist egal</td>
+</tr>
+<tr>
+<td><code>VALUES</code></td>
+<td>JSON-Datei mit den Werten, z. B. <code>{ &quot;NAME&quot;: &quot;Hello&quot; }</code></td>
+</tr>
+<tr>
+<td><code>DIR</code></td>
+<td>Anderes Verzeichnis mit Vorlagen</td>
+</tr>
+<tr>
+<td><code>FORCE</code></td>
+<td>Auch in ein Verzeichnis schreiben, das nicht leer ist; gleichnamige Dateien werden ersetzt</td>
+</tr>
+<tr>
+<td><code>QUIET</code></td>
+<td>Keine Ausgaben außer Fehlern</td>
+</tr>
+<tr>
+<td><code>LIST</code></td>
+<td>Listet alle Vorlagen im JSON-Format auf</td>
+</tr>
+<tr>
+<td><code>INFO</code></td>
+<td>Beschreibt eine Vorlage im JSON-Format</td>
+</tr>
+<tr>
+<td><code>ICON</code></td>
+<td>Speichert zusätzlich das Icon der Vorlage</td>
+</tr>
+</tbody>
+</table>
+<h2 id="beispiele">Beispiele</h2>
+<pre><code>Sprout HelloWorld Work:Hello AUTHOR=Ich
+Sprout HelloWorld Work:Hello PROJECT=&quot;Hallo Welt&quot; AUTHOR=Ich CC=gcc
+Sprout HelloWorld INFO
+</code></pre>
+<p>Mit <code>PROJECT</code> wird der Name des Projektes festgelegt. Ohne diese Angabe heißt
+es wie sein Verzeichnis. Tritt ein Fehler auf, löscht Sprout alle bereits
+angelegten Dateien wieder.</p>
+<p>Wie eigene Vorlagen aufgebaut sind, steht unter
+<a href="../07-extending-tinydev.html">TinyDev erweitern</a>.</p>
 
 
 <br>

@@ -19,15 +19,17 @@
 <p>TinyDev ist eine einfache Entwicklungsumgebung für Programmierer unter
 AmigaOS 3.2, gebaut mit ReAction.</p>
 <h2 id="anforderungen">Anforderungen</h2>
-<p>TinyDev benötigt AmigaOS 3.2. Auf älternen Systemversionen funktioniert
-TinyDev nicht. Getestet wurde er ausschließlich auf AmigaOS 3.2.3.</p>
+<p>TinyDev benötigt AmigaOS 3.2. Auf älteren Systemversionen funktioniert
+TinyDev nicht. Getestet wurde es ausschließlich auf AmigaOS 3.2.3.</p>
 <p>Für die Icons in der Symbolleiste wird <a href="http://aminet.net/package/util/misc/aiss46">AISS</a>
 oder <a href="http://aminet.net/package/util/misc/aissclassic">AISS Classic</a>
 benötigt. Ohne AISS funktioniert TinyDev, zeigt in der Symbolleiste aber keine
 Bilder an.</p>
-<p>Für den <code>HelpViewer</code> ist die ReAction-Klasse <code>html.gadget</code> erforderlich.
-Sie ist im Aminet <a href="http://aminet.net/package/dev/gui/html_gadget">verfügbar</a>
-oder über seine <a href="https://github.com/andregewert/Amiga-HTML-Gadget">github-Seite</a>.</p>
+<p>Der <code>HelpViewer</code> benutzt die ReAction-Klasse <code>html.gadget</code>. Sie wird mit
+TinyDev ausgeliefert und muss nicht separat installiert werden. Wer die
+Hilfeseiten mit Truetype-Schriften anzeigen möchte, benötigt zusätzlich
+<code>htmlttf.gadget</code> aus dem Paket
+<a href="http://aminet.net/package/dev/gui/html_gadget">html_gadget</a>.</p>
 <p>Sollen Internet-Links aus dem <code>HelpViewer</code> geöffnet werden, ist dafür
 <a href="http://aminet.net/package/comm/www/OpenURL-7.18">OpenURL</a> erforderlich.</p>
 <p>TinyDev selbst enthält keine Compiler, keine Build-Werkzeuge und keinen
@@ -35,6 +37,26 @@ Debugger. Diese Werkzeuge müssen separat installiert werden.
 Andererseits bringt TinyDev bereits fertige Projektvorlagen für einige
 Compilersysteme mit, sodass bei Vorhandensein dieser Systeme direkt
 <em>losgelegt</em> werden kann.</p>
+<h2 id="installation">Installation</h2>
+<p>Die Installation erfolgt über das beiliegende Installer-Skript. Alle
+Bestandteile landen in einem gemeinsamen Verzeichnis; Assigns oder Änderungen
+an der <code>user-startup</code> sind nicht notwendig. Zum Deinstallieren genügt es,
+dieses Verzeichnis zu löschen. Lediglich die mitgelieferten Schriften und
+eine Kopie von <code>mdtohtml</code> werden auf Wunsch zusätzlich nach <code>FONTS:</code>
+bzw. <code>C:</code> kopiert.</p>
+<p>Für ein Update wird bei der Installation einfach dasselbe Ziel noch einmal
+ausgewählt. Die Einstellungen bleiben dabei erhalten.</p>
+<h2 id="erste-schritte">Erste Schritte</h2>
+<ol>
+<li>Unter <em>Projekt / Einstellungen... / Projektvorgaben</em> den eigenen Namen
+und das Verzeichnis für neue Projekte eintragen.</li>
+<li>Über <em>Projekt / Neues Projekt...</em> ein Projekt aus einer Vorlage anlegen,
+zum Beispiel &raquo;Hallo Welt&laquo;, und dabei den installierten
+Compiler auswählen.</li>
+<li>Das Projekt mit Amiga+E erstellen und mit Amiga+R ausführen.</li>
+</ol>
+<p>Mehr dazu steht unter <a href="03-projects.html">Projektverwaltung</a>. Alle Menüpunkte
+sind in der <a href="11-reference/01-menu.html">Referenz</a> aufgeführt.</p>
 
 
 <br>

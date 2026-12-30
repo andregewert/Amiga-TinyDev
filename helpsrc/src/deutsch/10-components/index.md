@@ -3,12 +3,12 @@
 TinyDev ist modular aufgebaut. Das bedeutet, dass es einerseits
 ohne Änderung von TinyDev selbst erweitert werden kann; andererseits
 können bestimmte Komponenten, die ursprünglich für TinyDev entwickelt
-worden sind, auch in eigenen Anwendungen benutzt werden können.
+worden sind, auch in eigenen Anwendungen benutzt werden.
 
 Dieser Teil der Hilfeseiten gibt nur einen groben Überblick.
 Wer sich für die einzelnen Komponenten interessiert, sollte sich
 möglichst auf den Github-Seiten des TinyDev-Projektes umschauen,
-weil dort die ursprüngliche und aktuellsten Dokumentation zur Verfügung
+weil dort die ursprüngliche und aktuellste Dokumentation zur Verfügung
 steht.
 
 |Komponente|Einsatzzweck|

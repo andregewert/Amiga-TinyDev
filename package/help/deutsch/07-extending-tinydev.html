@@ -16,6 +16,178 @@
 <hr>
 
 <h1 id="tinydev-erweitern">TinyDev erweitern</h1>
+<p>TinyDev lässt sich an zwei Stellen erweitern, ohne das Programm selbst zu
+verändern: durch eigene Vorlagen und durch eigene Parser.</p>
+<h2 id="eigene-vorlagen">Eigene Vorlagen</h2>
+<p>Vorlagen liegen im Verzeichnis <code>Templates</code> neben TinyDev. Eine Vorlage ist
+entweder ein Verzeichnis oder ein LhA-Archiv mit folgendem Aufbau:</p>
+<table>
+<thead>
+<tr>
+<th>Eintrag</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>template.json</code></td>
+<td>Beschreibung der Vorlage (erforderlich)</td>
+</tr>
+<tr>
+<td><code>template.info</code></td>
+<td>Icon der Vorlage (optional)</td>
+</tr>
+<tr>
+<td><code>files/</code></td>
+<td>Dateien, die in das neue Projekt kopiert werden</td>
+</tr>
+</tbody>
+</table>
+<p>Am einfachsten gelingt der Einstieg mit der mitgelieferten Projektvorlage
+&raquo;Vorlage für Sprout&laquo;, die ein fertiges Grundgerüst erzeugt.</p>
+<h3 id="die-beschreibung">Die Beschreibung</h3>
+<p>Eine einfache <code>template.json</code> sieht so aus:</p>
+<pre><code>{
+  &quot;version&quot;: 1,
+  &quot;kind&quot;: &quot;project&quot;,
+  &quot;name&quot;: &quot;Small program&quot;,
+  &quot;name[deutsch]&quot;: &quot;Kleines Programm&quot;,
+  &quot;description&quot;: &quot;A program with a Makefile.&quot;,
+  &quot;category&quot;: &quot;C&quot;,
+  &quot;icon&quot;: { &quot;type&quot;: &quot;program&quot; },
+  &quot;placeholders&quot;: [
+    { &quot;key&quot;: &quot;NAME&quot;, &quot;label&quot;: &quot;Program name&quot;, &quot;default&quot;: &quot;{$PROJECT.ident}&quot; },
+    { &quot;key&quot;: &quot;CC&quot;, &quot;label&quot;: &quot;Compiler&quot;, &quot;choices&quot;: [&quot;vbcc&quot;, &quot;gcc&quot;] }
+  ],
+  &quot;open&quot;: [&quot;{$NAME}.c&quot;]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Schlüssel</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td><code>project</code> für Projekte, <code>file</code> für einzelne Dateien</td>
+</tr>
+<tr>
+<td><code>name</code>, <code>description</code>, <code>category</code></td>
+<td>Angezeigte Texte; Übersetzungen mit der Sprache in eckigen Klammern</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>Symbol: <code>generic</code>, <code>program</code>, <code>library</code>, <code>class</code>, <code>script</code> oder <code>document</code></td>
+</tr>
+<tr>
+<td><code>placeholders</code></td>
+<td>Werte, die beim Anlegen abgefragt werden</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>Dateien, die TinyDev anschließend öffnet</td>
+</tr>
+<tr>
+<td><code>verbatim</code></td>
+<td>Muster für Dateien, die unverändert kopiert werden</td>
+</tr>
+</tbody>
+</table>
+<h3 id="platzhalter">Platzhalter</h3>
+<p>Platzhalter der Form <code>{$NAME}</code> werden in Dateinamen und in Textdateien
+ersetzt. Neben den selbst definierten stehen immer zur Verfügung:</p>
+<table>
+<thead>
+<tr>
+<th>Platzhalter</th>
+<th>Wert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{$PROJECT}</code></td>
+<td>Name des Projektes</td>
+</tr>
+<tr>
+<td><code>{$DRAWER}</code></td>
+<td>Name des Projektverzeichnisses</td>
+</tr>
+<tr>
+<td><code>{$AUTHOR}</code>, <code>{$AUTHORMAIL}</code></td>
+<td>Name und E-Mail-Adresse des Autors</td>
+</tr>
+<tr>
+<td><code>{$DATE}</code>, <code>{$YEAR}</code></td>
+<td>Aktuelles Datum (JJJJ-MM-TT) und Jahr</td>
+</tr>
+</tbody>
+</table>
+<p>Mit einem Zusatz lässt sich der Wert umformen: <code>{$NAME.upper}</code> und
+<code>{$NAME.lower}</code> ändern die Schreibweise, <code>{$NAME.ident}</code> macht daraus einen
+gültigen C-Bezeichner und <code>{$DATE.amiga}</code> liefert das Datum in der Form
+TT.MM.JJJJ.</p>
+<h3 id="dateien-nur-bei-bestimmten-werten">Dateien nur bei bestimmten Werten</h3>
+<p>Eine Bedingung im Dateinamen entscheidet, ob die Datei kopiert wird. So wird
+aus <code>Makefile{@CC=gcc}</code> die Datei <code>Makefile</code>, wenn als Compiler <code>gcc</code>
+ausgewählt wurde; andernfalls wird sie ausgelassen.</p>
+<h3 id="ausprobieren">Ausprobieren</h3>
+<p>Vorlagen werden vom Shell-Programm <a href="11-reference/03-sprout.html">Sprout</a>
+verarbeitet und können damit direkt getestet werden:</p>
+<pre><code>Sprout Work:MeineVorlage RAM:Test AUTHOR=Ich
+</code></pre>
+<p>Danach wird das Verzeichnis nach <code>Templates</code> kopiert. Beim nächsten Öffnen
+des Dialogs <em>Neues Projekt</em> steht die Vorlage zur Auswahl.</p>
+<h2 id="eigene-parser">Eigene Parser</h2>
+<p>Für jede Sprache ist ein eigenes kleines Programm im Verzeichnis <code>parsers</code>
+zuständig. Um eine weitere Sprache zu unterstützen, genügt es, einen passenden
+Parser dorthin zu kopieren. Danach muss Scout neu gestartet oder das
+Verzeichnis über das Scout-Fenster neu eingelesen werden.</p>
+<p>Ein Parser wird ohne Argumente gestartet, liest Anfragen von der
+Standardeingabe und schreibt die Antworten auf die Standardausgabe. Jede
+Anfrage und jede Antwort ist ein JSON-Objekt in einer einzelnen Zeile. Es gibt
+zwei Methoden:</p>
+<table>
+<thead>
+<tr>
+<th>Methode</th>
+<th>Antwort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scout/describe</code></td>
+<td>Name, Sprachen, Dateiendungen, Fähigkeiten und Regeln für die Syntax-Hervorhebung</td>
+</tr>
+<tr>
+<td><code>scout/analyze</code></td>
+<td>Symbole, Probleme, Verweise und Farbinformationen einer Datei</td>
+</tr>
+</tbody>
+</table>
+<p>Zum Testen lassen sich die Anfragen in eine Datei schreiben und mit
+der Shell umleiten:</p>
+<pre><code>parsers/c_parser &lt;anfragen.json &gt;antworten.json
+</code></pre>
+<p>Eine Anfrage sieht zum Beispiel so aus:</p>
+<pre><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;scout/describe&quot;}
+</code></pre>
+<p>Schon ein Parser, der nur <code>scout/describe</code> sinnvoll beantwortet, bringt eine
+Syntax-Hervorhebung für seine Sprache mit.</p>
+<p>Beim Schreiben eines Parsers ist zu beachten:</p>
+<ul>
+<li>Er muss jede Anfrage beantworten, auch im Fehlerfall, und nach jeder Antwort
+den Ausgabepuffer leeren.</li>
+<li>Außer den Antworten darf nichts ausgegeben werden.</li>
+<li>Am Ende der Eingabe beendet er sich mit dem Rückgabewert 0.</li>
+<li>Er sollte nach wenigen Sekunden fertig sein und auf Ctrl-C reagieren.</li>
+</ul>
+<p>Das vollständige Protokoll ist im
+<a href="https://github.com/andregewert/Amiga-TinyDev">Github-Projekt</a> in der Datei
+<code>src/scout/docs/Scout-Protocol.md</code> beschrieben, das Format der Vorlagen in
+<code>src/sprout/docs/Sprout.md</code>. Beide Dokumente sind auf Englisch.</p>
 
 
 <br>
