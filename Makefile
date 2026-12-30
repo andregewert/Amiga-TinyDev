@@ -378,6 +378,54 @@ $(BUILD_DIR)/test_bmstore: src/bmstore.c src/json.c tests/test_bmstore.c include
 	@mkdir -p $(BUILD_DIR)
 	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/bmstore.c src/json.c tests/test_bmstore.c
 
+$(BUILD_DIR)/test_sprout_lha: src/sprout/sprout_lha.c tests/test_sprout_lha.c include/sprout_lha.h $(wildcard tests/data/sprout/*)
+	@mkdir -p $(BUILD_DIR)
+	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/sprout/sprout_lha.c tests/test_sprout_lha.c
+
+# Build the C templates with the compilers installed here (optional: not part
+# of "make" or "make test"; a compiler that is missing is skipped).
+VBCC_DIR ?= /opt/vbcc
+TEMPLATE_NDK ?= /opt/amiga/m68k-amigaos/ndk-include
+check-templates: $(BUILD_DIR)/tmpl_generate
+	python3 tools/check_templates.py --generator $(BUILD_DIR)/tmpl_generate --templates templates \
+		--work $(BUILD_DIR)/check-templates --vbcc $(VBCC_DIR) --ndk $(TEMPLATE_NDK) --gcc $(TARGET_CC)
+
+$(BUILD_DIR)/tmpl_generate: src/sprout/sprout_tmpl.c src/json.c tests/tmpl_generate.c include/sprout_tmpl.h include/json.h
+	@mkdir -p $(dir $@)
+	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/sprout/sprout_tmpl.c src/json.c tests/tmpl_generate.c
+
+$(BUILD_DIR)/test_sprout_tmpl: src/sprout/sprout_tmpl.c src/json.c tests/test_sprout_tmpl.c include/sprout_tmpl.h include/json.h
+	@mkdir -p $(BUILD_DIR)
+	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/sprout/sprout_tmpl.c src/json.c tests/test_sprout_tmpl.c
+
+$(BUILD_DIR)/test_projconf: src/projconf.c src/json.c tests/test_projconf.c include/projconf.h include/json.h
+	@mkdir -p $(BUILD_DIR)
+	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/projconf.c src/json.c tests/test_projconf.c
+
+$(BUILD_DIR)/test_filetypes: src/filetypes.c src/json.c tests/test_filetypes.c include/filetypes.h include/json.h
+	@mkdir -p $(BUILD_DIR)
+	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/filetypes.c src/json.c tests/test_filetypes.c
+
+$(BUILD_DIR)/test_appprefs: src/appprefs.c src/json.c tests/test_appprefs.c include/appprefs.h include/json.h
+	@mkdir -p $(BUILD_DIR)
+	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/appprefs.c src/json.c tests/test_appprefs.c
+
+$(BUILD_DIR)/test_gitstatus: src/gitstatus.c tests/test_gitstatus.c include/gitstatus.h
+	@mkdir -p $(BUILD_DIR)
+	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/gitstatus.c tests/test_gitstatus.c
+
+$(BUILD_DIR)/test_linediff: src/linediff.c tests/test_linediff.c include/linediff.h
+	@mkdir -p $(BUILD_DIR)
+	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/linediff.c tests/test_linediff.c
+
+$(BUILD_DIR)/test_buildmsg: src/buildmsg.c tests/test_buildmsg.c include/buildmsg.h
+	@mkdir -p $(BUILD_DIR)
+	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/buildmsg.c tests/test_buildmsg.c
+
+$(BUILD_DIR)/test_comment: src/comment.c tests/test_comment.c include/comment.h include/rules.h
+	@mkdir -p $(BUILD_DIR)
+	$(HOST_CC) -Iinclude -DSYNTAX_HOST_TEST -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/comment.c tests/test_comment.c
+
 $(BUILD_DIR)/test_json: src/json.c tests/test_json.c include/json.h
 	@mkdir -p $(BUILD_DIR)
 	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/json.c tests/test_json.c
