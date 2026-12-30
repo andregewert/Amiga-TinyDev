@@ -115,6 +115,9 @@ release has a tag (e.g. v1.0). It uses submodules, so clone it with
 git clone --recursive
 https://github.com/andregewert/Amiga-TinyDev
 
+The gadget classes dirtree and minimap have a project of their own:
+https://github.com/andregewert/Amiga-ReAction-Gadgets
+
 What is not included
 --------------------
 TinyDev includes no programming languages, compilers, build tools or
@@ -274,6 +277,9 @@ Der Quellcode (C, cross-kompiliert mit bebbos amiga-gcc) liegt auf GitHub;
 jedes Release hat ein Tag (z. B. v1.0). Er benutzt Submodule, deshalb klonen
 mit git clone --recursive
 https://github.com/andregewert/Amiga-TinyDev
+
+Die Gadget-Klassen dirtree und minimap haben ein eigenes Projekt:
+https://github.com/andregewert/Amiga-ReAction-Gadgets
 
 Was nicht enthalten ist
 -----------------------

@@ -8,10 +8,15 @@ BIN_DIR := bin
 TARGET := $(BIN_DIR)/TinyDev
 SOURCES := src/main.c src/ui.c src/document.c src/fileio.c src/tree.c src/treeops.c src/syntax.c src/minimap.c src/toolbar.c src/settings.c src/appprefs.c src/gitenv.c src/git.c src/gitwin.c src/gitstatus.c src/linediff.c src/buildmsg.c src/comment.c src/commentcmd.c src/splash.c src/prefswin.c src/closeimage.c src/tmplsym.c src/newproj.c src/sprout/sprout_tmpl.c src/search.c src/find.c src/filescan.c src/locale.c src/bookmarks.c src/bmstore.c src/projconf.c src/projdata.c src/projwin.c src/build.c src/outwin.c src/json.c src/toolwin.c src/bmlist.c src/help.c src/shell.c src/filetypes.c src/ftprefs.c src/tempfile.c src/cmdpath.c src/scoutlink.c src/symlist.c src/diag.c src/diaglist.c src/navigate.c src/rules.c src/tokenmap.c src/complete.c src/statuslamp.c
 OBJECTS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(SOURCES))
-# dirtree.gadget's natural order, also used for the list of file types
-OBJECTS += $(BUILD_DIR)/natural_sort.o
+# the devkit's natural order, for the list of file types
+OBJECTS += $(BUILD_DIR)/natsort.o
 DEPS := $(OBJECTS:.o=.d)
-CPPFLAGS := -Iinclude
+# dirtree.gadget and minimap.gadget (submodule, see CLASS_GADGETS)
+REACTION_GADGETS := external/reaction_gadgets
+ifeq ($(wildcard $(REACTION_GADGETS)/include/gadgets/dirtree.h),)
+$(error $(REACTION_GADGETS) is missing: git submodule update --init)
+endif
+CPPFLAGS := -Iinclude -I$(REACTION_GADGETS)/include
 CFLAGS := -std=gnu99 -m68000 -msoft-float -noixemul -Os -Wall -Wextra -Wshadow -Wconversion -Wno-pointer-sign -MMD -MP
 LDFLAGS := -m68000 -msoft-float -noixemul
 
@@ -85,20 +90,17 @@ HELP_FILES := $(patsubst package/help/%,$(BIN_DIR)/Help/%,$(HELP_SOURCES))
 FONT_TARGETS := $(BIN_DIR)/Fonts/Holstein.font $(BIN_DIR)/Fonts/Tamzen.font
 FONT_LICENSES := $(BIN_DIR)/Fonts/Holstein.license $(BIN_DIR)/Fonts/Tamzen.license
 
-# Gadget classes (src/classes/<name>/), each a disk-based class library for
-# SYS:Classes/Gadgets/. They are written to bin/Classes/Gadgets/ so that
-# TinyDev finds them as PROGDIR:Classes/Gadgets/<name>.gadget when they are
-# not installed. src/classes/common/classlib.c (the library frame) is linked
-# first and compiled per class with its class_config.h.
+# TinyDev's own gadget classes (submodule external/reaction_gadgets):
+# dirtree.gadget and minimap.gadget. Its Makefile builds them with our copy of
+# the devkit, the objects into build/reaction_gadgets and the classes into
+# bin/Classes/Gadgets/, where TinyDev finds them as
+# PROGDIR:Classes/Gadgets/<name>.gadget when they are not installed.
 AMIGA_PREFIX := $(patsubst %/bin/m68k-amigaos-gcc,%,$(TARGET_CC))
 TARGET_STRIP ?= $(AMIGA_PREFIX)/bin/m68k-amigaos-strip
 CLASS_DIR := $(BIN_DIR)/Classes/Gadgets
-CLASS_OBJ_DIR := $(BUILD_DIR)/classes
-CLASS_NAMES := dirtree minimap
-CLASS_CFLAGS := -std=gnu99 -m68000 -msoft-float -Os -fno-common -fomit-frame-pointer -fno-toplevel-reorder \
-    -Wall -Wextra -Wshadow -Wconversion -Wno-pointer-sign -MMD -MP -Iinclude -Isrc/classes/common
-CLASS_LIBS := -L$(AMIGA_PREFIX)/m68k-amigaos/libnix/lib -Wl,--start-group -lgcc -lnix -lnix20 -Wl,--end-group
-CLASS_GADGETS := $(foreach c,$(CLASS_NAMES),$(CLASS_DIR)/$(c).gadget)
+CLASS_OBJ_DIR := $(BUILD_DIR)/reaction_gadgets
+CLASS_GADGETS := $(CLASS_DIR)/dirtree.gadget $(CLASS_DIR)/minimap.gadget
+CLASS_SOURCES := $(wildcard $(REACTION_GADGETS)/src/*/*.c $(REACTION_GADGETS)/src/*/*.h $(REACTION_GADGETS)/include/*/*.h) $(REACTION_GADGETS)/Makefile
 
 # html.gadget (the bitmap font version) comes with TinyDev for the
 # HelpViewer. Its own Makefile builds it, into build/html_gadget (it writes a
@@ -107,26 +109,6 @@ CLASS_GADGETS := $(foreach c,$(CLASS_NAMES),$(CLASS_DIR)/$(c).gadget)
 HTML_TARGET := $(CLASS_DIR)/html.gadget
 HTML_OBJ_DIR := $(BUILD_DIR)/html_gadget
 HTML_SOURCES := $(wildcard $(HTML_GADGET)/src/*.c $(HTML_GADGET)/src/*.h $(HTML_GADGET)/include/gadgets/*.h) $(HTML_GADGET)/Makefile
-
-# $(1): class name
-define CLASS_RULES
-$(1)_OBJECTS := $$(CLASS_OBJ_DIR)/$(1)/classlib.o \
-    $$(patsubst src/classes/$(1)/%.c,$$(CLASS_OBJ_DIR)/$(1)/%.o,$$(wildcard src/classes/$(1)/*.c))
-CLASS_DEPS += $$($(1)_OBJECTS:.o=.d)
-
-$$(CLASS_OBJ_DIR)/$(1)/classlib.o: src/classes/common/classlib.c
-	@mkdir -p $$(dir $$@)
-	$$(TARGET_CC) $$(CLASS_CFLAGS) -Isrc/classes/$(1) -c -o $$@ $$<
-
-$$(CLASS_OBJ_DIR)/$(1)/%.o: src/classes/$(1)/%.c
-	@mkdir -p $$(dir $$@)
-	$$(TARGET_CC) $$(CLASS_CFLAGS) -Isrc/classes/$(1) -c -o $$@ $$<
-
-$$(CLASS_DIR)/$(1).gadget: $$($(1)_OBJECTS)
-	@mkdir -p $$(dir $$@)
-	$$(TARGET_CC) -m68000 -msoft-float -nostartfiles -nostdlib -o $$(CLASS_OBJ_DIR)/$(1)/$(1).gadget.debug $$($(1)_OBJECTS) $$(CLASS_LIBS)
-	$$(TARGET_STRIP) -o $$@ $$(CLASS_OBJ_DIR)/$(1)/$(1).gadget.debug
-endef
 
 DEVKIT := amiga-devkit
 ifeq ($(wildcard $(DEVKIT)/make/charcheck.mk),)
@@ -147,7 +129,7 @@ REGEX_CFLAGS := -DPOSIX_MISTAKE -I$(REGEX_GEN) -I$(REGEX_DIR) -w
 REGEX_OBJECTS := $(foreach n,$(REGEX_NAMES),$(REGEX_GEN)/$(n).o)
 REGEX_HOST_OBJECTS := $(foreach n,$(REGEX_NAMES),$(REGEX_GEN)/host/$(n).o)
 # (the LhA archives of tests/data/sprout/ are binary)
-LATIN1 := $(filter-out tests/data/sprout/%,$(wildcard src/*.c src/*/*.c include/*.h include/*/*.h src/classes/*/*.c src/classes/*/*.h src/helpviewer/*.h src/helpviewer/catalogs/* src/scout/*.h src/scout/catalogs/* sfd/*.sfd tests/*.c scripts/* tests-host/* catalogs/* package/*.readme package/Install $(filter %.html,$(HELP_SOURCES)) tests/data/*/* fonts/*/* LICENSE Makefile))
+LATIN1 := $(filter-out tests/data/sprout/%,$(wildcard src/*.c src/*/*.c include/*.h src/helpviewer/*.h src/helpviewer/catalogs/* src/scout/*.h src/scout/catalogs/* tests/*.c scripts/* tests-host/* catalogs/* package/*.readme package/Install $(filter %.html,$(HELP_SOURCES)) tests/data/*/* fonts/*/* LICENSE Makefile))
 
 # Translations: catalogs/TinyDev.cd holds the built-in English strings,
 # catalogs/<language>.ct the translations. include/tinydev_strings.h is in
@@ -168,20 +150,23 @@ all: charcheck charcheck-templates $(TARGET) $(CLASS_GADGETS) $(HTML_TARGET) $(S
 # Included after "all" so that charcheck does not become the default goal.
 include $(DEVKIT)/make/charcheck.mk
 
-$(foreach c,$(CLASS_NAMES),$(eval $(call CLASS_RULES,$(c))))
+# One run of the submodule's Makefile makes both classes.
+$(CLASS_DIR)/dirtree.gadget: $(CLASS_SOURCES)
+	$(MAKE) -C $(REACTION_GADGETS) PREFIX=$(AMIGA_PREFIX) DEVKIT=$(CURDIR)/$(DEVKIT) \
+		B=$(CURDIR)/$(CLASS_OBJ_DIR) O=$(CURDIR)/$(CLASS_DIR) classes
+	@touch $(CLASS_GADGETS)
+$(CLASS_DIR)/minimap.gadget: $(CLASS_DIR)/dirtree.gadget ;
 
 # Documentation (HTML in build/docs, Doxygen on the host; not part of
-# "all"): "docs" covers all of TinyDev's own sources, "docs-<class>" the
-# public header of a gadget class. Every target fails on a missing or
-# wrong comment (amiga-devkit/docs/Dokumentation.md). Generated headers
-# (catalog strings, sfdc output) are left out.
+# "all"): "docs" covers all of TinyDev's own sources and fails on a
+# missing or wrong comment (amiga-devkit/docs/Dokumentation.md). Generated
+# headers (catalog strings) are left out.
 include $(DEVKIT)/make/docs.mk
 DOC_SOURCES := $(filter-out include/tinydev_strings.h src/helpviewer/helpviewer_strings.h src/scout/scout_strings.h, \
-    $(wildcard src/*.c src/scout/*.c src/sprout/*.c src/parsers/*.c src/classes/*/*.c src/classes/*/*.h \
+    $(wildcard src/*.c src/scout/*.c src/sprout/*.c src/parsers/*.c \
                src/helpviewer/*.c src/helpviewer/*.h \
-               include/*.h include/gadgets/*.h tests/*.c))
+               include/*.h tests/*.c))
 $(eval $(call DOXYGEN_DOCS,docs,TinyDev,$(firstword $(subst ", ,$(shell sed -n 's/^.define APP_VERSION "\([^ ]*\).*/\1/p' include/editor.h))),$(DOC_SOURCES),$(BUILD_DIR)/docs))
-$(foreach c,$(CLASS_NAMES),$(eval $(call DOXYGEN_DOCS,docs-$(c),$(c).gadget,1.0,include/gadgets/$(c).h,$(BUILD_DIR)/docs/$(c))))
 
 ifeq ($(wildcard $(HTML_GADGET)/include/gadgets/html.h),)
 $(error $(HTML_GADGET) is missing: git submodule update --init)
@@ -348,7 +333,9 @@ $(PARSER_GUIDE_TARGET): src/parsers/guide_parser.c src/parsers/guide_parser_rpc.
 	@mkdir -p $(BIN_DIR)/parsers
 	$(TARGET_CC) $(CPPFLAGS) $(filter-out -MMD -MP,$(CFLAGS)) $(LDFLAGS) -Wl,-u,___stkinit -o $@ src/parsers/guide_parser.c src/parsers/guide_parser_rpc.c src/scout/scout_rpc.c src/json.c
 
-$(BUILD_DIR)/natural_sort.o: src/classes/dirtree/dirtree_sort.c
+$(BUILD_DIR)/scoutlink.o: CPPFLAGS += -I$(DEVKIT)/src
+
+$(BUILD_DIR)/natsort.o: $(DEVKIT)/src/natsort.c
 	@mkdir -p $(dir $@)
 	$(TARGET_CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
 
@@ -356,12 +343,11 @@ $(BUILD_DIR)/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	$(TARGET_CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
 
-test: $(BUILD_DIR)/test_syntax $(BUILD_DIR)/test_search $(BUILD_DIR)/test_bmstore $(BUILD_DIR)/test_projconf $(BUILD_DIR)/test_dirtree_sort $(BUILD_DIR)/test_htmltitle $(BUILD_DIR)/test_json $(BUILD_DIR)/test_scout_rpc $(BUILD_DIR)/test_c_parser $(BUILD_DIR)/test_dos_parser $(BUILD_DIR)/test_make_parser $(BUILD_DIR)/test_markdown_parser $(BUILD_DIR)/test_json_parser $(BUILD_DIR)/test_markup_parser $(BUILD_DIR)/test_arexx_parser $(BUILD_DIR)/test_asm_parser $(BUILD_DIR)/test_e_parser $(BUILD_DIR)/test_ace_parser $(BUILD_DIR)/test_pascal_parser $(BUILD_DIR)/test_guide_parser $(BUILD_DIR)/test_scout_store $(BUILD_DIR)/test_rules $(BUILD_DIR)/test_filetypes $(BUILD_DIR)/test_appprefs $(BUILD_DIR)/test_gitstatus $(BUILD_DIR)/test_linediff $(BUILD_DIR)/test_buildmsg $(BUILD_DIR)/test_comment $(BUILD_DIR)/test_sprout_tmpl $(BUILD_DIR)/test_sprout_lha
+test: $(BUILD_DIR)/test_syntax $(BUILD_DIR)/test_search $(BUILD_DIR)/test_bmstore $(BUILD_DIR)/test_projconf $(BUILD_DIR)/test_htmltitle $(BUILD_DIR)/test_json $(BUILD_DIR)/test_scout_rpc $(BUILD_DIR)/test_c_parser $(BUILD_DIR)/test_dos_parser $(BUILD_DIR)/test_make_parser $(BUILD_DIR)/test_markdown_parser $(BUILD_DIR)/test_json_parser $(BUILD_DIR)/test_markup_parser $(BUILD_DIR)/test_arexx_parser $(BUILD_DIR)/test_asm_parser $(BUILD_DIR)/test_e_parser $(BUILD_DIR)/test_ace_parser $(BUILD_DIR)/test_pascal_parser $(BUILD_DIR)/test_guide_parser $(BUILD_DIR)/test_scout_store $(BUILD_DIR)/test_rules $(BUILD_DIR)/test_filetypes $(BUILD_DIR)/test_appprefs $(BUILD_DIR)/test_gitstatus $(BUILD_DIR)/test_linediff $(BUILD_DIR)/test_buildmsg $(BUILD_DIR)/test_comment $(BUILD_DIR)/test_sprout_tmpl $(BUILD_DIR)/test_sprout_lha
 	./$(BUILD_DIR)/test_syntax
 	./$(BUILD_DIR)/test_search
 	./$(BUILD_DIR)/test_bmstore
 	./$(BUILD_DIR)/test_projconf
-	./$(BUILD_DIR)/test_dirtree_sort
 	./$(BUILD_DIR)/test_htmltitle
 	./$(BUILD_DIR)/test_json
 	./$(BUILD_DIR)/test_scout_rpc
@@ -452,10 +438,6 @@ $(BUILD_DIR)/test_comment: src/comment.c tests/test_comment.c include/comment.h 
 	@mkdir -p $(BUILD_DIR)
 	$(HOST_CC) -Iinclude -DSYNTAX_HOST_TEST -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/comment.c tests/test_comment.c
 
-$(BUILD_DIR)/test_dirtree_sort: src/classes/dirtree/dirtree_sort.c tests/test_dirtree_sort.c src/classes/dirtree/dirtree_sort.h
-	@mkdir -p $(BUILD_DIR)
-	$(HOST_CC) -Isrc/classes/dirtree -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/classes/dirtree/dirtree_sort.c tests/test_dirtree_sort.c
-
 $(BUILD_DIR)/test_json: src/json.c tests/test_json.c include/json.h
 	@mkdir -p $(BUILD_DIR)
 	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/json.c tests/test_json.c
@@ -541,4 +523,4 @@ $(BUILD_DIR)/prefs_default: src/appprefs.c src/filetypes.c src/json.c tests/pref
 clean:
 	rm -rf $(BUILD_DIR) $(BIN_DIR) dist
 
--include $(DEPS) $(SCOUT_DEPS) $(CLASS_DEPS) $(HV_DEPS) $(SPROUT_DEPS)
+-include $(DEPS) $(SCOUT_DEPS) $(HV_DEPS) $(SPROUT_DEPS)

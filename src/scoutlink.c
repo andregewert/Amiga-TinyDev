@@ -60,7 +60,7 @@
  * changed.
  */
 #include "editor.h"
-#include "classes/dirtree/dirtree_sort.h"
+#include "natsort.h"
 #include "json.h"
 #include "rules.h"
 #include "tokenmap.h"
@@ -714,7 +714,7 @@ static void sort_languages(void)
 {
     int i, j;
     for (i = 0; i < sl.language_count; ++i) {
-        for (j = i; j > 0 && dirtree_natural_compare(sl.lang_names[i], sl.lang_names[sl.lang_order[j - 1]]) < 0; --j)
+        for (j = i; j > 0 && natural_compare(sl.lang_names[i], sl.lang_names[sl.lang_order[j - 1]]) < 0; --j)
             sl.lang_order[j] = sl.lang_order[j - 1];
         sl.lang_order[j] = i;
     }

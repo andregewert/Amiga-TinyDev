@@ -79,7 +79,7 @@ Bitmap-Schriften mit TinyDev ausgeliefert. Die Truetype-Variante
 ## Verwendung in eigenen Programmen
 
 Die Header-Dateien `gadgets/dirtree.h` und `gadgets/minimap.h` liegen im
-[Github-Projekt](https://github.com/andregewert/Amiga-TinyDev) im Verzeichnis
-`include`. Sie enthalten auch die vollständige Beschreibung aller Attribute.
+[Github-Projekt der Gadgets](https://github.com/andregewert/Amiga-ReAction-Gadgets)
+im Verzeichnis `include`. Sie enthalten auch die vollständige Beschreibung aller Attribute.
 Die Gadgets stehen unter der MIT-Lizenz und dürfen mit eigenen Programmen
 weitergegeben werden.

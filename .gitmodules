@@ -13,3 +13,6 @@
 [submodule "external/openurl"]
 	path = external/openurl
 	url = https://github.com/jens-maus/libopenurl.git
+[submodule "external/reaction_gadgets"]
+	path = external/reaction_gadgets
+	url = https://github.com/andregewert/Amiga-ReAction-Gadgets.git

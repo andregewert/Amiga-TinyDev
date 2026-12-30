@@ -3,7 +3,7 @@
  * @brief Connects minimap.gadget to the editor: active document, syntax colours, re-render requests, scrolling from the minimap.
  *
  * The minimap itself (render process, coalesced jobs, scaled picture,
- * mouse handling) lives in minimap.gadget (src/classes/minimap/). This
+ * mouse handling) lives in minimap.gadget (external/reaction_gadgets/). This
  * module connects it to the editor: which document it shows, its syntax
  * colours, when it must re-render, and scrolling the editor when the user
  * clicks or drags in the minimap.

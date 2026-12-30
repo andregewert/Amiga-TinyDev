@@ -3,7 +3,7 @@
  * @brief Connects dirtree.gadget to the editor: the project directory, opening files, refreshing, showing and hiding the column.
  *
  * The folder tree itself (lazy loading, depth and entry limits, node
- * ownership) lives in dirtree.gadget (src/classes/dirtree/). This module only
+ * ownership) lives in dirtree.gadget (external/reaction_gadgets/). This module only
  * connects it to the editor: choosing the root, opening files and
  * showing/hiding the column.
  */

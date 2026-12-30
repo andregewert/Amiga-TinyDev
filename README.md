@@ -67,11 +67,9 @@ now Claude Opus 5.5 only). I will try to manually check and improve the generate
 ## Requirements
 
 - AmigaOS 3.2 (ReAction classes V47).
-- `dirtree.gadget` and `minimap.gadget` (included)
+- `dirtree.gadget`, `minimap.gadget` and, for the help, `html.gadget` (all included)
 - [AISS](https://aminet.net/package/util/misc/aissclassic) (`TBImages:`) for
   the toolbar images; without them the buttons show text.
-- For the help: html.gadget from the
-  [HTML gadget](https://github.com/andregewert/Amiga-HTML-Gadget) project.
 - Optional: [openurl.library](https://github.com/jens-maus/libopenurl), for
   opening web links of the help in a browser.
 
@@ -91,7 +89,6 @@ debuggers. Depending on your needs, the following tools should be installed.
 Most of them are available on Aminet; SAS/C, a commercial product, is to my
 knowledge no longer available, not even as so-called "abandonware".
 
-- [html.gadget](https://aminet.net/package/dev/gui/html_gadget) for the help pages
 - [am-git](https://aminet.net/package/dev/misc/am-git) for the git integration
 - vbcc as C compiler ([compiler](https://aminet.net/package/dev/c/vbcc_bin_amigaos68k),
   [target](https://aminet.net/package/dev/c/vbcc_target_m68k-amiga))
@@ -152,9 +149,9 @@ The template format is described in
 
 The shared tools in `amiga-devkit/` are a git submodule
 ([Amiga-Devkit](https://github.com/andregewert/Amiga-Devkit)), and so are
-Henry Spencer's regex library (`external/regex/`), the headers of
-html.gadget (`external/html_gadget/`) and of OpenURL (`external/openurl/`)
-and the Kickdown project for `mdtohtml` (`external/mdtools/`). Clone with `git clone --recursive` or run
+the gadget classes (`external/reaction_gadgets/`, `external/html_gadget/`),
+Henry Spencer's regex library (`external/regex/`), the headers of OpenURL
+(`external/openurl/`) and the Kickdown project for `mdtohtml` (`external/mdtools/`). Clone with `git clone --recursive` or run
 `git submodule update --init --recursive` once. The toolchain is bebbo's amiga-gcc
 in `/opt/amiga`.
 
@@ -171,13 +168,19 @@ in `TECHNICAL.md`, the conventions in `AGENTS.md`.
 ## Gadget classes
 
 TinyDev's own ReAction classes are standalone class libraries, usable by
-other programs as well. Their interface is documented in
-`include/gadgets/<name>.h` (`make docs-dirtree`, `make docs-minimap`).
+other programs as well. They have a project of their own,
+[Amiga-ReAction-Gadgets](https://github.com/andregewert/Amiga-ReAction-Gadgets),
+with their headers and documentation.
 
 | Class | Superclass | Purpose |
 |---|---|---|
 | `dirtree.gadget` | `listbrowser.gadget` | Lazily loaded directory tree with entry symbols; follows changes on disk; file and exclude patterns, shown names from a hook, natural order |
 | `minimap.gadget` | `gadgetclass` | Scaled, coloured overview of a `texteditor.gadget`, rendered in its own process |
+
+The HelpViewer shows its pages with `html.gadget` from the project
+[Amiga-HTML-Gadget](https://github.com/andregewert/Amiga-HTML-Gadget). TinyDev includes
+the version for bitmap fonts; `htmlttf.gadget` for TrueType fonts is part of the separate
+[package](https://aminet.net/package/dev/gui/html_gadget).
 
 ## Icons
 

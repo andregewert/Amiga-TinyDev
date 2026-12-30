@@ -259,24 +259,6 @@ below the tree's root.
 - `src/tree.c`: connects `dirtree.gadget` to the editor (root selection,
   opening files, column visibility; the column is the tree with the buttons
   of `treeops.c`).
-- `src/classes/`: TinyDev's own ReAction gadget classes, each a standalone class
-  library for `SYS:Classes/Gadgets/` (`src/classes/<name>/`, with
-  `class_config.h` for name and version). `src/classes/common/classlib.c` is the
-  shared library frame. Public headers are `include/gadgets/<name>.h`;
-  `sfd/<name>_lib.sfd` generates `include/proto`, `include/inline` and
-  `include/clib` with `sfdc`.
-- `src/classes/dirtree/`: `dirtree.gadget`, the lazy, bounded directory tree
-  (listbrowser subclass); `dirtree_icons.c` is its private image class with
-  the built-in entry symbols; `dirtree_sort.c` the portable natural order
-  (host-tested in `tests/test_dirtree_sort.c`). Options: file pattern,
-  name hook (shown names), pen hook (a text colour per entry, asked when
-  an entry is read and on `DIRTREE_UpdatePens`, kept when selected), sort order, hiding
-  directories without shown files. It watches the root and the expanded
-  directories with `StartNotify()` (port and signal of the creating task,
-  `DIRTREE_SignalMask`); the application answers the signal with
-  `DIRTREE_Refresh`, which reconciles only the changed directories.
-- `src/classes/minimap/`: `minimap.gadget`, the scaled overview of a
-  `texteditor.gadget` with its own render process (gadgetclass subclass).
 - `src/minimap.c`: connects `minimap.gadget` to the editor (active document,
   syntax colour hook, re-render requests, scrolling the editor on minimap
   clicks and drags).
@@ -430,7 +412,6 @@ below the tree's root.
 - `tests/test_sprout_lha.c`: host-native tests of the LhA reader with the
   archives of `tests/data/sprout/` (binary, left out of `charcheck`),
   made by `tools/mksprouttests.py` with jlha.
-- `tests/test_dirtree_sort.c`: host-native tests of dirtree.gadget's natural order.
 - `tests/test_htmltitle.c`: host-native tests of the HelpViewer's title and link helpers.
 - `tests/test_json.c`, `tests/test_scout_rpc.c`, `tests/test_c_parser.c`:
   host-native tests for the JSON code, Scout's JSON-RPC helpers and the C
@@ -459,6 +440,17 @@ below the tree's root.
   (sample in `tests/data/guide_parser/`, ISO-8859-1).
 - `amiga-devkit/`: git submodule (pinned tag) with shared Amiga tools and AI
   guidelines; see `CLAUDE.md`. Do not edit files inside the submodule.
+- `external/reaction_gadgets/`: git submodule (the project
+  Amiga-ReAction-Gadgets), TinyDev's own gadget classes: `dirtree.gadget`,
+  the lazy, bounded directory tree that follows changes on disk, and
+  `minimap.gadget`, the scaled overview of a `texteditor.gadget` with its
+  own render process. Its Makefile builds them (target `classes`, with
+  TinyDev's devkit; the nested submodule is not needed) into
+  `build/reaction_gadgets/` and `bin/Classes/Gadgets/`; never call its
+  `clean` from here, it would empty that drawer. The reference is
+  `external/reaction_gadgets/include/gadgets/<name>.h`. Do not edit it:
+  changes belong in `~/Dokumente/Amiga-ReAction-Gadgets`, are committed and
+  pushed there, then the submodule is moved to that commit.
 - `external/html_gadget/`: git submodule (tag `v1.3`), html.gadget for the
   HelpViewer: its headers, and the class with bitmap fonts, which its own
   Makefile builds into `build/html_gadget/` (with TinyDev's devkit; its
@@ -548,8 +540,8 @@ make test
 - Run `make check-templates` for changes below `templates/`; it is optional
   and skips a compiler that is not installed. It shows that a template
   compiles and links, not that it runs on the Amiga.
-- Run `make docs` (and `make docs-<class>` for a class's public header) when
-  comments or interfaces change; it must finish without Doxygen warnings
+- Run `make docs` when comments or interfaces change; it must finish without
+  Doxygen warnings
   (rules: `amiga-devkit/docs/Dokumentation.md`).
 - Run `make` for changes to target code when the Amiga cross-toolchain is
   available.
@@ -575,7 +567,7 @@ make test
   `bin/Help/<language>/`), laid out as on
   the Amiga; nothing else goes there. All intermediate files (objects,
   dependency files, `.debug` files, host test binaries) go to `build/`; gadget
-  class objects to `build/classes/<name>/`.
+  class objects to `build/reaction_gadgets/`.
 - `bin/` is used on the Amiga (case-insensitive file system): never create
   paths in it that differ only in case.
 - `make clean` removes `build/` and `bin/`. Do not run it when unrelated
@@ -601,9 +593,7 @@ make test
   enumerator and interface macro with Doxygen comments in Javadoc style
   (`/** @brief ... @param ... @return ... */`, `/**< ... */` for fields).
   Functions declared in a header are documented there, not again at the
-  definition. Public class interfaces are documented in
-  `include/gadgets/<name>.h` (attributes with type, applicability and
-  default, grouped with `@name`); there are no hand-written Autodocs.
+  definition.
 
 ## Behavioral constraints
 
@@ -626,14 +616,9 @@ make test
 - Directory traversal must remain lazy and bounded to 16 levels and 2048
   visible entries (the `dirtree.gadget` defaults); do not eagerly scan complete
   subtrees.
-- Gadget classes in `src/classes/` must stay usable by other applications: no
-  TinyDev-specific code or headers, no DOS calls from input handling
-  (GM_HANDLEINPUT, notifications), only the library frame's C runtime
-  (libnix string functions, no stdio), and a documented public header.
-  Version numbers (`LIBVERSION`/`LIBREVISION`/`LIBDATE` in `class_config.h`,
-  `$VER` in the public header) change only deliberately for a release, never
-  for ordinary changes: during development TinyDev loads the class from the
-  build directory. The first release is 1.0.
+- The gadget classes stay usable by other applications: nothing specific to
+  TinyDev goes into them. What TinyDev needs beyond their interface becomes a
+  general attribute there or stays in `src/tree.c` and `src/minimap.c`.
 - A subclass of a ReAction gadget must redraw itself after OM_SET/OM_UPDATE
   when the superclass returns non-zero (the superclass only renders for
   objects of its own class).

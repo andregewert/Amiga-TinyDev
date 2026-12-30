@@ -4,7 +4,7 @@ Notes that concern several modules: how the parts work together, and
 findings about the OS 3.2 classes that more than one place depends on.
 What belongs to one module is in that module's Doxygen comments
 (`@file` head or function); the public interfaces of the gadget classes
-are in `include/gadgets/<name>.h`. `AGENTS.md` says which section to read
+are in `external/reaction_gadgets/include/gadgets/<name>.h`. `AGENTS.md` says which section to read
 before which change.
 
 ## Event flow between TinyDev and its classes
