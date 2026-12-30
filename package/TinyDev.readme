@@ -143,8 +143,9 @@ History
  - html.gadget 1.3, which the HelpViewer needs, is included
  - the installer can also install the gadget classes for other programs
  - the installer can put TinyDev into the start menu of BenchBar
- - notifications with Herald at the end of Build and of Git Fetch, Pull, Push
-   and Clone, while another program is active
+ - notifications at the end of Build and of Git Fetch, Pull, Push and Clone,
+   while another program is active: with Herald, or on a Pixoo display (with
+   PixooCtl from PixooLib)
  - new project template: applet for BenchBar
  - E-VO 3.10: its new variables are known, and the E template has a memory
    check and line numbers for exceptions
@@ -318,8 +319,9 @@ Versionsgeschichte
  - der Installer kann die Gadget-Klassen auch für andere Programme
    installieren
  - der Installer kann TinyDev in das Startmenü von BenchBar eintragen
- - Benachrichtigungen über Herald am Ende von Erstellen und von Git Fetch,
-   Pull, Push und Clone, solange ein anderes Programm aktiv ist
+ - Benachrichtigungen am Ende von Erstellen und von Git Fetch, Pull, Push
+   und Clone, solange ein anderes Programm aktiv ist: über Herald oder auf
+   einem Pixoo-Display (mit PixooCtl aus PixooLib)
  - neue Projektvorlage: Applet für BenchBar
  - E-VO 3.10: Die neuen Variablen sind bekannt, und die E-Vorlage bietet
    eine Speicherprüfung und Zeilennummern bei Ausnahmen

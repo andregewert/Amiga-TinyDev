@@ -82,6 +82,9 @@ OPENURL := external/openurl
 HELP_SOURCES := $(shell find package/help -type f 2>/dev/null)
 HELP_FILES := $(patsubst package/help/%,$(BIN_DIR)/Help/%,$(HELP_SOURCES))
 
+# The pictures of the notifications on a Pixoo display (src/notify.c)
+PIXOO_IMAGES := $(BIN_DIR)/Images/Pixoo-OK.iff $(BIN_DIR)/Images/Pixoo-Failed.iff
+
 # The monospaced bitmap fonts (fonts/<Name>/, glyphs as text): built with
 # tools/mkfont.py into bin/Fonts/, each with its licence beside it.
 # Holstein (derived from DejaVu Sans Mono) in the sizes 16 and 17, Tamzen
@@ -142,7 +145,7 @@ SCOUT_CATALOGS := $(foreach l,$(SCOUT_LANGUAGES),$(BIN_DIR)/Catalogs/$(l)/TinyDe
 
 .PHONY: all clean test icons dist templates charcheck-templates check-templates
 all: charcheck charcheck-templates $(TARGET) $(CLASS_GADGETS) $(HTML_TARGET) $(SCOUT_TARGET) $(SCOUT_CATALOGS) $(PARSER_C_TARGET) $(PARSER_DOS_TARGET) $(PARSER_MAKE_TARGET) $(PARSER_MARKDOWN_TARGET) $(PARSER_JSON_TARGET) $(PARSER_MARKUP_TARGET) $(PARSER_AREXX_TARGET) $(PARSER_ASM_TARGET) $(PARSER_E_TARGET) $(PARSER_ACE_TARGET) $(PARSER_PASCAL_TARGET) $(PARSER_GUIDE_TARGET) $(CATALOGS) \
-     $(HV_TARGET) $(HELP_FILES) $(SPROUT_TARGET) $(MDTOHTML_TARGET) $(FONT_TARGETS) $(FONT_LICENSES) templates
+     $(HV_TARGET) $(HELP_FILES) $(SPROUT_TARGET) $(MDTOHTML_TARGET) $(FONT_TARGETS) $(FONT_LICENSES) $(PIXOO_IMAGES) templates
 
 # Included after "all" so that charcheck does not become the default goal.
 include $(DEVKIT)/make/charcheck.mk
@@ -247,6 +250,9 @@ $(MDTOHTML_TARGET): $(MDTOHTML_OBJECTS)
 	@mkdir -p $(BIN_DIR)
 	$(TARGET_CC) $(LDFLAGS) -Wl,-u,___stkinit -o $(MDTOHTML_OBJ_DIR)/mdtohtml.debug $(MDTOHTML_OBJECTS)
 	$(TARGET_STRIP) -o $@ $(MDTOHTML_OBJ_DIR)/mdtohtml.debug
+
+$(BIN_DIR)/Images/Pixoo-%.iff: tools/mkpixoo.py
+	python3 tools/mkpixoo.py $(BIN_DIR)/Images $*
 
 $(BIN_DIR)/Fonts/Holstein.font: fonts/Holstein/glyphs.txt tools/mkfont.py
 	@mkdir -p $(BIN_DIR)/Fonts

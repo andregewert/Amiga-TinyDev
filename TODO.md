@@ -21,8 +21,8 @@ Gemeinsame Grundlage: ein Modul, das das Ende eines Build- oder Git-Laufs meldet
 Einstellungen, wohin und wann (z. B. nur bei Fehlern oder nur nach längeren Läufen).
 
 - [x] **Per Herald**: ARexx-Nachricht an den Port `HERALD`; Doppelklick holt TinyDev nach vorn
-- [ ] **Per PixooLib**: Ergebnis auf dem Pixoo über die `pixoo.library`, in einem eigenen Prozess, damit
-  das Netzwerk den Editor nicht aufhält
+- [x] **Per PixooLib**: Ergebnis auf dem Pixoo über `PixooCtl`, in einem eigenen Skript, damit das
+  Netzwerk den Editor nicht aufhält; danach kehrt das Display zum vorherigen Kanal zurück
 
 ## 3. Hilfe
 

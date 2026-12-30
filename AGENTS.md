@@ -106,9 +106,13 @@ below the tree's root.
   Push and Clone (called from `build.c`), if the settings want it and no
   window of TinyDev is active, sent to Herald (ARexx port `HERALD`)
   without waiting; a double-click there comes back to a public port
-  (`TINYDEV.<n>`) and brings TinyDev to the front (`ui_to_front()`).
+  (`TINYDEV.<n>`) and brings TinyDev to the front (`ui_to_front()`); and
+  shown on a Pixoo display by a script with PixooCtl (of PixooLib) that
+  runs on its own, waits and brings the channel back; its pictures
+  (`bin/Images/`) are made by `tools/mkpixoo.py`.
 - `src/notifytext.c`, `include/notifytext.h`: their portable part: whether
-  a run is reported, Herald's commands; no Amiga headers.
+  a run is reported, Herald's commands, the script for the Pixoo; no
+  Amiga headers.
 - `src/comment.c`, `include/comment.h`: the portable comment toggle: the
   comment style of a language's lexical rules (line comment, comment
   word, column comment or block) and commenting or uncommenting lines;
@@ -567,7 +571,7 @@ make test
   `bin/Fonts/Holstein.font` (with `Holstein/16`, `Holstein/17` and
   `Holstein.license`), `bin/Fonts/Tamzen.font` (`Tamzen/15`, `Tamzen/16`,
   `Tamzen.license`),
-  `bin/Help/<language>/`), laid out as on
+  `bin/Images/`, `bin/Help/<language>/`), laid out as on
   the Amiga; nothing else goes there. All intermediate files (objects,
   dependency files, `.debug` files, host test binaries) go to `build/`; gadget
   class objects to `build/reaction_gadgets/`.

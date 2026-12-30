@@ -2832,7 +2832,7 @@ ULONG notify_sigmask(void);
  */
 void notify_handle(EditorApp *app);
 /**
- * @brief Close the port when TinyDev quits; call it before
+ * @brief Close the port and delete the scripts when TinyDev quits; call it before
  *        scoutlink_cleanup(), which closes rexxsyslib.library.
  */
 void notify_cleanup(void);

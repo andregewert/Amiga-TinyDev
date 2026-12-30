@@ -113,6 +113,7 @@ enum {
     PG_GIT, PG_GITCOMMAND, PG_CHOOSEGIT, PG_GITNAME, PG_GITEMAIL, PG_GITFROMPROJECT,
     PG_GITLOGIN, PG_GITPASSWORD, PG_GITSSH, PG_GITNETRCINFO, PG_GITNETRC,
     PG_NOTIFY, PG_NOTIFYSECS, PG_HERALD,
+    PG_PIXOO, PG_PIXOOHOST, PG_PIXOOCOMMAND, PG_CHOOSEPIXOO, PG_PIXOOSECS, PG_PIXOOAFTER,
     PG_FT_NAME, PG_FT_STANDARD, PG_FT_TABSIZE, PG_FT_INDENTWITH, PG_FT_INDENT, PG_FT_AUTO,
     PG_FT_TABKEY, PG_FT_NUMBERS, PG_FT_CUTCOPY,
     PG_SAVE, PG_USE, PG_CANCEL,
@@ -162,6 +163,13 @@ static const LONG notify_texts[NOTIFY_COUNT] = {
     MSG_PREFS_NOTIFY_NEVER, MSG_PREFS_NOTIFY_ERRORS, MSG_PREFS_NOTIFY_ALWAYS
 };
 static STRPTR notify_labels[NOTIFY_COUNT + 1]; /**< the chooser's labels, filled from notify_texts[] */
+
+/** Labels of the chooser of what the Pixoo shows after a message, in the order of enum PixooAfter. */
+static const LONG after_texts[PIXOO_AFTER_COUNT] = {
+    MSG_PREFS_PIXOO_PREVIOUS, MSG_PREFS_PIXOO_CLOCK, MSG_PREFS_PIXOO_CLOUD,
+    MSG_PREFS_PIXOO_VISUALIZER, MSG_PREFS_PIXOO_CUSTOM, MSG_PREFS_PIXOO_STAY
+};
+static STRPTR after_labels[PIXOO_AFTER_COUNT + 1]; /**< the chooser's labels, filled from after_texts[] */
 
 /** Labels and requester titles of the colours, SettingsColour order. */
 static const LONG colour_labels[SCOL_COUNT] = {
@@ -221,6 +229,7 @@ static struct {
     Object *scout, *tempdir, *shellwindow, *outfontown, *outfont;
     Object *git, *gitcommand, *gitname, *gitemail, *gitlogin, *gitpassword, *gitssh, *gitnetrcinfo;
     Object *notify, *notifysecs, *herald;
+    Object *pixoo, *pixoohost, *pixoocommand, *pixoochoose, *pixoosecs, *pixooafter;
     Object *ft_name, *ft_standard, *ft_tabsize, *ft_indentwith, *ft_indent, *ft_auto,
            *ft_tabkey, *ft_numbers, *ft_cutcopy;
     FileTypes *ft;          /**< the settings per file type being edited */
@@ -800,13 +809,50 @@ static Object *build(EditorApp *app, const Settings *s)
     pw.herald = NewObject(CHECKBOX_GetClass(), NULL,
         GA_ID, PG_HERALD, GA_RelVerify, TRUE, GA_Text, (ULONG)S(MSG_PREFS_NOTIFY_HERALD),
         GA_Disabled, (ULONG)k, CHECKBOX_Checked, (ULONG)s->herald, TAG_END);
-    notify = NewObject(LAYOUT_GetClass(), NULL, PAGE_GROUP(S(MSG_CAT_NOTIFY)),
-        LAYOUT_AddChild, (ULONG)pw.notify, FIXED,
-        CHILD_Label, (ULONG)label(S(MSG_PREFS_NOTIFY_WHEN)),
-        LAYOUT_AddChild, (ULONG)pw.notifysecs, FIXED, CHILD_WeightedWidth, 0,
-        CHILD_Label, (ULONG)label(S(MSG_PREFS_NOTIFY_SECS)),
-        LAYOUT_AddChild, (ULONG)pw.herald, FIXED,
-        LAYOUT_AddImage, (ULONG)label(S(MSG_PREFS_NOTIFY_NOTE)),
+    for (i = 0; i < PIXOO_AFTER_COUNT; ++i) after_labels[i] = (STRPTR)S(after_texts[i]);
+    pw.pixoo = checkbox(PG_PIXOO, S(MSG_PREFS_PIXOO), s->pixoo);
+    pw.pixoohost = string(PG_PIXOOHOST, s->pixoohost, sizeof(s->pixoohost));
+    pw.pixoocommand = string(PG_PIXOOCOMMAND, s->pixoocommand, sizeof(s->pixoocommand));
+    pw.pixoochoose = button(PG_CHOOSEPIXOO, S(MSG_PREFS_CHOOSE));
+    pw.pixoosecs = NewObject(INTEGER_GetClass(), NULL,
+        GA_ID, PG_PIXOOSECS, GA_RelVerify, TRUE,
+        INTEGER_Number, (ULONG)s->pixooseconds, INTEGER_Arrows, TRUE,
+        INTEGER_Minimum, 1, INTEGER_Maximum, 9999, INTEGER_MaxChars, 4, TAG_END);
+    pw.pixooafter = NewObject(CHOOSER_GetClass(), NULL,
+        GA_ID, PG_PIXOOAFTER, GA_RelVerify, TRUE, CHOOSER_PopUp, TRUE,
+        CHOOSER_LabelArray, (ULONG)after_labels, CHOOSER_Selected, (ULONG)s->pixooafter, TAG_END);
+    notify = NewObject(LAYOUT_GetClass(), NULL,
+        LAYOUT_Orientation, LAYOUT_ORIENT_VERT,
+        LAYOUT_InnerSpacing, AREA_SPACING,
+        LAYOUT_AddChild, (ULONG)NewObject(LAYOUT_GetClass(), NULL, PAGE_GROUP(S(MSG_CAT_NOTIFY)),
+            LAYOUT_AddChild, (ULONG)pw.notify, FIXED,
+            CHILD_Label, (ULONG)label(S(MSG_PREFS_NOTIFY_WHEN)),
+            LAYOUT_AddChild, (ULONG)pw.notifysecs, FIXED, CHILD_WeightedWidth, 0,
+            CHILD_Label, (ULONG)label(S(MSG_PREFS_NOTIFY_SECS)),
+            LAYOUT_AddChild, (ULONG)pw.herald, FIXED,
+            LAYOUT_AddImage, (ULONG)label(S(MSG_PREFS_NOTIFY_NOTE)),
+            FIXED,
+            TAG_END),
+        FIXED,
+        LAYOUT_AddChild, (ULONG)NewObject(LAYOUT_GetClass(), NULL, PAGE_GROUP(S(MSG_PREFS_GRP_PIXOO)),
+            LAYOUT_AddChild, (ULONG)pw.pixoo, FIXED,
+            LAYOUT_AddChild, (ULONG)pw.pixoohost, FIXED,
+            CHILD_Label, (ULONG)label(S(MSG_PREFS_PIXOO_HOST)),
+            LAYOUT_AddChild, (ULONG)NewObject(LAYOUT_GetClass(), NULL,
+                LAYOUT_Orientation, LAYOUT_ORIENT_HORIZ,
+                LAYOUT_AddChild, (ULONG)pw.pixoocommand,
+                LAYOUT_AddChild, (ULONG)pw.pixoochoose,
+                CHILD_WeightedWidth, 0,
+                TAG_END),
+            FIXED,
+            CHILD_Label, (ULONG)label(S(MSG_PREFS_PIXOO_COMMAND)),
+            LAYOUT_AddChild, (ULONG)pw.pixoosecs, FIXED, CHILD_WeightedWidth, 0,
+            CHILD_Label, (ULONG)label(S(MSG_PREFS_PIXOO_SECS)),
+            LAYOUT_AddChild, (ULONG)pw.pixooafter, FIXED,
+            CHILD_Label, (ULONG)label(S(MSG_PREFS_PIXOO_AFTER)),
+            LAYOUT_AddImage, (ULONG)label(S(MSG_PREFS_PIXOO_NOTE)),
+            FIXED,
+            TAG_END),
         FIXED,
         LAYOUT_AddChild, (ULONG)filler(),
         TAG_END);
@@ -983,6 +1029,12 @@ static void read_gadgets(Settings *s)
     s->notify = (int)get(pw.notify, CHOOSER_Selected);
     s->notifysecs = (long)(LONG)get(pw.notifysecs, INTEGER_Number);
     s->herald = get(pw.herald, CHECKBOX_Checked) != 0;
+    s->pixoo = get(pw.pixoo, CHECKBOX_Checked) != 0;
+    copy_text(pw.pixoohost, s->pixoohost, sizeof(s->pixoohost));
+    copy_text(pw.pixoocommand, s->pixoocommand, sizeof(s->pixoocommand));
+    if (s->pixoocommand[0] == '\0') strcpy(s->pixoocommand, "PixooCtl");
+    s->pixooseconds = (long)(LONG)get(pw.pixoosecs, INTEGER_Number);
+    s->pixooafter = (int)get(pw.pixooafter, CHOOSER_Selected);
     s->git = get(pw.git, CHECKBOX_Checked) != 0;
     {
         const char *cmd = (const char *)get(pw.gitcommand, STRINGA_TextVal);
@@ -1144,12 +1196,14 @@ static void edit_netrc(void)
 }
 
 /**
- * @brief Let the user choose the am-git program with the ASL requester and
- *        put its path into the command's gadget.
+ * @brief Let the user choose a program with the ASL requester and put its
+ *        path into a command's gadget.
+ * @param o The string gadget.
+ * @param title The requester's title.
  */
-static void choose_git(void)
+static void choose_command(Object *o, const char *title)
 {
-    const char *cmd = (const char *)get(pw.gitcommand, STRINGA_TextVal);
+    const char *cmd = (const char *)get(o, STRINGA_TextVal);
     char drawer[256], path[256];
     struct FileRequester *fr;
 
@@ -1160,7 +1214,7 @@ static void choose_git(void)
         memcpy(drawer, cmd, n);
         drawer[n] = '\0';
     }
-    fr = AllocAslRequestTags(ASL_FileRequest, ASLFR_TitleText, (ULONG)S(MSG_PREFS_ASL_GITCOMMAND), TAG_END);
+    fr = AllocAslRequestTags(ASL_FileRequest, ASLFR_TitleText, (ULONG)title, TAG_END);
     if (fr == NULL) return;
     if (AslRequestTags(fr, ASLFR_Window, (ULONG)pw.win, ASLFR_SleepWindow, TRUE,
                        ASLFR_InitialDrawer, (ULONG)(drawer[0] != '\0' ? drawer : "C:"),
@@ -1170,7 +1224,7 @@ static void choose_git(void)
         strncpy(path, fr->fr_Drawer != NULL ? (const char *)fr->fr_Drawer : "", sizeof(path) - 1);
         path[sizeof(path) - 1] = '\0';
         if (AddPart((STRPTR)path, fr->fr_File, sizeof(path)))
-            set_page_gadget(pw.gitcommand, STRINGA_TextVal, (ULONG)path);
+            set_page_gadget(o, STRINGA_TextVal, (ULONG)path);
     }
     FreeAslRequest(fr);
 }
@@ -1195,6 +1249,29 @@ static void choose_drawer(Object *o, const char *title, const char *initial)
         SetPageGadgetAttrs((struct Gadget *)o, pw.page, pw.win, NULL,
                            STRINGA_TextVal, (ULONG)fr->fr_Drawer, TAG_END);
     FreeAslRequest(fr);
+}
+
+/**
+ * @brief Ghost a gadget or not, and draw it anew (see ft_ghost()).
+ * @param o The gadget.
+ * @param off Non-zero to ghost it.
+ */
+static void ghost_gadget(Object *o, ULONG off)
+{
+    set_page_gadget(o, GA_Disabled, off);
+    if (pw.win != NULL) RefreshPageGadget((struct Gadget *)o, pw.page, pw.win, NULL);
+}
+
+/**
+ * @brief Ghost the settings of the Pixoo that do not apply.
+ */
+static void pixoo_ghost(void)
+{
+    Object *const all[] = { pw.pixoohost, pw.pixoocommand, pw.pixoochoose, pw.pixoosecs, pw.pixooafter };
+    ULONG never = get(pw.notify, CHOOSER_Selected) == NOTIFY_NEVER, i;
+    ghost_gadget(pw.pixoo, never);
+    for (i = 0; i < sizeof(all) / sizeof(all[0]); ++i)
+        ghost_gadget(all[i], never || get(pw.pixoo, CHECKBOX_Checked) == 0);
 }
 
 /**
@@ -1371,6 +1448,7 @@ int prefs_dialog(EditorApp *app, Settings *s, FileTypes *ft, GitEnv *genv)
     if ((pw.root = build(app, s)) == NULL) goto out;
     restore_page(s->prefspage);
     ft_show();
+    pixoo_ghost();
 
     pw.winobj = NewObject(WINDOW_GetClass(), NULL,
         WA_Title, (ULONG)S(MSG_PREFS_TITLE),
@@ -1447,10 +1525,9 @@ int prefs_dialog(EditorApp *app, Settings *s, FileTypes *ft, GitEnv *genv)
                     break;
                 case PG_NOTIFY: {
                     ULONG off = get(pw.notify, CHOOSER_Selected) == NOTIFY_NEVER;
-                    set_page_gadget(pw.notifysecs, GA_Disabled, off);
-                    set_page_gadget(pw.herald, GA_Disabled, off);
-                    RefreshPageGadget((struct Gadget *)pw.notifysecs, pw.page, pw.win, NULL);
-                    RefreshPageGadget((struct Gadget *)pw.herald, pw.page, pw.win, NULL);
+                    ghost_gadget(pw.notifysecs, off);
+                    ghost_gadget(pw.herald, off);
+                    pixoo_ghost();
                     break;
                 }
                 case PG_OUTFONT: {
@@ -1467,7 +1544,13 @@ int prefs_dialog(EditorApp *app, Settings *s, FileTypes *ft, GitEnv *genv)
                     choose_drawer(pw.projectdir, S(MSG_PREFS_ASL_PROJECTDIR), "SYS:");
                     break;
                 case PG_CHOOSEGIT:
-                    choose_git();
+                    choose_command(pw.gitcommand, S(MSG_PREFS_ASL_GITCOMMAND));
+                    break;
+                case PG_CHOOSEPIXOO:
+                    choose_command(pw.pixoocommand, S(MSG_PREFS_ASL_PIXOOCOMMAND));
+                    break;
+                case PG_PIXOO:
+                    pixoo_ghost();
                     break;
                 case PG_GITFROMPROJECT:
                     /* the values on the page Project Defaults, also if not used yet */

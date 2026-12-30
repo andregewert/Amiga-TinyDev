@@ -132,6 +132,7 @@
 (P_COPYDIR "Help")
 (P_COPYDIR "Templates")
 (P_COPYDIR "Fonts")
+(P_COPYDIR "Images")
 (P_COPYDIR "Licenses")
 (if (IN #parts 0)
     (P_COPYDIR "Docs"))

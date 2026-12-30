@@ -2850,3 +2850,59 @@ MSG_NOTIFY_DURATION
 Dauer: %ld:%02ld min
 ; Duration: %ld:%02ld min
 ;
+MSG_PREFS_GRP_PIXOO
+Pixoo-Display
+; Pixoo display
+;
+MSG_PREFS_PIXOO
+Auf einem Pi_xoo anzeigen
+; Show on a Pi_xoo
+;
+MSG_PREFS_PIXOO_HOST
+Ad_resse 
+; _Address 
+;
+MSG_PREFS_PIXOO_COMMAND
+Bef_ehl 
+; C_ommand 
+;
+MSG_PREFS_PIXOO_SECS
+Anzei_gedauer (Sekunden) 
+; Show for (s_econds) 
+;
+MSG_PREFS_PIXOO_AFTER
+Dana_ch 
+; _Then 
+;
+MSG_PREFS_PIXOO_PREVIOUS
+Vorheriger Kanal
+; Previous channel
+;
+MSG_PREFS_PIXOO_CLOCK
+Zifferblatt
+; Clock face
+;
+MSG_PREFS_PIXOO_CLOUD
+Cloud
+; Cloud
+;
+MSG_PREFS_PIXOO_VISUALIZER
+Visualizer
+; Visualizer
+;
+MSG_PREFS_PIXOO_CUSTOM
+Eigener Kanal
+; Custom channel
+;
+MSG_PREFS_PIXOO_STAY
+Anzeige stehen lassen
+; Keep showing it
+;
+MSG_PREFS_PIXOO_NOTE
+Braucht PixooCtl aus PixooLib (Aminet).
+; Needs PixooCtl from PixooLib (Aminet).
+;
+MSG_PREFS_ASL_PIXOOCOMMAND
+PixooCtl auswählen
+; Choose PixooCtl
+;

@@ -76,7 +76,11 @@
  * - "notify": messages about the end of Build and of git's Fetch, Pull,
  *   Push and Clone, while no window of TinyDev is active: when ("never",
  *   "errors" or "always"), "minseconds", the shortest run that is
- *   reported, and "herald", with the notification server Herald;
+ *   reported, "herald", with the notification server Herald, and
+ *   "pixoo", on a Pixoo display through the command PixooCtl of PixooLib:
+ *   "enabled", the display's address "host", the "command", the "seconds"
+ *   the message stays and the channel shown "after" it ("previous",
+ *   "clock", "cloud", "visualizer", "custom" or "stay" for none);
  * - "colours": the colours of the highlighting, "#RRGGBB", with the keys
  *   text, keyword, string, comment, preprocessor, type, function, macro,
  *   constant and variable.
@@ -98,6 +102,17 @@ enum NotifyWhen {
     NOTIFY_ERRORS,      /**< those that failed */
     NOTIFY_ALWAYS,      /**< all (the default) */
     NOTIFY_COUNT        /**< number of choices */
+};
+
+/** What the Pixoo shows after a message. */
+enum PixooAfter {
+    PIXOO_PREVIOUS = 0, /**< the channel it showed before (the default) */
+    PIXOO_CLOCK,        /**< the clock face (channel 0) */
+    PIXOO_CLOUD,        /**< the cloud channel (1) */
+    PIXOO_VISUALIZER,   /**< the visualizer (2) */
+    PIXOO_CUSTOM,       /**< the custom channel (3) */
+    PIXOO_STAY,         /**< still the message */
+    PIXOO_AFTER_COUNT   /**< number of choices */
 };
 
 /** Configurable colours of the editor (syntax highlighting), in this order:
@@ -165,6 +180,11 @@ typedef struct Settings {
     int notify;            /**< NotifyWhen: the runs reported */
     long notifysecs;       /**< the shortest run reported, in seconds (default 10) */
     int herald;            /**< report with the notification server Herald */
+    int pixoo;             /**< report on a Pixoo display */
+    char pixoohost[64];    /**< its address or name in the network */
+    char pixoocommand[256]; /**< the command that draws on it (default "PixooCtl") */
+    long pixooseconds;     /**< how long the message stays, in seconds (default 15) */
+    int pixooafter;        /**< PixooAfter: what it shows then */
     char icon_name[300];   /**< program icon without .info, for splash, About and AppIcon (not saved) */
 } Settings;
 

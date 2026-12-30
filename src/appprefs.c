@@ -46,6 +46,11 @@ static const char *const tbmode_names[TBMODE_COUNT] = { "images", "both", "text"
 /** Values of "notify"/"when", in the order of enum NotifyWhen. */
 static const char *const notify_names[NOTIFY_COUNT] = { "never", "errors", "always" };
 
+/** Values of "notify"/"pixoo"/"after", in the order of enum PixooAfter. */
+static const char *const after_names[PIXOO_AFTER_COUNT] = {
+    "previous", "clock", "cloud", "visualizer", "custom", "stay"
+};
+
 /** Keys of "colours", SettingsColour order. */
 static const char *const colour_names[SCOL_COUNT] = {
     "text", "keyword", "string", "comment", "preprocessor",
@@ -91,6 +96,8 @@ void settings_default(Settings *s)
     s->notify = NOTIFY_ALWAYS;
     s->notifysecs = 10;
     s->herald = 1;
+    strcpy(s->pixoocommand, "PixooCtl");
+    s->pixooseconds = 15;
     memcpy(s->colours, settings_default_colours, sizeof(s->colours));
     memcpy(s->gitcolours, settings_default_gitcolours, sizeof(s->gitcolours));
 }
@@ -260,6 +267,15 @@ int appprefs_parse(Settings *s, const char *json)
                     if (strcmp(v->u.str_val, notify_names[i]) == 0) s->notify = i;
             get_long(o, "minseconds", 0, &s->notifysecs);
             get_bool(o, "herald", &s->herald);
+            if ((o = json_obj_get_obj(o, "pixoo")) != NULL) {
+                get_bool(o, "enabled", &s->pixoo);
+                get_string(o, "host", 1, s->pixoohost, sizeof(s->pixoohost));
+                get_string(o, "command", 0, s->pixoocommand, sizeof(s->pixoocommand));
+                get_long(o, "seconds", 1, &s->pixooseconds);
+                if ((v = json_obj_get(o, "after")) != NULL && v->type == JSON_STRING)
+                    for (i = 0; i < PIXOO_AFTER_COUNT; ++i)
+                        if (strcmp(v->u.str_val, after_names[i]) == 0) s->pixooafter = i;
+            }
         }
         if ((o = json_obj_get_obj(st, "colours")) != NULL)
             for (i = 0; i < SCOL_COUNT; ++i)
@@ -393,7 +409,13 @@ static int write_settings(JsonValue *st, const Settings *s)
     if ((o = child_object(st, "notify")) == NULL ||
         !json_obj_set(o, "when", json_new_string(notify_names[s->notify >= 0 && s->notify < NOTIFY_COUNT ? s->notify : 0])) ||
         !json_obj_set(o, "minseconds", json_new_int(s->notifysecs)) ||
-        !json_obj_set(o, "herald", json_new_bool(s->herald)))
+        !json_obj_set(o, "herald", json_new_bool(s->herald)) ||
+        (o = child_object(o, "pixoo")) == NULL ||
+        !json_obj_set(o, "enabled", json_new_bool(s->pixoo)) ||
+        !json_obj_set(o, "host", json_new_string(s->pixoohost)) ||
+        !json_obj_set(o, "command", json_new_string(s->pixoocommand)) ||
+        !json_obj_set(o, "seconds", json_new_int(s->pixooseconds)) ||
+        !json_obj_set(o, "after", json_new_string(after_names[s->pixooafter >= 0 && s->pixooafter < PIXOO_AFTER_COUNT ? s->pixooafter : 0])))
         return 0;
     return (o = child_object(st, "colours")) != NULL &&
            set_colours(o, colour_names, s->colours, SCOL_COUNT);

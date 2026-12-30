@@ -713,7 +713,21 @@
 #define MSG_PREFS_NOTIFY_NOTE        708
 #define MSG_NOTIFY_FAILED            709
 #define MSG_NOTIFY_DURATION          710
-#define MSG_COUNT                    711
+#define MSG_PREFS_GRP_PIXOO          711
+#define MSG_PREFS_PIXOO              712
+#define MSG_PREFS_PIXOO_HOST         713
+#define MSG_PREFS_PIXOO_COMMAND      714
+#define MSG_PREFS_PIXOO_SECS         715
+#define MSG_PREFS_PIXOO_AFTER        716
+#define MSG_PREFS_PIXOO_PREVIOUS     717
+#define MSG_PREFS_PIXOO_CLOCK        718
+#define MSG_PREFS_PIXOO_CLOUD        719
+#define MSG_PREFS_PIXOO_VISUALIZER   720
+#define MSG_PREFS_PIXOO_CUSTOM       721
+#define MSG_PREFS_PIXOO_STAY         722
+#define MSG_PREFS_PIXOO_NOTE         723
+#define MSG_PREFS_ASL_PIXOOCOMMAND   724
+#define MSG_COUNT                    725
 
 /* the built-in (English) strings, defined where TINYDEV_STRINGS is set */
 #ifdef TINYDEV_STRINGS
@@ -1429,6 +1443,20 @@ static const char *const msg_builtin[MSG_COUNT] = {
     "Reports the end of Build and of Git Fetch, Pull, Push and\nClone while no window of TinyDev is active.",
     "%s has failed.",
     "Duration: %ld:%02ld min",
+    "Pixoo display",
+    "Show on a Pi_xoo",
+    "_Address ",
+    "C_ommand ",
+    "Show for (s_econds) ",
+    "_Then ",
+    "Previous channel",
+    "Clock face",
+    "Cloud",
+    "Visualizer",
+    "Custom channel",
+    "Keep showing it",
+    "Needs PixooCtl from PixooLib (Aminet).",
+    "Choose PixooCtl",
 };
 #endif
 

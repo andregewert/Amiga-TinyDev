@@ -2168,3 +2168,45 @@ MSG_NOTIFY_FAILED (//)
 MSG_NOTIFY_DURATION (//)
 Duration: %ld:%02ld min
 ;
+MSG_PREFS_GRP_PIXOO (//)
+Pixoo display
+;
+MSG_PREFS_PIXOO (//)
+Show on a Pi_xoo
+;
+MSG_PREFS_PIXOO_HOST (//)
+_Address 
+;
+MSG_PREFS_PIXOO_COMMAND (//)
+C_ommand 
+;
+MSG_PREFS_PIXOO_SECS (//)
+Show for (s_econds) 
+;
+MSG_PREFS_PIXOO_AFTER (//)
+_Then 
+;
+MSG_PREFS_PIXOO_PREVIOUS (//)
+Previous channel
+;
+MSG_PREFS_PIXOO_CLOCK (//)
+Clock face
+;
+MSG_PREFS_PIXOO_CLOUD (//)
+Cloud
+;
+MSG_PREFS_PIXOO_VISUALIZER (//)
+Visualizer
+;
+MSG_PREFS_PIXOO_CUSTOM (//)
+Custom channel
+;
+MSG_PREFS_PIXOO_STAY (//)
+Keep showing it
+;
+MSG_PREFS_PIXOO_NOTE (//)
+Needs PixooCtl from PixooLib (Aminet).
+;
+MSG_PREFS_ASL_PIXOOCOMMAND (//)
+Choose PixooCtl
+;

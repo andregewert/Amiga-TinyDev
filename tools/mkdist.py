@@ -82,7 +82,7 @@ def main():
               os.path.join('parsers', 'e_parser'), os.path.join('parsers', 'ace_parser'), os.path.join('parsers', 'pascal_parser'),
               os.path.join('parsers', 'guide_parser')):
         copy(b('bin', f), os.path.join(PKG, f))
-    for d in ('Classes', 'Catalogs', 'Help', 'Fonts'):
+    for d in ('Classes', 'Catalogs', 'Help', 'Fonts', 'Images'):
         copytree(b('bin', d), os.path.join(PKG, d))
     pack_templates(os.path.join(PKG, 'Templates'))
 
@@ -127,6 +127,7 @@ def main():
              (NAME + '.readme', 'readme', WBPROJECT, dict(default_tool=MULTIVIEW)),
              ('LICENSE', 'license', WBPROJECT, dict(default_tool=MULTIVIEW)),
              ('Docs/README.md', 'readme', WBPROJECT, dict(default_tool=MULTIVIEW))]
+    # Images/ (read by TinyDev only) gets no icon;
     # Fonts/ gets an icon, its size drawers (Fonts/Holstein) none, as in FONTS:
     shown = ['Docs', 'Icons', 'Licenses', 'parsers', 'Classes', 'Catalogs', 'Help', 'Templates', 'Fonts']
     for top in ('Classes', 'Catalogs', 'Help'):

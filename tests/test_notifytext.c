@@ -42,6 +42,45 @@ static void test_herald(void)
     assert(!notifytext_herald_notify(out, n, "TinyDev", "", "", 0, "a", "b"));
 }
 
+/** @brief The script for a Pixoo. */
+static void test_pixoo(void)
+{
+    PixooMessage m = { "PixooCtl", "192.168.1.50", "Work:My Tools/ok.iff", "HelloBench", 0x40FF40, 15,
+                       PIXOO_CLOUD, "T:x.marker", "T:x.channel" };
+    char out[3000];
+    assert(notifytext_pixoo_width("", 0) == 0);
+    assert(notifytext_pixoo_width("Mi N", 4) == 6 + 2 + 3 + 5 - 1);
+    assert(notifytext_pixoo_script(out, sizeof(out), &m));
+    assert(strcmp(out,
+        "FailAt 21\n"
+        "PixooCtl HOST=\"192.168.1.50\" FILL=000000 IMAGE=\"Work:My Tools/ok.iff\" TEXT=\"HelloBench\""
+        " X=13 Y=52 COLOR=40FF40\n"
+        "If WARN\nSkip end\nEndIf\n"
+        "Wait 15\n"
+        "If NOT EXISTS \"T:x.marker\"\nQuit\nEndIf\n"
+        "PixooCtl HOST=\"192.168.1.50\" CHANNEL=1\n"
+        "Lab end\n"
+        "If EXISTS \"T:x.marker\"\nDelete >NIL: \"T:x.marker\" \"T:x.channel\" QUIET\nEndIf\n") == 0);
+
+    m.after = PIXOO_PREVIOUS;
+    m.command = "Work:My Tools/PixooCtl";
+    m.text = "A `name` that is much too long for it";
+    assert(notifytext_pixoo_script(out, sizeof(out), &m));
+    assert(strstr(out, "If NOT EXISTS \"T:x.channel\"\n\"Work:My Tools/PixooCtl\" >\"T:x.channel\" HOST=\"192.168.1.50\""
+                       " CMD={\"Command\":\"Channel/GetIndex\"}\nIf WARN\nSkip end\nEndIf\nEndIf\n") != NULL);
+    assert(strstr(out, "Search >NIL: \"T:x.channel\" SEARCH=\"SelectIndex*\":3\" QUIET\nIf NOT WARN\n"
+                       "\"Work:My Tools/PixooCtl\" HOST=\"192.168.1.50\" CHANNEL=3\nSkip end\nEndIf\n") != NULL);
+    /* cut to 62 pixels: 4+3 +2+4+4+6+4+2 +3 +4*4 +3 +2+4 +3 = 60, no "m" */
+    assert(strstr(out, "TEXT=\"A 'name' that is \" X=2 ") != NULL);
+
+    /* it stays: nothing after the picture but the clean-up */
+    m.after = PIXOO_STAY;
+    m.text = "";
+    assert(notifytext_pixoo_script(out, sizeof(out), &m));
+    assert(strstr(out, "Wait") == NULL && strstr(out, "CHANNEL") == NULL && strstr(out, "TEXT=") == NULL);
+    assert(!notifytext_pixoo_script(out, 100, &m));
+}
+
 /**
  * @brief Run the tests.
  * @return 0.
@@ -50,6 +89,7 @@ int main(void)
 {
     test_wanted();
     test_herald();
+    test_pixoo();
     puts("notification tests passed");
     return 0;
 }
