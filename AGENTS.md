@@ -511,6 +511,7 @@ below the tree's root.
   with Makefiles indented with tabs); the Installer copies it only into a
   drawer without one.
 - `README.md`: for users, short, maintained by the user (see `CLAUDE.md`).
+- `TODO.md`: the planned extensions (German); tick off what is done.
 - `TECHNICAL.md`: notes that concern several modules (event flow between
   TinyDev and its classes, scrolling and highlighting, editor colours and
   texteditor.gadget, the project, help and HelpViewer, class loading, build
