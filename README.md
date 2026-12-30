@@ -123,7 +123,8 @@ letters (Ä, ß ...).
 
 `HelpViewer` shows a directory of HTML help pages. Help pages can be converted from
 markdown files with `mdtohtml` (included). `TinyDev` includes a project template
-for creating help pages.
+for creating help pages. The HelpViewer has a project of its own:
+[Amiga-HelpViewer](https://github.com/andregewert/Amiga-HelpViewer).
 
 ## TinyDev-Scout
 
@@ -151,7 +152,8 @@ The shared tools in `amiga-devkit/` are a git submodule
 ([Amiga-Devkit](https://github.com/andregewert/Amiga-Devkit)), and so are
 the gadget classes (`external/reaction_gadgets/`, `external/html_gadget/`),
 Henry Spencer's regex library (`external/regex/`), the headers of OpenURL
-(`external/openurl/`) and the Kickdown project for `mdtohtml` (`external/mdtools/`). Clone with `git clone --recursive` or run
+(`external/openurl/`), the HelpViewer (`external/helpviewer/`) and the Kickdown project
+for `mdtohtml` (`external/mdtools/`). Clone with `git clone --recursive` or run
 `git submodule update --init --recursive` once. The toolchain is bebbo's amiga-gcc
 in `/opt/amiga`.
 
@@ -201,7 +203,7 @@ The installer lets you choose which icons will be installed (preset: Masonicons)
 
 TinyDev speaks English (built in) and German (`Catalogs/deutsch`). A new
 translation is a `.ct` file for `catalogs/TinyDev.cd` (and
-`src/helpviewer/catalogs/HelpViewer.cd`), as for CatComp or FlexCat; its
+`catalogs/HelpViewer.cd` of the HelpViewer project), as for CatComp or FlexCat; its
 help pages go to `package/help/<language>/`.
 
 ## Credits

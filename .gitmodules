@@ -16,3 +16,6 @@
 [submodule "external/reaction_gadgets"]
 	path = external/reaction_gadgets
 	url = https://github.com/andregewert/Amiga-ReAction-Gadgets.git
+[submodule "external/helpviewer"]
+	path = external/helpviewer
+	url = https://github.com/andregewert/Amiga-HelpViewer.git

@@ -38,7 +38,7 @@ Wo `AGENTS.md` und die Devkit-Dokumente sich widersprechen, gilt Folgendes:
   aus `catalogs/TinyDev.cd` über `S(MSG_…)` (`src/locale.c`); jeder neue Text bekommt dort
   einen Eintrag und eine Übersetzung in `catalogs/deutsch.ct`. Neue Texte kommen ans Ende:
   `OpenCatalog()` verlangt Katalogversion 1 (`CATALOG_VERSION` in `src/locale.c`, ebenso
-  bei HelpViewer und Scout). Werden Texte entfernt oder umsortiert, steigt sie dort und in
+  bei Scout). Werden Texte entfernt oder umsortiert, steigt sie dort und in
   der Zeile `## version` der `.ct`-Dateien.
   `include/tinydev_strings.h` wird erzeugt und eingecheckt. Kürzel (`_`) pro Fenster und
   Sprache eindeutig halten. Ausgaben auf `stderr` bleiben englisch.

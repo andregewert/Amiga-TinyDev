@@ -115,8 +115,10 @@ release has a tag (e.g. v1.0). It uses submodules, so clone it with
 git clone --recursive
 https://github.com/andregewert/Amiga-TinyDev
 
-The gadget classes dirtree and minimap have a project of their own:
+The gadget classes dirtree and minimap and the HelpViewer have projects of
+their own:
 https://github.com/andregewert/Amiga-ReAction-Gadgets
+https://github.com/andregewert/Amiga-HelpViewer
 
 What is not included
 --------------------
@@ -278,8 +280,10 @@ jedes Release hat ein Tag (z. B. v1.0). Er benutzt Submodule, deshalb klonen
 mit git clone --recursive
 https://github.com/andregewert/Amiga-TinyDev
 
-Die Gadget-Klassen dirtree und minimap haben ein eigenes Projekt:
+Die Gadget-Klassen dirtree und minimap sowie der HelpViewer haben eigene
+Projekte:
 https://github.com/andregewert/Amiga-ReAction-Gadgets
+https://github.com/andregewert/Amiga-HelpViewer
 
 Was nicht enthalten ist
 -----------------------

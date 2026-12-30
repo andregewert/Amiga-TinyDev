@@ -66,13 +66,12 @@ PARSER_ACE_TARGET := $(BIN_DIR)/parsers/ace_parser
 PARSER_PASCAL_TARGET := $(BIN_DIR)/parsers/pascal_parser
 PARSER_GUIDE_TARGET := $(BIN_DIR)/parsers/guide_parser
 
-# HelpViewer (src/helpviewer/): shows a directory of HTML help pages with
-# html.gadget (submodule external/html_gadget, see HTML_TARGET) and
-# dirtree.gadget. Its catalogs are src/helpviewer/catalogs/.
+# HelpViewer (submodule external/helpviewer): shows a directory of HTML help
+# pages with html.gadget (submodule external/html_gadget, see HTML_TARGET) and
+# dirtree.gadget. Its Makefile builds the program and its catalogs.
+HELPVIEWER := external/helpviewer
 HV_TARGET := $(BIN_DIR)/HelpViewer
-HV_SOURCES := src/helpviewer/helpviewer.c src/helpviewer/printwin.c src/helpviewer/htmltitle.c
-HV_OBJECTS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(HV_SOURCES))
-HV_DEPS := $(HV_OBJECTS:.o=.d)
+HV_SOURCES := $(wildcard $(HELPVIEWER)/src/*.c $(HELPVIEWER)/src/*.h $(HELPVIEWER)/catalogs/*) $(HELPVIEWER)/Makefile
 HTML_GADGET := external/html_gadget
 # OpenURL (submodule external/openurl): only its headers, the library is optional
 OPENURL := external/openurl
@@ -129,7 +128,7 @@ REGEX_CFLAGS := -DPOSIX_MISTAKE -I$(REGEX_GEN) -I$(REGEX_DIR) -w
 REGEX_OBJECTS := $(foreach n,$(REGEX_NAMES),$(REGEX_GEN)/$(n).o)
 REGEX_HOST_OBJECTS := $(foreach n,$(REGEX_NAMES),$(REGEX_GEN)/host/$(n).o)
 # (the LhA archives of tests/data/sprout/ are binary)
-LATIN1 := $(filter-out tests/data/sprout/%,$(wildcard src/*.c src/*/*.c include/*.h src/helpviewer/*.h src/helpviewer/catalogs/* src/scout/*.h src/scout/catalogs/* tests/*.c scripts/* tests-host/* catalogs/* package/*.readme package/Install $(filter %.html,$(HELP_SOURCES)) tests/data/*/* fonts/*/* LICENSE Makefile))
+LATIN1 := $(filter-out tests/data/sprout/%,$(wildcard src/*.c src/*/*.c include/*.h src/scout/*.h src/scout/catalogs/* tests/*.c scripts/* tests-host/* catalogs/* package/*.readme package/Install $(filter %.html,$(HELP_SOURCES)) tests/data/*/* fonts/*/* LICENSE Makefile))
 
 # Translations: catalogs/TinyDev.cd holds the built-in English strings,
 # catalogs/<language>.ct the translations. include/tinydev_strings.h is in
@@ -138,14 +137,12 @@ LATIN1 := $(filter-out tests/data/sprout/%,$(wildcard src/*.c src/*/*.c include/
 CATCOMP := $(DEVKIT)/tools/catcomp.py
 LANGUAGES := $(basename $(notdir $(wildcard catalogs/*.ct)))
 CATALOGS := $(foreach l,$(LANGUAGES),$(BIN_DIR)/Catalogs/$(l)/TinyDev.catalog)
-HV_LANGUAGES := $(basename $(notdir $(wildcard src/helpviewer/catalogs/*.ct)))
-HV_CATALOGS := $(foreach l,$(HV_LANGUAGES),$(BIN_DIR)/Catalogs/$(l)/HelpViewer.catalog)
 SCOUT_LANGUAGES := $(basename $(notdir $(wildcard src/scout/catalogs/*.ct)))
 SCOUT_CATALOGS := $(foreach l,$(SCOUT_LANGUAGES),$(BIN_DIR)/Catalogs/$(l)/TinyDev-Scout.catalog)
 
 .PHONY: all clean test icons dist templates charcheck-templates check-templates
 all: charcheck charcheck-templates $(TARGET) $(CLASS_GADGETS) $(HTML_TARGET) $(SCOUT_TARGET) $(SCOUT_CATALOGS) $(PARSER_C_TARGET) $(PARSER_DOS_TARGET) $(PARSER_MAKE_TARGET) $(PARSER_MARKDOWN_TARGET) $(PARSER_JSON_TARGET) $(PARSER_MARKUP_TARGET) $(PARSER_AREXX_TARGET) $(PARSER_ASM_TARGET) $(PARSER_E_TARGET) $(PARSER_ACE_TARGET) $(PARSER_PASCAL_TARGET) $(PARSER_GUIDE_TARGET) $(CATALOGS) \
-     $(HV_TARGET) $(HV_CATALOGS) $(HELP_FILES) $(SPROUT_TARGET) $(MDTOHTML_TARGET) $(FONT_TARGETS) $(FONT_LICENSES) templates
+     $(HV_TARGET) $(HELP_FILES) $(SPROUT_TARGET) $(MDTOHTML_TARGET) $(FONT_TARGETS) $(FONT_LICENSES) templates
 
 # Included after "all" so that charcheck does not become the default goal.
 include $(DEVKIT)/make/charcheck.mk
@@ -162,9 +159,8 @@ $(CLASS_DIR)/minimap.gadget: $(CLASS_DIR)/dirtree.gadget ;
 # missing or wrong comment (amiga-devkit/docs/Dokumentation.md). Generated
 # headers (catalog strings) are left out.
 include $(DEVKIT)/make/docs.mk
-DOC_SOURCES := $(filter-out include/tinydev_strings.h src/helpviewer/helpviewer_strings.h src/scout/scout_strings.h, \
+DOC_SOURCES := $(filter-out include/tinydev_strings.h src/scout/scout_strings.h, \
     $(wildcard src/*.c src/scout/*.c src/sprout/*.c src/parsers/*.c \
-               src/helpviewer/*.c src/helpviewer/*.h \
                include/*.h tests/*.c))
 $(eval $(call DOXYGEN_DOCS,docs,TinyDev,$(firstword $(subst ", ,$(shell sed -n 's/^.define APP_VERSION "\([^ ]*\).*/\1/p' include/editor.h))),$(DOC_SOURCES),$(BUILD_DIR)/docs))
 
@@ -188,18 +184,15 @@ $(BIN_DIR)/Catalogs/%/TinyDev-Scout.catalog: src/scout/catalogs/%.ct src/scout/c
 	@mkdir -p $(dir $@)
 	python3 $(CATCOMP) catalog src/scout/catalogs/TinyDev-Scout.cd $< $@
 
-src/helpviewer/helpviewer_strings.h: src/helpviewer/catalogs/HelpViewer.cd $(CATCOMP)
-	python3 $(CATCOMP) header $< $@ HELPVIEWER_STRINGS
-
-$(BIN_DIR)/Catalogs/%/HelpViewer.catalog: src/helpviewer/catalogs/%.ct src/helpviewer/catalogs/HelpViewer.cd $(CATCOMP)
-	@mkdir -p $(dir $@)
-	python3 $(CATCOMP) catalog src/helpviewer/catalogs/HelpViewer.cd $< $@
-
-$(HV_OBJECTS): CPPFLAGS += -Isrc/helpviewer -I$(HTML_GADGET)/include -I$(OPENURL)/developer/C/include
-
-$(HV_TARGET): $(HV_OBJECTS)
-	@mkdir -p $(BIN_DIR)
-	$(TARGET_CC) $(LDFLAGS) -Wl,-u,___stkinit -o $@ $(HV_OBJECTS)
+ifeq ($(wildcard $(HELPVIEWER)/src/helpviewer.c),)
+$(error $(HELPVIEWER) is missing: git submodule update --init)
+endif
+# the program and its catalogs, with our copies of the submodules it needs
+$(HV_TARGET): $(HV_SOURCES) $(wildcard $(REACTION_GADGETS)/include/*/*.h $(HTML_GADGET)/include/*/*.h)
+	$(MAKE) -C $(HELPVIEWER) PREFIX=$(AMIGA_PREFIX) B=$(CURDIR)/$(BUILD_DIR)/helpviewer O=$(CURDIR)/$(BIN_DIR) \
+		DEVKIT=$(CURDIR)/$(DEVKIT) HTML_GADGET=$(CURDIR)/$(HTML_GADGET) \
+		REACTION_GADGETS=$(CURDIR)/$(REACTION_GADGETS) OPENURL=$(CURDIR)/$(OPENURL) viewer
+	@touch $@
 
 $(BIN_DIR)/Help/%: package/help/%
 	@mkdir -p $(dir $@)
@@ -343,12 +336,11 @@ $(BUILD_DIR)/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	$(TARGET_CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
 
-test: $(BUILD_DIR)/test_syntax $(BUILD_DIR)/test_search $(BUILD_DIR)/test_bmstore $(BUILD_DIR)/test_projconf $(BUILD_DIR)/test_htmltitle $(BUILD_DIR)/test_json $(BUILD_DIR)/test_scout_rpc $(BUILD_DIR)/test_c_parser $(BUILD_DIR)/test_dos_parser $(BUILD_DIR)/test_make_parser $(BUILD_DIR)/test_markdown_parser $(BUILD_DIR)/test_json_parser $(BUILD_DIR)/test_markup_parser $(BUILD_DIR)/test_arexx_parser $(BUILD_DIR)/test_asm_parser $(BUILD_DIR)/test_e_parser $(BUILD_DIR)/test_ace_parser $(BUILD_DIR)/test_pascal_parser $(BUILD_DIR)/test_guide_parser $(BUILD_DIR)/test_scout_store $(BUILD_DIR)/test_rules $(BUILD_DIR)/test_filetypes $(BUILD_DIR)/test_appprefs $(BUILD_DIR)/test_gitstatus $(BUILD_DIR)/test_linediff $(BUILD_DIR)/test_buildmsg $(BUILD_DIR)/test_comment $(BUILD_DIR)/test_sprout_tmpl $(BUILD_DIR)/test_sprout_lha
+test: $(BUILD_DIR)/test_syntax $(BUILD_DIR)/test_search $(BUILD_DIR)/test_bmstore $(BUILD_DIR)/test_projconf $(BUILD_DIR)/test_json $(BUILD_DIR)/test_scout_rpc $(BUILD_DIR)/test_c_parser $(BUILD_DIR)/test_dos_parser $(BUILD_DIR)/test_make_parser $(BUILD_DIR)/test_markdown_parser $(BUILD_DIR)/test_json_parser $(BUILD_DIR)/test_markup_parser $(BUILD_DIR)/test_arexx_parser $(BUILD_DIR)/test_asm_parser $(BUILD_DIR)/test_e_parser $(BUILD_DIR)/test_ace_parser $(BUILD_DIR)/test_pascal_parser $(BUILD_DIR)/test_guide_parser $(BUILD_DIR)/test_scout_store $(BUILD_DIR)/test_rules $(BUILD_DIR)/test_filetypes $(BUILD_DIR)/test_appprefs $(BUILD_DIR)/test_gitstatus $(BUILD_DIR)/test_linediff $(BUILD_DIR)/test_buildmsg $(BUILD_DIR)/test_comment $(BUILD_DIR)/test_sprout_tmpl $(BUILD_DIR)/test_sprout_lha
 	./$(BUILD_DIR)/test_syntax
 	./$(BUILD_DIR)/test_search
 	./$(BUILD_DIR)/test_bmstore
 	./$(BUILD_DIR)/test_projconf
-	./$(BUILD_DIR)/test_htmltitle
 	./$(BUILD_DIR)/test_json
 	./$(BUILD_DIR)/test_scout_rpc
 	./$(BUILD_DIR)/test_c_parser
@@ -385,58 +377,6 @@ $(BUILD_DIR)/test_search: src/search.c tests/test_search.c include/search.h $(RE
 $(BUILD_DIR)/test_bmstore: src/bmstore.c src/json.c tests/test_bmstore.c include/bmstore.h include/json.h
 	@mkdir -p $(BUILD_DIR)
 	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/bmstore.c src/json.c tests/test_bmstore.c
-
-$(BUILD_DIR)/test_htmltitle: src/helpviewer/htmltitle.c tests/test_htmltitle.c src/helpviewer/htmltitle.h
-	@mkdir -p $(BUILD_DIR)
-	$(HOST_CC) -Isrc/helpviewer -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/helpviewer/htmltitle.c tests/test_htmltitle.c
-
-$(BUILD_DIR)/test_sprout_lha: src/sprout/sprout_lha.c tests/test_sprout_lha.c include/sprout_lha.h $(wildcard tests/data/sprout/*)
-	@mkdir -p $(BUILD_DIR)
-	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/sprout/sprout_lha.c tests/test_sprout_lha.c
-
-# Build the C templates with the compilers installed here (optional: not part
-# of "make" or "make test"; a compiler that is missing is skipped).
-VBCC_DIR ?= /opt/vbcc
-TEMPLATE_NDK ?= /opt/amiga/m68k-amigaos/ndk-include
-check-templates: $(BUILD_DIR)/tmpl_generate
-	python3 tools/check_templates.py --generator $(BUILD_DIR)/tmpl_generate --templates templates \
-		--work $(BUILD_DIR)/check-templates --vbcc $(VBCC_DIR) --ndk $(TEMPLATE_NDK) --gcc $(TARGET_CC)
-
-$(BUILD_DIR)/tmpl_generate: src/sprout/sprout_tmpl.c src/json.c tests/tmpl_generate.c include/sprout_tmpl.h include/json.h
-	@mkdir -p $(dir $@)
-	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/sprout/sprout_tmpl.c src/json.c tests/tmpl_generate.c
-
-$(BUILD_DIR)/test_sprout_tmpl: src/sprout/sprout_tmpl.c src/json.c tests/test_sprout_tmpl.c include/sprout_tmpl.h include/json.h
-	@mkdir -p $(BUILD_DIR)
-	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/sprout/sprout_tmpl.c src/json.c tests/test_sprout_tmpl.c
-
-$(BUILD_DIR)/test_projconf: src/projconf.c src/json.c tests/test_projconf.c include/projconf.h include/json.h
-	@mkdir -p $(BUILD_DIR)
-	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/projconf.c src/json.c tests/test_projconf.c
-
-$(BUILD_DIR)/test_filetypes: src/filetypes.c src/json.c tests/test_filetypes.c include/filetypes.h include/json.h
-	@mkdir -p $(BUILD_DIR)
-	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/filetypes.c src/json.c tests/test_filetypes.c
-
-$(BUILD_DIR)/test_appprefs: src/appprefs.c src/json.c tests/test_appprefs.c include/appprefs.h include/json.h
-	@mkdir -p $(BUILD_DIR)
-	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/appprefs.c src/json.c tests/test_appprefs.c
-
-$(BUILD_DIR)/test_gitstatus: src/gitstatus.c tests/test_gitstatus.c include/gitstatus.h
-	@mkdir -p $(BUILD_DIR)
-	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/gitstatus.c tests/test_gitstatus.c
-
-$(BUILD_DIR)/test_linediff: src/linediff.c tests/test_linediff.c include/linediff.h
-	@mkdir -p $(BUILD_DIR)
-	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/linediff.c tests/test_linediff.c
-
-$(BUILD_DIR)/test_buildmsg: src/buildmsg.c tests/test_buildmsg.c include/buildmsg.h
-	@mkdir -p $(BUILD_DIR)
-	$(HOST_CC) -Iinclude -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/buildmsg.c tests/test_buildmsg.c
-
-$(BUILD_DIR)/test_comment: src/comment.c tests/test_comment.c include/comment.h include/rules.h
-	@mkdir -p $(BUILD_DIR)
-	$(HOST_CC) -Iinclude -DSYNTAX_HOST_TEST -std=c99 -O2 -Wall -Wextra -Wshadow -Wconversion -o $@ src/comment.c tests/test_comment.c
 
 $(BUILD_DIR)/test_json: src/json.c tests/test_json.c include/json.h
 	@mkdir -p $(BUILD_DIR)
@@ -523,4 +463,4 @@ $(BUILD_DIR)/prefs_default: src/appprefs.c src/filetypes.c src/json.c tests/pref
 clean:
 	rm -rf $(BUILD_DIR) $(BIN_DIR) dist
 
--include $(DEPS) $(SCOUT_DEPS) $(HV_DEPS) $(SPROUT_DEPS)
+-include $(DEPS) $(SCOUT_DEPS) $(SPROUT_DEPS)

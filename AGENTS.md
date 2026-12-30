@@ -325,23 +325,6 @@ below the tree's root.
   tree) of TinyDev, Scout and the parsers; strings stay 8-bit as read
   (ISO-8859-1), numbers are written back as read; no stdio, no Amiga
   headers.
-- `src/helpviewer/`: HelpViewer (`bin/HelpViewer`), a small viewer for a
-  directory of HTML help pages: dirtree.gadget on the left (HTML files
-  only, shown by their titles, natural order, index pages only via their
-  directory, directories without pages hidden, the home page's title as
-  header), html.gadget/htmlttf.gadget on the right, a text toolbar (Home,
-  Back, Forward, Open, Print), the status line at the bottom. With `PORTNAME`
-  one viewer runs per name: a later start with that name passes its
-  location through the public port `HELPVIEWER.<NAME>` (`OpenMessage`) and
-  ends; without it there is no port and every start is a viewer of its
-  own. `printwin.c` prints the page shown (taken over from Kickdown:
-  printer.device as graphics, PostScript or PDF through html.gadget 1.2,
-  options as tool types); `helpviewer.h` is what its modules share.
-  `htmltitle.c` is
-  portable (titles, links; host-tested in `tests/test_htmltitle.c`); its
-  catalogs are `src/helpviewer/catalogs/` (`helpviewer_strings.h` is
-  generated and checked in); `sample/` is a small help directory for
-  testing. It is kept self-contained so it can move to its own repository.
 - `src/parsers/`: standalone language parsers speaking the Scout protocol over
   STDIN/STDOUT (to move to `src/scout/parsers/`). The C parser is
   `c_parser.c` (the portable, heuristic analysis: lexer, preprocessor
@@ -412,7 +395,6 @@ below the tree's root.
 - `tests/test_sprout_lha.c`: host-native tests of the LhA reader with the
   archives of `tests/data/sprout/` (binary, left out of `charcheck`),
   made by `tools/mksprouttests.py` with jlha.
-- `tests/test_htmltitle.c`: host-native tests of the HelpViewer's title and link helpers.
 - `tests/test_json.c`, `tests/test_scout_rpc.c`, `tests/test_c_parser.c`:
   host-native tests for the JSON code, Scout's JSON-RPC helpers and the C
   parser (with the sample sources in `tests/data/c_parser/`, ISO-8859-1).
@@ -451,6 +433,17 @@ below the tree's root.
   `external/reaction_gadgets/include/gadgets/<name>.h`. Do not edit it:
   changes belong in `~/Dokumente/Amiga-ReAction-Gadgets`, are committed and
   pushed there, then the submodule is moved to that commit.
+- `external/helpviewer/`: git submodule (the project Amiga-HelpViewer),
+  the viewer for the help pages (`bin/HelpViewer`), also built as a package
+  of its own. Its Makefile builds the program and its catalogs (target
+  `viewer`) into `build/helpviewer/` and `bin/`, with TinyDev's copies of
+  the devkit, html.gadget, the gadget classes and OpenURL; the submodules
+  nested in it are not needed. Never call its `clean` from here, it would
+  empty `bin/`. TinyDev relies on its `PORTNAME`: one viewer per name, a
+  later start passes its location through the public port
+  `HELPVIEWER.<NAME>` and ends. Do not edit it: changes belong in
+  `~/Dokumente/Amiga-HelpViewer`, are committed and pushed there, then the
+  submodule is moved to that commit.
 - `external/html_gadget/`: git submodule (tag `v1.3`), html.gadget for the
   HelpViewer: its headers, and the class with bitmap fonts, which its own
   Makefile builds into `build/html_gadget/` (with TinyDev's devkit; its
@@ -602,7 +595,7 @@ make test
   `S(MSG_...)`. Keep the format specifiers in translations and the `_`
   shortcuts unique per window in every language. New strings go to the end:
   OpenCatalog() asks for catalog version 1 (`CATALOG_VERSION` in
-  `src/locale.c`, likewise for HelpViewer and Scout); removing or
+  `src/locale.c`, likewise for Scout); removing or
   reordering strings raises it there and in the `.ct` files.
 
 - Project data goes to the visible directory `<project>/.tinydev/` (made
