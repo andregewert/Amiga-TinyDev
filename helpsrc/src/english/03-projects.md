@@ -11,7 +11,50 @@ contents; `.info` files are hidden by default. The menu item
 *Project / Project Settings* is now available as well.
 
 ## Creating projects
-...
+
+The menu item *Project / New Project...* opens the window for creating a new
+project. There you choose a project template and the target drawer.
+
+If the git integration is switched on, the new project drawer can be made a git
+repository as well.
+
+The second page of the window asks for various options, depending on the
+template.
+
+The following project templates are included:
+
+|Template|Contents|
+|---|---|
+|Hello World|Small C program for the Shell (vbcc, gcc or SAS/C)|
+|ReAction application|C program with a ReAction user interface|
+|Commodity program|Commodity in C|
+|Shared library|Your own Amiga library|
+|ReAction gadget class|Your own gadget class|
+|Assembler program|68k assembler|
+|AmigaE program|Program in AmigaE|
+|Free Pascal program|Program in Free Pascal|
+|ACE BASIC program|Program in ACE BASIC|
+|ARexx script|Script in ARexx|
+|Applet for BenchBar|Small C program with a symbol beside the clock of BenchBar|
+|Help pages|Help pages in Markdown for the [HelpViewer](06-misc.md) or as an AmigaGuide file|
+|Template for Sprout|Framework for your own templates|
+
+For the AmigaE program you can choose between E-VO and the classic EC. With
+E-VO, the *Build* menu also offers the command *Memory check*. It makes a version
+of the program that lists memory that was never freed.
+
+The author's name and e-mail address and the usual drawer for new projects can
+be set under *Settings / Project Defaults* and are then suggested.
+
+## New files from templates
+
+There are templates for single files, too, for example for a C module with its
+header file, a Makefile or an Aminet readme. They are created with
+*Project / New File from Template...*.
+
+The template &raquo;Desktop file&laquo; describes a program for start menus and
+docks such as BenchBar. The file belongs in `SYS:S/Applications`. It contains
+all possible keys as comments, with explanations.
 
 ## Project settings
 
@@ -19,6 +62,9 @@ The project settings offer the following settings:
 
 ### Build, Run, Debug
 ...
+
+If building takes longer, TinyDev can [report](06-misc.md#notifications) its end
+while you are working in another program.
 
 ### Include drawers
 ...

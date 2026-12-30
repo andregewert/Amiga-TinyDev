@@ -115,6 +115,16 @@ wie die Sprachen von AmigaOS (<code>english</code>, <code>deutsch</code> usw.). 
 </ul>
 <p>Links zwischen den Seiten funktionieren wie gewohnt. Links ins Internet
 (<code>http:</code> und <code>https:</code>) werden mit OpenURL im Browser geöffnet.</p>
+<h2 id="suchen">Suchen</h2>
+<p><em>Bearbeiten / Suchen...</em> (Amiga+F) oder der Knopf <em>Suchen</em> öffnet ein Fenster,
+das alle Seiten der angezeigten Hilfe durchsucht. Groß- und Kleinschreibung
+spielt dabei keine Rolle.</p>
+<p>Die Liste zeigt zu jeder Textstelle den Titel der Seite und den umgebenden
+Text. Ein Doppelklick oder <em>Anzeigen</em> öffnet die Seite an der letzten
+Überschrift vor der Textstelle. Dazu muss die Überschrift einen Anker besitzen
+(<code>&lt;h2 id=&quot;name&quot;&gt;</code>); <code>mdtohtml</code> legt solche Anker automatisch an. Ohne
+Anker wird der Anfang der Seite angezeigt.</p>
+<p>Die Textstelle selbst wird auf der Seite nicht hervorgehoben.</p>
 <h2 id="drucken">Drucken</h2>
 <p>Die angezeigte Seite kann über den eingestellten Drucker als Grafik
 ausgegeben oder als PostScript oder PDF gespeichert werden. Bei Verwendung von
@@ -128,6 +138,57 @@ mitgelieferten Programm <code>mdtohtml</code> in HTML umwandeln:</p>
 <em>Erstellen</em> erzeugt die HTML-Seiten und meldet tote Links, <em>Ausführen</em> zeigt
 das Ergebnis im HelpViewer an. Auch diese Hilfe ist auf diesem Weg
 entstanden.</p>
+<h2 id="eine-amigaguide-datei-erzeugen">Eine AmigaGuide-Datei erzeugen</h2>
+<p>Aus denselben Markdown-Dateien macht das Programm <code>mdtoguide</code> eine einzelne
+AmigaGuide-Datei, die sich zum Beispiel mit MultiView anzeigen lässt:</p>
+<pre><code>mdtoguide [FROM] &lt;Datei oder Verzeichnis&gt; [TO] &lt;Guide-Datei&gt;
+          [TITLE &lt;Text&gt;] [AUTHOR &lt;Name&gt;] [VERSION &lt;Text&gt;]
+          [WIDTH &lt;n&gt;] [SPLIT &lt;Ebene&gt;] [DIALECT GitHub|CommonMark]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FROM</code></td>
+<td>Markdown-Datei oder Verzeichnis; jede Datei wird zu einer Seite</td>
+</tr>
+<tr>
+<td><code>TO</code></td>
+<td>Name der AmigaGuide-Datei</td>
+</tr>
+<tr>
+<td><code>TITLE</code></td>
+<td>Titel; ohne Angabe gilt der Titel der ersten Seite</td>
+</tr>
+<tr>
+<td><code>AUTHOR</code>, <code>VERSION</code></td>
+<td>Angaben zu Autor und Version in der Datei</td>
+</tr>
+<tr>
+<td><code>WIDTH</code></td>
+<td>Zeichen pro Zeile, 40 bis 250 (Standard: 74)</td>
+</tr>
+<tr>
+<td><code>SPLIT</code></td>
+<td>Überschriften bis zu dieser Ebene beginnen eine eigene Seite; 1 trennt nur nach Dateien</td>
+</tr>
+<tr>
+<td><code>DIALECT</code></td>
+<td>Markdown-Variante (Standard: <code>GitHub</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Links zwischen den Seiten bleiben erhalten, tote Links werden gemeldet. Bei
+mehreren Seiten steht am Ende ein Inhaltsverzeichnis. Bilder werden
+nur mit ihrem Namen erwähnt.</p>
+<p>In der Projektvorlage &raquo;Hilfeseiten&laquo; ist dieser Weg bereits
+vorbereitet: Im Menü <em>Erstellen</em> wird dazu jeweils der Befehl <em>AmigaGuide</em> für
+<em>Erstellen</em> und <em>Ausführen</em> ausgewählt.</p>
 
 
 <br>

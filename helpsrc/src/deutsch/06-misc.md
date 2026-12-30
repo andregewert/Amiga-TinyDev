@@ -29,6 +29,40 @@ Auf Wunsch öffnet TinyDev beim Start das zuletzt verwendete Projekt. Die
 Option *Letztes Projekt* befindet sich unter *Einstellungen / Allgemein*.
 Sie wirkt nur, wenn TinyDev ohne Dateien gestartet wird.
 
+## Benachrichtigungen
+
+TinyDev kann das Ende von länger laufenden Vorgängen melden: von *Erstellen*
+sowie von *Fetch*, *Pull*, *Push* und *Repository klonen* im Menü *Git*. Eine
+Meldung erscheint nur, wenn gerade kein Fenster von TinyDev aktiv ist.
+Abgebrochene Vorgänge werden nicht gemeldet.
+
+Die Einstellungen befinden sich unter *Einstellungen / Benachrichtigungen*:
+
+|Einstellung|Bedeutung|
+|---|---|
+|Melden|Immer, nur Fehlschläge oder nie|
+|Mindestdauer|Kürzere Vorgänge werden nicht gemeldet (Standard: 10 Sekunden)|
+|Mit Herald anzeigen|Zeigt die Meldung mit dem Benachrichtigungsprogramm *Herald* an|
+|Auf einem Pixoo anzeigen|Zeigt die Meldung auf einem Pixoo-Display an|
+
+### Herald
+
+*Herald* muss separat installiert und gestartet sein. Läuft es nicht, entfällt
+die Meldung. Ein Doppelklick auf die Meldung holt TinyDev in den Vordergrund.
+
+### Pixoo-Display
+
+Auf einem Pixoo-Display von Divoom (64 x 64 Pixel) erscheint ein Symbol
+für Erfolg oder Fehlschlag mit dem Namen des Projektes. Dafür wird das Programm
+`PixooCtl` aus dem Paket *PixooLib* benötigt.
+
+|Einstellung|Bedeutung|
+|---|---|
+|Adresse|Adresse des Displays im Netzwerk|
+|Befehl|Pfad zu `PixooCtl`; ohne Pfad wird es im Suchpfad gesucht|
+|Anzeigedauer|So lange bleibt die Meldung stehen (Standard: 15 Sekunden)|
+|Danach|Was das Display anschließend zeigt, zum Beispiel den vorherigen Kanal oder das Zifferblatt|
+
 ## Mitgelieferte Schriften
 
 Der Editor verwendet immer die Standardschrift des Bildschirms. TinyDev
@@ -53,6 +87,9 @@ geöffnet werden.
 Sollte nicht die korrekte Sprachversion geöffnet werden, kann
 über den Button *Öffnen* oder den Menüpunkt *Verzeichnis öffnen*
 das gewünschte Verzeichnis geöffnet werden.
+
+Mit *Bearbeiten / Suchen...* (Amiga+F) lassen sich alle Hilfeseiten nach einem
+Text [durchsuchen](10-components/01-helpviewer.md#suchen).
 
 ### Truetype-Rendering aktivieren
 

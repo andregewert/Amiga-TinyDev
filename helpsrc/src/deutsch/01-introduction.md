@@ -33,9 +33,16 @@ Compilersysteme mit, sodass bei Vorhandensein dieser Systeme direkt
 Die Installation erfolgt über das beiliegende Installer-Skript. Alle
 Bestandteile landen in einem gemeinsamen Verzeichnis; Assigns oder Änderungen
 an der `user-startup` sind nicht notwendig. Zum Deinstallieren genügt es,
-dieses Verzeichnis zu löschen. Lediglich die mitgelieferten Schriften und
-eine Kopie von `mdtohtml` werden auf Wunsch zusätzlich nach `FONTS:`
-bzw. `C:` kopiert.
+dieses Verzeichnis zu löschen.
+
+Auf Wunsch richtet der Installer außerdem Folgendes ein. TinyDev selbst
+benötigt nichts davon:
+
+- die mitgelieferten Schriften in `FONTS:`
+- Kopien von `mdtohtml` und `mdtoguide` in `C:`
+- die Gadget-Klassen in `SYS:Classes/Gadgets`, damit auch andere Programme sie
+  verwenden können
+- einen Eintrag im Startmenü von BenchBar (`SYS:S/Applications`)
 
 Für ein Update wird bei der Installation einfach dasselbe Ziel noch einmal
 ausgewählt. Die Einstellungen bleiben dabei erhalten.

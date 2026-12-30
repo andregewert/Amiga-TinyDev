@@ -25,11 +25,93 @@ bookmarks).</p>
 contents; <code>.info</code> files are hidden by default. The menu item
 <em>Project / Project Settings</em> is now available as well.</p>
 <h2 id="creating-projects">Creating projects</h2>
-<p>...</p>
+<p>The menu item <em>Project / New Project...</em> opens the window for creating a new
+project. There you choose a project template and the target drawer.</p>
+<p>If the git integration is switched on, the new project drawer can be made a git
+repository as well.</p>
+<p>The second page of the window asks for various options, depending on the
+template.</p>
+<p>The following project templates are included:</p>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hello World</td>
+<td>Small C program for the Shell (vbcc, gcc or SAS/C)</td>
+</tr>
+<tr>
+<td>ReAction application</td>
+<td>C program with a ReAction user interface</td>
+</tr>
+<tr>
+<td>Commodity program</td>
+<td>Commodity in C</td>
+</tr>
+<tr>
+<td>Shared library</td>
+<td>Your own Amiga library</td>
+</tr>
+<tr>
+<td>ReAction gadget class</td>
+<td>Your own gadget class</td>
+</tr>
+<tr>
+<td>Assembler program</td>
+<td>68k assembler</td>
+</tr>
+<tr>
+<td>AmigaE program</td>
+<td>Program in AmigaE</td>
+</tr>
+<tr>
+<td>Free Pascal program</td>
+<td>Program in Free Pascal</td>
+</tr>
+<tr>
+<td>ACE BASIC program</td>
+<td>Program in ACE BASIC</td>
+</tr>
+<tr>
+<td>ARexx script</td>
+<td>Script in ARexx</td>
+</tr>
+<tr>
+<td>Applet for BenchBar</td>
+<td>Small C program with a symbol beside the clock of BenchBar</td>
+</tr>
+<tr>
+<td>Help pages</td>
+<td>Help pages in Markdown for the <a href="06-misc.html">HelpViewer</a> or as an AmigaGuide file</td>
+</tr>
+<tr>
+<td>Template for Sprout</td>
+<td>Framework for your own templates</td>
+</tr>
+</tbody>
+</table>
+<p>For the AmigaE program you can choose between E-VO and the classic EC. With
+E-VO, the <em>Build</em> menu also offers the command <em>Memory check</em>. It makes a version
+of the program that lists memory that was never freed.</p>
+<p>The author&#x27;s name and e-mail address and the usual drawer for new projects can
+be set under <em>Settings / Project Defaults</em> and are then suggested.</p>
+<h2 id="new-files-from-templates">New files from templates</h2>
+<p>There are templates for single files, too, for example for a C module with its
+header file, a Makefile or an Aminet readme. They are created with
+<em>Project / New File from Template...</em>.</p>
+<p>The template &raquo;Desktop file&laquo; describes a program for start menus and
+docks such as BenchBar. The file belongs in <code>SYS:S/Applications</code>. It contains
+all possible keys as comments, with explanations.</p>
 <h2 id="project-settings">Project settings</h2>
 <p>The project settings offer the following settings:</p>
 <h3 id="build-run-debug">Build, Run, Debug</h3>
 <p>...</p>
+<p>If building takes longer, TinyDev can <a href="06-misc.html#notifications">report</a> its end
+while you are working in another program.</p>
 <h3 id="include-drawers">Include drawers</h3>
 <p>...</p>
 <h3 id="git">Git</h3>

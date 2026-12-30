@@ -38,8 +38,13 @@ Folgende Projektvorlagen werden mitgeliefert:
 |Free-Pascal-Programm|Programm in Free Pascal|
 |ACE-BASIC-Programm|Programm in ACE BASIC|
 |ARexx-Skript|Skript in ARexx|
-|Hilfeseiten|Hilfeseiten in Markdown für den [HelpViewer](10-components/01-helpviewer.md)|
+|Applet für BenchBar|Kleines C-Programm mit einem Symbol neben der Uhr von BenchBar|
+|Hilfeseiten|Hilfeseiten in Markdown für den [HelpViewer](10-components/01-helpviewer.md) oder als AmigaGuide-Datei|
 |Vorlage für Sprout|Grundgerüst für [eigene Vorlagen](07-extending-tinydev.md)|
+
+Beim AmigaE-Programm kann zwischen E-VO und dem klassischen EC gewählt werden.
+Mit E-VO steht im Menü *Erstellen* zusätzlich der Befehl *Memory check* bereit.
+Er erzeugt eine Programmversion, die nicht freigegebenen Speicher auflistet.
 
 Name und E-Mail-Adresse des Autors sowie das übliche Verzeichnis für neue
 Projekte lassen sich unter *Einstellungen / Projektvorgaben* hinterlegen und
@@ -50,6 +55,10 @@ werden dann vorgeschlagen.
 Auch für einzelne Dateien gibt es Vorlagen, etwa für ein C-Modul mit
 Header-Datei, ein Makefile oder eine Aminet-Readme. Sie werden über
 *Projekt / Neue Datei aus Vorlage...* angelegt.
+
+Die Vorlage &raquo;Desktop-Datei&laquo; beschreibt ein Programm für Startmenüs
+und Docks wie BenchBar. Die Datei gehört nach `SYS:S/Applications`. Alle
+möglichen Schlüsselwörter sind als Kommentare enthalten und dort erklärt.
 
 ## Der Verzeichnisbaum
 
@@ -111,6 +120,10 @@ die betroffene Datei an der entsprechenden Zeile. Dies funktioniert
 mit den Meldungen von gcc, vbcc, vasm, BAsm, SAS/C, Free Pascal und AmigaE.
 Die Befehle für *Ausführen* und *Debuggen* werden dagegen in einem eigenen
 Konsolenfenster gestartet.
+
+Dauert das Erstellen länger, kann TinyDev das Ende
+[melden](06-misc.md#benachrichtigungen), während in einem anderen Programm
+gearbeitet wird.
 
 ### Include-Verzeichnisse
 

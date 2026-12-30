@@ -20,3 +20,6 @@ therefore still to be considered experimental.
 Furthermore, working with it comfortably needs a fairly fast Amiga and a
 hard disk as fast as possible. The am-git executable alone is almost
 5 MB in size!
+
+The end of Fetch, Pull, Push and Clone can be [reported](06-misc.md#notifications)
+while you are working in another program.

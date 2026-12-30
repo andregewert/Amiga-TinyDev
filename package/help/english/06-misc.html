@@ -16,6 +16,71 @@
 <hr>
 
 <h1 id="other-functions">Other Functions</h1>
+<h2 id="notifications">Notifications</h2>
+<p>TinyDev can report the end of jobs that take longer: of <em>Build</em> and of <em>Fetch</em>,
+<em>Pull</em>, <em>Push</em> and <em>Clone Repository</em> in the <em>Git</em> menu. A message only appears
+while no window of TinyDev is active. Jobs you stopped are not reported.</p>
+<p>The settings are found under <em>Settings / Notifications</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Report</td>
+<td>Always, only failures or never</td>
+</tr>
+<tr>
+<td>Minimum duration</td>
+<td>Shorter jobs are not reported (default: 10 seconds)</td>
+</tr>
+<tr>
+<td>Show with Herald</td>
+<td>Shows the message with the notification program <em>Herald</em></td>
+</tr>
+<tr>
+<td>Show on a Pixoo</td>
+<td>Shows the message on a Pixoo display</td>
+</tr>
+</tbody>
+</table>
+<h3 id="herald">Herald</h3>
+<p><em>Herald</em> must be installed separately and be running. If it is not running,
+there is no message. A double-click on the message brings TinyDev to the
+front.</p>
+<h3 id="pixoo-display">Pixoo display</h3>
+<p>A Pixoo display by Divoom (64 x 64 pixels) shows a symbol for success or failure
+with the name of the project. This needs the program <code>PixooCtl</code> from the package
+<em>PixooLib</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address</td>
+<td>Address of the display in the network</td>
+</tr>
+<tr>
+<td>Command</td>
+<td>Path of <code>PixooCtl</code>; without a path it is looked for in the command path</td>
+</tr>
+<tr>
+<td>Show for</td>
+<td>How long the message stays (default: 15 seconds)</td>
+</tr>
+<tr>
+<td>Then</td>
+<td>What the display shows afterwards, for example the previous channel or the clock face</td>
+</tr>
+</tbody>
+</table>
 <h2 id="helpviewer">HelpViewer</h2>
 <p><code>HelpViewer</code> shows a directory of HTML help pages: the pages by their
 titles in a tree on the left, the page on the right, with Home, Back and
@@ -80,7 +145,72 @@ with the same <code>PORTNAME</code> opens it again.</li>
 graphics, or writes PostScript (to a file, <code>PRT:</code>, TurboPrint&#x27;s <code>PS:</code> or
 a device) or PDF; with TurboPrint only through PostScript.</li>
 </ul>
-<p><code>src/helpviewer/sample/</code> is a small help directory to try it with.</p>
+<p>The drawer <code>sample</code> of the
+<a href="https://github.com/andregewert/Amiga-HelpViewer">HelpViewer project</a> is a small
+help directory to try it with.</p>
+<h3 id="searching">Searching</h3>
+<p><em>Edit / Search...</em> (Amiga+F) or the button <em>Search</em> opens a window that searches
+all pages of the help shown. Upper and lower case do not matter.</p>
+<p>The list shows the title of the page and the surrounding text for every passage.
+A double-click or <em>Show</em> opens the page at the last heading before the
+passage. For this the heading must have an anchor (<code>&lt;h2 id=&quot;name&quot;&gt;</code>); <code>mdtohtml</code>
+makes such anchors by itself. Without an anchor, the start of the page is shown.</p>
+<p>The passage itself is not marked in the page.</p>
+<h2 id="making-help-pages">Making help pages</h2>
+<p>Help pages can be written in Markdown and converted to HTML with the
+program <code>mdtohtml</code> (included):</p>
+<pre><code>mdtohtml FROM src ALL TO Help TEMPLATE template.html
+</code></pre>
+<p>From the same Markdown files, the program <code>mdtoguide</code> makes a single AmigaGuide
+file, which can be shown with MultiView, for example:</p>
+<pre><code>mdtoguide [FROM] &lt;file or drawer&gt; [TO] &lt;guide file&gt;
+          [TITLE &lt;text&gt;] [AUTHOR &lt;name&gt;] [VERSION &lt;text&gt;]
+          [WIDTH &lt;n&gt;] [SPLIT &lt;level&gt;] [DIALECT GitHub|CommonMark]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FROM</code></td>
+<td>Markdown file or drawer; every file becomes a page</td>
+</tr>
+<tr>
+<td><code>TO</code></td>
+<td>Name of the AmigaGuide file</td>
+</tr>
+<tr>
+<td><code>TITLE</code></td>
+<td>Title; by default the title of the first page</td>
+</tr>
+<tr>
+<td><code>AUTHOR</code>, <code>VERSION</code></td>
+<td>Author and version noted in the file</td>
+</tr>
+<tr>
+<td><code>WIDTH</code></td>
+<td>Characters per line, 40 to 250 (default: 74)</td>
+</tr>
+<tr>
+<td><code>SPLIT</code></td>
+<td>Headings down to this level begin a page of their own; 1 separates by files only</td>
+</tr>
+<tr>
+<td><code>DIALECT</code></td>
+<td>Kind of Markdown (default: <code>GitHub</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Links between the pages are kept, dead links are reported. If there are several
+pages, a table of contents is added at the end. Pictures are only mentioned by
+their names.</p>
+<p>The project template &raquo;Help pages&laquo; is prepared for both ways: <em>Build</em>
+makes the HTML pages and <em>Run</em> shows them in the HelpViewer. For the guide,
+choose the command <em>AmigaGuide</em> for <em>Build</em> and <em>Run</em> in the <em>Build</em> menu.</p>
 
 
 <br>

@@ -48,6 +48,20 @@ Die folgenden Tooltypes werden vom Programm selbst geschrieben:
 Links zwischen den Seiten funktionieren wie gewohnt. Links ins Internet
 (`http:` und `https:`) werden mit OpenURL im Browser geöffnet.
 
+## Suchen
+
+*Bearbeiten / Suchen...* (Amiga+F) oder der Knopf *Suchen* öffnet ein Fenster,
+das alle Seiten der angezeigten Hilfe durchsucht. Groß- und Kleinschreibung
+spielt dabei keine Rolle.
+
+Die Liste zeigt zu jeder Textstelle den Titel der Seite und den umgebenden
+Text. Ein Doppelklick oder *Anzeigen* öffnet die Seite an der letzten
+Überschrift vor der Textstelle. Dazu muss die Überschrift einen Anker besitzen
+(`<h2 id="name">`); `mdtohtml` legt solche Anker automatisch an. Ohne
+Anker wird der Anfang der Seite angezeigt.
+
+Die Textstelle selbst wird auf der Seite nicht hervorgehoben.
+
 ## Drucken
 
 Die angezeigte Seite kann über den eingestellten Drucker als Grafik
@@ -65,3 +79,30 @@ Die Projektvorlage &raquo;Hilfeseiten&laquo; richtet alles Notwendige ein:
 *Erstellen* erzeugt die HTML-Seiten und meldet tote Links, *Ausführen* zeigt
 das Ergebnis im HelpViewer an. Auch diese Hilfe ist auf diesem Weg
 entstanden.
+
+## Eine AmigaGuide-Datei erzeugen
+
+Aus denselben Markdown-Dateien macht das Programm `mdtoguide` eine einzelne
+AmigaGuide-Datei, die sich zum Beispiel mit MultiView anzeigen lässt:
+
+    mdtoguide [FROM] <Datei oder Verzeichnis> [TO] <Guide-Datei>
+              [TITLE <Text>] [AUTHOR <Name>] [VERSION <Text>]
+              [WIDTH <n>] [SPLIT <Ebene>] [DIALECT GitHub|CommonMark]
+
+|Argument|Bedeutung|
+|---|---|
+|`FROM`|Markdown-Datei oder Verzeichnis; jede Datei wird zu einer Seite|
+|`TO`|Name der AmigaGuide-Datei|
+|`TITLE`|Titel; ohne Angabe gilt der Titel der ersten Seite|
+|`AUTHOR`, `VERSION`|Angaben zu Autor und Version in der Datei|
+|`WIDTH`|Zeichen pro Zeile, 40 bis 250 (Standard: 74)|
+|`SPLIT`|Überschriften bis zu dieser Ebene beginnen eine eigene Seite; 1 trennt nur nach Dateien|
+|`DIALECT`|Markdown-Variante (Standard: `GitHub`)|
+
+Links zwischen den Seiten bleiben erhalten, tote Links werden gemeldet. Bei
+mehreren Seiten steht am Ende ein Inhaltsverzeichnis. Bilder werden
+nur mit ihrem Namen erwähnt.
+
+In der Projektvorlage &raquo;Hilfeseiten&laquo; ist dieser Weg bereits
+vorbereitet: Im Menü *Erstellen* wird dazu jeweils der Befehl *AmigaGuide* für
+*Erstellen* und *Ausführen* ausgewählt.

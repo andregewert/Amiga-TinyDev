@@ -12,7 +12,7 @@ Diese Hilfe-Seiten sollen einen &Uuml;berblick
 |[Projektverwaltung](03-projects.md)|Projekte anlegen, erstellen und ausführen|
 |[Analyse-Funktionen](04-scout.md)|Syntax-Hervorhebung, Symbole, Vervollständigung|
 |[Git-Integration](05-git.md)|Versionsverwaltung mit am-git|
-|[Sonstige Funktionen](06-misc.md)|Shell, Werkzeugfenster, Hilfeseiten|
+|[Sonstige Funktionen](06-misc.md)|Shell, Werkzeugfenster, Benachrichtigungen, Hilfeseiten|
 |[TinyDev erweitern](07-extending-tinydev.md)|Eigene Vorlagen und Parser|
 |[Geschwindigkeits-Optimierungen](08-optimizations.md)|Tipps für langsamere Amigas|
 |[Bekannte Probleme](09-known-problems.md)|Einschränkungen und Abhilfen|

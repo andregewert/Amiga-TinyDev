@@ -36,6 +36,71 @@ wird, kann unter <em>Einstellungen / Erweitert</em> festgelegt werden.</p>
 <p>Auf Wunsch öffnet TinyDev beim Start das zuletzt verwendete Projekt. Die
 Option <em>Letztes Projekt</em> befindet sich unter <em>Einstellungen / Allgemein</em>.
 Sie wirkt nur, wenn TinyDev ohne Dateien gestartet wird.</p>
+<h2 id="benachrichtigungen">Benachrichtigungen</h2>
+<p>TinyDev kann das Ende von länger laufenden Vorgängen melden: von <em>Erstellen</em>
+sowie von <em>Fetch</em>, <em>Pull</em>, <em>Push</em> und <em>Repository klonen</em> im Menü <em>Git</em>. Eine
+Meldung erscheint nur, wenn gerade kein Fenster von TinyDev aktiv ist.
+Abgebrochene Vorgänge werden nicht gemeldet.</p>
+<p>Die Einstellungen befinden sich unter <em>Einstellungen / Benachrichtigungen</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Melden</td>
+<td>Immer, nur Fehlschläge oder nie</td>
+</tr>
+<tr>
+<td>Mindestdauer</td>
+<td>Kürzere Vorgänge werden nicht gemeldet (Standard: 10 Sekunden)</td>
+</tr>
+<tr>
+<td>Mit Herald anzeigen</td>
+<td>Zeigt die Meldung mit dem Benachrichtigungsprogramm <em>Herald</em> an</td>
+</tr>
+<tr>
+<td>Auf einem Pixoo anzeigen</td>
+<td>Zeigt die Meldung auf einem Pixoo-Display an</td>
+</tr>
+</tbody>
+</table>
+<h3 id="herald">Herald</h3>
+<p><em>Herald</em> muss separat installiert und gestartet sein. Läuft es nicht, entfällt
+die Meldung. Ein Doppelklick auf die Meldung holt TinyDev in den Vordergrund.</p>
+<h3 id="pixoo-display">Pixoo-Display</h3>
+<p>Auf einem Pixoo-Display von Divoom (64 x 64 Pixel) erscheint ein Symbol
+für Erfolg oder Fehlschlag mit dem Namen des Projektes. Dafür wird das Programm
+<code>PixooCtl</code> aus dem Paket <em>PixooLib</em> benötigt.</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adresse</td>
+<td>Adresse des Displays im Netzwerk</td>
+</tr>
+<tr>
+<td>Befehl</td>
+<td>Pfad zu <code>PixooCtl</code>; ohne Pfad wird es im Suchpfad gesucht</td>
+</tr>
+<tr>
+<td>Anzeigedauer</td>
+<td>So lange bleibt die Meldung stehen (Standard: 15 Sekunden)</td>
+</tr>
+<tr>
+<td>Danach</td>
+<td>Was das Display anschließend zeigt, zum Beispiel den vorherigen Kanal oder das Zifferblatt</td>
+</tr>
+</tbody>
+</table>
 <h2 id="mitgelieferte-schriften">Mitgelieferte Schriften</h2>
 <p>Der Editor verwendet immer die Standardschrift des Bildschirms. TinyDev
 bringt mit <em>Holstein</em> (16 und 17 Pixel) und <em>Tamzen</em> (15 und 16 Pixel) zwei
@@ -54,6 +119,8 @@ geöffnet werden.</p>
 <p>Sollte nicht die korrekte Sprachversion geöffnet werden, kann
 über den Button <em>Öffnen</em> oder den Menüpunkt <em>Verzeichnis öffnen</em>
 das gewünschte Verzeichnis geöffnet werden.</p>
+<p>Mit <em>Bearbeiten / Suchen...</em> (Amiga+F) lassen sich alle Hilfeseiten nach einem
+Text <a href="10-components/01-helpviewer.html#suchen">durchsuchen</a>.</p>
 <h3 id="truetype-rendering-aktivieren">Truetype-Rendering aktivieren</h3>
 <p>Über die Tooltypes des HelpViewers können verschiedene Optionen geändert
 werden, unter anderem kann zwischen dem Truetype-Renderer und dem

@@ -26,16 +26,20 @@ Among other things, TinyDev offers the following features:
 - Find and replace in multiple documents; supports regular expressions
 - Go to definition, open included files, problem list
 - Build, Run and Debug commands per project, with an output window
+- Notifications when a build or git job ends, with Herald or on a Pixoo
+  display
 - Project templates for C (vbcc, gcc, SAS/C), assembler (vasm, BAsm),
   AmigaE, Free Pascal, ACE BASIC and ARexx; the C, E and assembler
   templates start a debug build in BDebug (Barfly), EDBG or CodeProbe
+- Project template for applets of BenchBar
 - Git integration through am-git (experimental): status in the folder
   tree, commit, branches, history, tags, fetch, pull and push
 - Integrated documentation (work in progress)
     - The `HelpViewer` is a simple but functional tool for displaying the
-      supplied documentation
+      supplied documentation; it can search all pages
     - TinyDev includes a project template and all the tools needed to
-      create and edit your own help pages
+      create and edit your own help pages, as HTML pages or as an
+      AmigaGuide file
 - Extensibility without changing TinyDev:
     - You can add your own templates
     - You can add your own source code parsers
@@ -58,9 +62,10 @@ The toolbar icons need [AISS](http://aminet.net/package/util/misc/aiss46)
 or [AISS Classic](http://aminet.net/package/util/misc/aissclassic).
 Without AISS, TinyDev works, but shows no images in the toolbar.
 
-The `HelpViewer` needs the ReAction class `html.gadget`. It is
-[available](http://aminet.net/package/dev/gui/html_gadget) on Aminet or from
-its [GitHub page](https://github.com/andregewert/Amiga-HTML-Gadget).
+The `HelpViewer` uses the ReAction class `html.gadget`. It comes with TinyDev
+and does not have to be installed separately. To show the help pages with
+TrueType fonts, you also need `htmlttf.gadget` from the package
+[html_gadget](http://aminet.net/package/dev/gui/html_gadget).
 
 To open Internet links from the `HelpViewer`, you need
 [OpenURL](http://aminet.net/package/comm/www/OpenURL-7.18).
@@ -69,8 +74,16 @@ To open Internet links from the `HelpViewer`, you need
 ## Installation
 
 An installation script is provided. All required components are installed
-into the target drawer. Optionally, a copy of the Markdown converter
-`mdtohtml` can be copied to `c:`.
+into the target drawer.
+
+If you like, the installer also sets up the following. TinyDev itself needs
+none of it:
+
+- the supplied fonts in `FONTS:`
+- copies of `mdtohtml` and `mdtoguide` in `C:`
+- the gadget classes in `SYS:Classes/Gadgets`, so that other programs can use
+  them, too
+- an entry in the start menu of BenchBar (`SYS:S/Applications`)
 
 Catalogs, gadgets and parsers are loaded from the application drawer and do
 not have to be copied to the system partition. The commodity for source code

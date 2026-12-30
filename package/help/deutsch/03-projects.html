@@ -84,8 +84,12 @@ Optionen abgefragt.</p>
 <td>Skript in ARexx</td>
 </tr>
 <tr>
+<td>Applet für BenchBar</td>
+<td>Kleines C-Programm mit einem Symbol neben der Uhr von BenchBar</td>
+</tr>
+<tr>
 <td>Hilfeseiten</td>
-<td>Hilfeseiten in Markdown für den <a href="10-components/01-helpviewer.html">HelpViewer</a></td>
+<td>Hilfeseiten in Markdown für den <a href="10-components/01-helpviewer.html">HelpViewer</a> oder als AmigaGuide-Datei</td>
 </tr>
 <tr>
 <td>Vorlage für Sprout</td>
@@ -93,6 +97,9 @@ Optionen abgefragt.</p>
 </tr>
 </tbody>
 </table>
+<p>Beim AmigaE-Programm kann zwischen E-VO und dem klassischen EC gewählt werden.
+Mit E-VO steht im Menü <em>Erstellen</em> zusätzlich der Befehl <em>Memory check</em> bereit.
+Er erzeugt eine Programmversion, die nicht freigegebenen Speicher auflistet.</p>
 <p>Name und E-Mail-Adresse des Autors sowie das übliche Verzeichnis für neue
 Projekte lassen sich unter <em>Einstellungen / Projektvorgaben</em> hinterlegen und
 werden dann vorgeschlagen.</p>
@@ -100,6 +107,9 @@ werden dann vorgeschlagen.</p>
 <p>Auch für einzelne Dateien gibt es Vorlagen, etwa für ein C-Modul mit
 Header-Datei, ein Makefile oder eine Aminet-Readme. Sie werden über
 <em>Projekt / Neue Datei aus Vorlage...</em> angelegt.</p>
+<p>Die Vorlage &raquo;Desktop-Datei&laquo; beschreibt ein Programm für Startmenüs
+und Docks wie BenchBar. Die Datei gehört nach <code>SYS:S/Applications</code>. Alle
+möglichen Schlüsselwörter sind als Kommentare enthalten und dort erklärt.</p>
 <h2 id="der-verzeichnisbaum">Der Verzeichnisbaum</h2>
 <p>Ein Doppelklick auf eine Datei öffnet diese im Editor, ein Doppelklick auf
 ein Verzeichnis klappt es auf oder zu. Änderungen, die andere Programme
@@ -166,6 +176,9 @@ die betroffene Datei an der entsprechenden Zeile. Dies funktioniert
 mit den Meldungen von gcc, vbcc, vasm, BAsm, SAS/C, Free Pascal und AmigaE.
 Die Befehle für <em>Ausführen</em> und <em>Debuggen</em> werden dagegen in einem eigenen
 Konsolenfenster gestartet.</p>
+<p>Dauert das Erstellen länger, kann TinyDev das Ende
+<a href="06-misc.html#benachrichtigungen">melden</a>, während in einem anderen Programm
+gearbeitet wird.</p>
 <h3 id="include-verzeichnisse">Include-Verzeichnisse</h3>
 <p>An dieser Stelle können (und sollten!) Include-Verzeichnisse hinterlegt
 werden, die außerhalb des Projektes liegen und zusätzlich von Scout

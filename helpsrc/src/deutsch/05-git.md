@@ -82,7 +82,8 @@ Diese Funktionen benötigen ein Remote namens `origin`, dessen Adresse
 in den [Projekteinstellungen](03-projects.md) auf der Seite *Git* eingetragen
 wird. Sie laufen im Hintergrund, die Meldungen von am-git erscheinen
 im Ausgabefenster. Vor einem *Pull* werden die offenen Dokumente
-gespeichert und danach bei Bedarf neu geladen.
+gespeichert und danach bei Bedarf neu geladen. Das Ende dieser Vorgänge kann
+TinyDev auf Wunsch [melden](06-misc.md#benachrichtigungen).
 
 ## Konflikte lösen
 

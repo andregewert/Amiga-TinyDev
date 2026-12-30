@@ -13,7 +13,7 @@ Standardwerten.
 
 |Bereich|Inhalt|
 |---|---|
-|`settings`|Fenster, Ansicht, Farben, Symbolleiste, Projektvorgaben, Scout und Git|
+|`settings`|Fenster, Ansicht, Farben, Symbolleiste, Projektvorgaben, Scout, Git und Benachrichtigungen|
 |`filetypes`|Tab-Breite, Einrückung und weitere Werte je Dateityp|
 
 Zugangsdaten für Git stehen nicht in dieser Datei, siehe
