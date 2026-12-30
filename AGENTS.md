@@ -314,7 +314,7 @@ below the tree's root.
   Its design is `src/sprout/docs/Sprout.md`. Like Scout it must not
   depend on TinyDev.
 - `templates/`: the templates that come with TinyDev (HelpProject, help
-  pages in Markdown built with `mdtohtml`; HelloWorld, a
+  pages in Markdown built with `mdtohtml` or, as a guide, `mdtoguide`; HelloWorld, a
   project; the starter projects Assembler, AmigaE, AceBasic, FreePascal,
   ARexxScript, ReActionApp, Commodity, BenchBarApplet (with copies of `benchbar.h` and
   `benchbar_client.c` of Amiga-BenchBar, unchanged), SharedLibrary and GadgetClass;
@@ -468,10 +468,11 @@ below the tree's root.
   `openurl.library` (`developer/C/include`), with which the HelpViewer opens
   `http:` and `https:` links. The library is optional and opened at the
   first such link. Do not edit it.
-- `external/mdtools/`: git submodule (tag `v1.2`; the Kickdown project,
-  repository Amiga-Kickdown) for `bin/mdtohtml`, which turns a tree of Markdown files
-  into HTML pages. The Makefile compiles only its converter, unchanged and
-  without our warning flags, with the nested submodule `md4c`.
+- `external/mdtools/`: git submodule (after tag `v1.3`; the Kickdown project,
+  repository Amiga-Kickdown) for `bin/mdtohtml` and `bin/mdtoguide`, which turn a
+  tree of Markdown files into HTML pages or an AmigaGuide file. The Makefile
+  compiles only these converters, unchanged and without our warning flags, with
+  the nested submodule `md4c` and TinyDev's devkit (`natsort.c`).
   Do not edit it: changes belong in
   `~/Dokumente/Amiga-MDTools`.
 - `external/regex/`: git submodule (tag `alpha3.8p1`), Henry Spencer's POSIX
@@ -567,7 +568,7 @@ make test
   `bin/parsers/guide_parser`,
   `bin/Classes/Gadgets/<name>.gadget` (also `html.gadget`),
   `bin/Catalogs/<language>/TinyDev.catalog`, `bin/HelpViewer`,
-  `bin/Sprout`, `bin/mdtohtml`, `bin/Templates/`,
+  `bin/Sprout`, `bin/mdtohtml`, `bin/mdtoguide`, `bin/Templates/`,
   `bin/Fonts/Holstein.font` (with `Holstein/16`, `Holstein/17` and
   `Holstein.license`), `bin/Fonts/Tamzen.font` (`Tamzen/15`, `Tamzen/16`,
   `Tamzen.license`),

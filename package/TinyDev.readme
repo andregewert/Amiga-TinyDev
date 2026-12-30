@@ -99,6 +99,7 @@ Contents
  Sprout               creates projects from templates (Shell)
  Templates/           the templates of new projects and files
  mdtohtml             Markdown to HTML, also whole drawers (help pages)
+ mdtoguide            Markdown to AmigaGuide, also whole drawers
  Help/                help pages (english, deutsch)
  Classes/Gadgets/     dirtree.gadget, minimap.gadget and html.gadget
  Catalogs/            translations (German)
@@ -148,6 +149,8 @@ History
    PixooCtl from PixooLib)
  - new project template: applet for BenchBar
  - new file template: desktop file (entry in a start menu)
+ - mdtoguide: makes an AmigaGuide file of Markdown files; the template for
+   help pages can build both HTML pages and a guide
  - E-VO 3.10: its new variables are known, and the E template has a memory
    check and line numbers for exceptions
  - the source code is no longer in the archive, but on GitHub
@@ -162,7 +165,8 @@ MIT License, see LICENSE.
 regex: Henry Spencer's regular expression library, see
 Licenses/regex.license.
 html.gadget: MIT License, see LICENSE.
-mdtohtml: from Kickdown (MIT License, see LICENSE), with md4c by Martin Mitas
+mdtohtml, mdtoguide: from Kickdown (MIT License, see LICENSE), with md4c by
+Martin Mitas
 (MIT License), see Licenses/md4c.license.
 Holstein: derived from DejaVu Sans Mono (Bitstream Vera licence), see
 Fonts/Holstein.license.
@@ -273,6 +277,7 @@ Inhalt
  Sprout               erstellt Projekte aus Vorlagen (Shell)
  Templates/           die Vorlagen für neue Projekte und Dateien
  mdtohtml             Markdown nach HTML, auch ganze Schubladen
+ mdtoguide            Markdown nach AmigaGuide, auch ganze Schubladen
                       (Hilfeseiten)
  Help/                Hilfeseiten (english, deutsch)
  Classes/Gadgets/     dirtree.gadget, minimap.gadget und html.gadget
@@ -325,6 +330,8 @@ Versionsgeschichte
    einem Pixoo-Display (mit PixooCtl aus PixooLib)
  - neue Projektvorlage: Applet für BenchBar
  - neue Dateivorlage: Desktop-Datei (Eintrag in einem Startmenü)
+ - mdtoguide: macht aus Markdown-Dateien eine AmigaGuide-Datei; die Vorlage
+   für Hilfeseiten erstellt HTML-Seiten und auf Wunsch einen Guide
  - E-VO 3.10: Die neuen Variablen sind bekannt, und die E-Vorlage bietet
    eine Speicherprüfung und Zeilennummern bei Ausnahmen
  - der Quellcode liegt nicht mehr im Archiv, sondern auf GitHub
@@ -339,7 +346,8 @@ MIT-Lizenz, siehe LICENSE.
 regex: die Bibliothek für reguläre Ausdrücke von Henry Spencer, siehe
 Licenses/regex.license.
 html.gadget: MIT-Lizenz, siehe LICENSE.
-mdtohtml: aus Kickdown (MIT-Lizenz, siehe LICENSE), mit md4c von Martin Mitas
+mdtohtml, mdtoguide: aus Kickdown (MIT-Lizenz, siehe LICENSE), mit md4c von
+Martin Mitas
 (MIT-Lizenz), siehe Licenses/md4c.license.
 Holstein: abgeleitet von DejaVu Sans Mono (Bitstream-Vera-Lizenz), siehe
 Fonts/Holstein.license.

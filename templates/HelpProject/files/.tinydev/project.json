@@ -8,9 +8,11 @@
         "Delete Help ALL QUIET FORCE",
         "EndIf",
         "\"{tinydev}mdtohtml\" FROM src ALL TO Help TEMPLATE template.html"
-    ] }
+    ] },
+    { "name": "AmigaGuide", "command": "\"{tinydev}mdtoguide\" FROM src TO \"{$PROJECT}.guide\" AUTHOR \"{$AUTHOR}\"" }
   ],
   "run": [
-    { "name": "HelpViewer", "command": "\"{tinydev}HelpViewer\" Help", "default": true }
+    { "name": "HelpViewer", "command": "\"{tinydev}HelpViewer\" Help", "default": true },
+    { "name": "AmigaGuide", "command": "SYS:Utilities/MultiView \"{$PROJECT}.guide\"" }
   ]
 }

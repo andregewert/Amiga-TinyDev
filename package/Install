@@ -4,8 +4,8 @@
 ; Copyright (c) 2026 André Gewert, MIT License
 ;
 ; Everything goes into one drawer: TinyDev finds its classes, catalogs, help
-; pages, parsers, HelpViewer and mdtohtml there (PROGDIR:), so removing the
-; drawer removes TinyDev. If chosen, copies of mdtohtml, the fonts and the
+; pages, parsers, HelpViewer, mdtohtml and mdtoguide there (PROGDIR:), so removing the
+; drawer removes TinyDev. If chosen, copies of mdtohtml and mdtoguide, the fonts and the
 ; gadget classes also go to C:, FONTS: and SYS:Classes/Gadgets, and an
 ; entry for the start menu to SYS:S/Applications. TinyDev keeps its settings
 ; in TinyDev.json: an update leaves this file alone, only a new installation
@@ -88,7 +88,7 @@
             @askoptions-help)
         (choices
             (select #l "Documentation" "Dokumentation")
-            (select #l "mdtohtml also in C:" "mdtohtml zusätzlich in C:")
+            (select #l "mdtohtml, mdtoguide also in C:" "mdtohtml, mdtoguide zusätzlich in C:")
             (select #l "Fonts Holstein and Tamzen in FONTS:" "Schriften Holstein und Tamzen in FONTS:")
             (select #l "Gadget classes also in SYS:Classes" "Gadget-Klassen zusätzlich in SYS:Classes")
             (select #l "Entry in the start menu (BenchBar)" "Eintrag im Startmenü (BenchBar)"))
@@ -121,6 +121,7 @@
 (P_COPYFILE "HelpViewer")
 (P_COPYFILE "Sprout")
 (P_COPYFILE "mdtohtml")
+(P_COPYFILE "mdtoguide")
 (P_COPYFILE "TinyDev.readme")
 (P_COPYFILE "LICENSE")
 ; the default settings only into a new installation: an update keeps them
@@ -190,12 +191,19 @@
         (newname "TinyDev.info")))
 
 (if (IN #parts 1)
-    (copyfiles
-        (prompt (select #l "Copying mdtohtml to C:" "mdtohtml wird nach C: kopiert"))
-        (help @copyfiles-help)
-        (source "mdtohtml")
-        (dest "C:")
-        (confirm)))
+    (
+        (copyfiles
+            (prompt (select #l "Copying mdtohtml to C:" "mdtohtml wird nach C: kopiert"))
+            (help @copyfiles-help)
+            (source "mdtohtml")
+            (dest "C:")
+            (confirm))
+        (copyfiles
+            (prompt (select #l "Copying mdtoguide to C:" "mdtoguide wird nach C: kopiert"))
+            (help @copyfiles-help)
+            (source "mdtoguide")
+            (dest "C:")
+            (confirm))))
 
 ; the monospaced bitmap fonts Holstein (sizes 16, 17) and Tamzen (15, 16)
 ; for the screen font; they also stay in the drawer Fonts of TinyDev, with

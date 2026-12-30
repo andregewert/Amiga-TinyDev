@@ -32,21 +32,23 @@ SPROUT_SOURCES := src/sprout/sprout_main.c src/sprout/sprout_tmpl.c src/sprout/s
 SPROUT_OBJECTS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(SPROUT_SOURCES))
 SPROUT_DEPS := $(SPROUT_OBJECTS:.o=.d)
 
-# mdtohtml (submodule external/mdtools, the Kickdown project): turns a tree of
-# Markdown files into HTML pages for the HelpViewer. Only its converter is
-# compiled here, unchanged and without our warnings; md4c is a submodule of
-# that submodule.
+# mdtohtml and mdtoguide (submodule external/mdtools, the Kickdown project):
+# turn a tree of Markdown files into HTML pages for the HelpViewer or into an
+# AmigaGuide file. Only these converters are compiled here, unchanged and
+# without our warnings; md4c is a submodule of that submodule.
 MDTOOLS_DIR := external/mdtools
 MD4C_DIR := $(MDTOOLS_DIR)/md4c/src
-ifeq ($(and $(wildcard $(MDTOOLS_DIR)/src/mdtree.c),$(wildcard $(MD4C_DIR)/md4c.c)),)
+ifeq ($(and $(wildcard $(MDTOOLS_DIR)/src/mdguide.c),$(wildcard $(MD4C_DIR)/md4c.c)),)
 $(error $(MDTOOLS_DIR) is missing: git submodule update --init --recursive)
 endif
 MDTOHTML_TARGET := $(BIN_DIR)/mdtohtml
 MDTOHTML_NAMES := mdtohtml mdtree mdtree_dos mdconv entity_stub fileio
 MDTOHTML_OBJ_DIR := $(BUILD_DIR)/mdtools
 MDTOHTML_OBJECTS := $(foreach n,$(MDTOHTML_NAMES) md4c md4c-html,$(MDTOHTML_OBJ_DIR)/$(n).o)
-MDTOHTML_CFLAGS := -std=gnu99 -m68000 -msoft-float -noixemul -Os -fno-common -w -DMD4C_USE_ASCII \
-    -I$(MDTOOLS_DIR)/src -I$(MD4C_DIR)
+MDTOHTML_CFLAGS = -std=gnu99 -m68000 -msoft-float -noixemul -Os -fno-common -w -DMD4C_USE_ASCII \
+    -I$(MDTOOLS_DIR)/src -I$(MD4C_DIR) -I$(DEVKIT)/src
+MDTOGUIDE_TARGET := $(BIN_DIR)/mdtoguide
+MDTOGUIDE_OBJECTS := $(foreach n,mdtoguide mdguide natsort mdtree mdtree_dos mdconv entity_stub fileio md4c md4c-html,$(MDTOHTML_OBJ_DIR)/$(n).o)
 
 # The templates that come with TinyDev (templates/<Id>/): copied whole to
 # bin/Templates/ (PROGDIR:Templates/). Their file names may contain
@@ -145,7 +147,7 @@ SCOUT_CATALOGS := $(foreach l,$(SCOUT_LANGUAGES),$(BIN_DIR)/Catalogs/$(l)/TinyDe
 
 .PHONY: all clean test icons dist templates charcheck-templates check-templates
 all: charcheck charcheck-templates $(TARGET) $(CLASS_GADGETS) $(HTML_TARGET) $(SCOUT_TARGET) $(SCOUT_CATALOGS) $(PARSER_C_TARGET) $(PARSER_DOS_TARGET) $(PARSER_MAKE_TARGET) $(PARSER_MARKDOWN_TARGET) $(PARSER_JSON_TARGET) $(PARSER_MARKUP_TARGET) $(PARSER_AREXX_TARGET) $(PARSER_ASM_TARGET) $(PARSER_E_TARGET) $(PARSER_ACE_TARGET) $(PARSER_PASCAL_TARGET) $(PARSER_GUIDE_TARGET) $(CATALOGS) \
-     $(HV_TARGET) $(HELP_FILES) $(SPROUT_TARGET) $(MDTOHTML_TARGET) $(FONT_TARGETS) $(FONT_LICENSES) $(PIXOO_IMAGES) templates
+     $(HV_TARGET) $(HELP_FILES) $(SPROUT_TARGET) $(MDTOHTML_TARGET) $(MDTOGUIDE_TARGET) $(FONT_TARGETS) $(FONT_LICENSES) $(PIXOO_IMAGES) templates
 
 # Included after "all" so that charcheck does not become the default goal.
 include $(DEVKIT)/make/charcheck.mk
@@ -246,10 +248,19 @@ $(MDTOHTML_OBJ_DIR)/%.o: $(MD4C_DIR)/%.c
 	@mkdir -p $(dir $@)
 	$(TARGET_CC) $(MDTOHTML_CFLAGS) -c $< -o $@
 
+$(MDTOHTML_OBJ_DIR)/natsort.o: $(DEVKIT)/src/natsort.c
+	@mkdir -p $(dir $@)
+	$(TARGET_CC) $(MDTOHTML_CFLAGS) -c $< -o $@
+
 $(MDTOHTML_TARGET): $(MDTOHTML_OBJECTS)
 	@mkdir -p $(BIN_DIR)
 	$(TARGET_CC) $(LDFLAGS) -Wl,-u,___stkinit -o $(MDTOHTML_OBJ_DIR)/mdtohtml.debug $(MDTOHTML_OBJECTS)
 	$(TARGET_STRIP) -o $@ $(MDTOHTML_OBJ_DIR)/mdtohtml.debug
+
+$(MDTOGUIDE_TARGET): $(MDTOGUIDE_OBJECTS)
+	@mkdir -p $(BIN_DIR)
+	$(TARGET_CC) $(LDFLAGS) -Wl,-u,___stkinit -o $(MDTOHTML_OBJ_DIR)/mdtoguide.debug $(MDTOGUIDE_OBJECTS)
+	$(TARGET_STRIP) -o $@ $(MDTOHTML_OBJ_DIR)/mdtoguide.debug
 
 $(BIN_DIR)/Images/Pixoo-%.iff: tools/mkpixoo.py
 	python3 tools/mkpixoo.py $(BIN_DIR)/Images $*

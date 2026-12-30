@@ -74,7 +74,7 @@ def main():
     # the settings of a new installation (Makefiles indented with tabs)
     copy(b('build', 'TinyDev.json'), os.path.join(PKG, 'TinyDev.json'))
     # bin/ is laid out as on the Amiga: programs, classes, catalogs, help
-    for f in ('TinyDev', 'TinyDev-Scout', 'HelpViewer', 'Sprout', 'mdtohtml', os.path.join('parsers', 'c_parser'),
+    for f in ('TinyDev', 'TinyDev-Scout', 'HelpViewer', 'Sprout', 'mdtohtml', 'mdtoguide', os.path.join('parsers', 'c_parser'),
               os.path.join('parsers', 'dos_parser'), os.path.join('parsers', 'make_parser'),
               os.path.join('parsers', 'markdown_parser'), os.path.join('parsers', 'json_parser'),
               os.path.join('parsers', 'markup_parser'), os.path.join('parsers', 'arexx_parser'),
@@ -95,7 +95,7 @@ def main():
     copy(b('icons', 'masonicons.png'), os.path.join(docs, 'icons', 'masonicons.png'))
     copy(b('LICENSE'), os.path.join(docs, 'LICENSE'))
 
-    # licences of what is linked into the programs (html.gadget and mdtohtml
+    # licences of what is linked into the programs (html.gadget, mdtohtml and mdtoguide
     # itself are ours, see LICENSE); the fonts have theirs in Fonts/
     lic = os.path.join(PKG, 'Licenses')
     copy(b('external', 'regex', 'COPYRIGHT'), os.path.join(lic, 'regex.license'))
