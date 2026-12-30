@@ -305,7 +305,8 @@ below the tree's root.
 - `templates/`: the templates that come with TinyDev (HelpProject, help
   pages in Markdown built with `mdtohtml`; HelloWorld, a
   project; the starter projects Assembler, AmigaE, AceBasic, FreePascal,
-  ARexxScript, ReActionApp, Commodity, SharedLibrary and GadgetClass;
+  ARexxScript, ReActionApp, Commodity, BenchBarApplet (with copies of `benchbar.h` and
+  `benchbar_client.c` of Amiga-BenchBar, unchanged), SharedLibrary and GadgetClass;
   TemplateProject, a template for making templates; the file templates
   CModule, AsmModule, EModule, PascalUnit, ARexxFile, DosScript,
   MakefileFile, HtmlPage, MarkdownPage, AmigaGuide and AminetReadme) (`templates/<Id>/`

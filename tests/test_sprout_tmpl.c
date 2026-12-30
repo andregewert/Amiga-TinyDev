@@ -619,6 +619,7 @@ static void test_shipped_others(void)
         { "ARexxScript", "My_Tool.rexx", { "AUTHOR=Me", NULL } },
         { "ReActionApp", "My_Tool.c", { "AUTHOR=Me", NULL } },
         { "Commodity", "My_Tool.c", { "AUTHOR=Me", NULL } },
+        { "BenchBarApplet", "My_Tool.c", { "AUTHOR=Me", NULL } },
         { "SharedLibrary", "My_Tool.c", { "AUTHOR=Me", NULL } },
         { "GadgetClass", "My_Tool_class.c", { "AUTHOR=Me", NULL } },
         { "TemplateProject", "template.json", { NULL } },

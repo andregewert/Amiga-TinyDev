@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "kind": "project",
+  "name": "Applet for BenchBar",
+  "name[deutsch]": "Applet für BenchBar",
+  "description": "A small program with a symbol beside the clock of BenchBar, with a hint, a menu and clicks, and a Makefile for vbcc or gcc. The files of BenchBar it needs are included.",
+  "description[deutsch]": "Ein kleines Programm mit einem Symbol neben der Uhr von BenchBar, mit Hinweistext, Menü und Mausklicks und einem Makefile für vbcc oder gcc. Die nötigen Dateien von BenchBar liegen bei.",
+  "category": "C",
+  "icon": { "type": "program" },
+  "placeholders": [
+    { "key": "NAME", "label": "Program name", "label[deutsch]": "Programmname",
+      "default": "{$PROJECT.ident}",
+      "description": "The name of the program, its source file and the symbol (at most 31 characters)",
+      "description[deutsch]": "Der Name des Programms, seiner Quelldatei und des Symbols (höchstens 31 Zeichen)" },
+    { "key": "AUTHOR", "label": "Author", "label[deutsch]": "Autor", "required": true },
+    { "key": "AUTHORMAIL", "label": "E-mail", "label[deutsch]": "E-Mail",
+      "description": "The author's e-mail address (optional), below the author",
+      "description[deutsch]": "Die E-Mail-Adresse des Autors (wahlweise), unter dem Autor" },
+    { "key": "PURPOSE", "label": "Description", "label[deutsch]": "Beschreibung",
+      "default": "A lamp beside the clock",
+      "default[deutsch]": "Eine Lampe neben der Uhr" },
+    { "key": "CC", "label": "Compiler", "choices": ["vbcc", "gcc"],
+      "description": "The compiler the Makefile and the Build menu use",
+      "description[deutsch]": "Der Compiler, den das Makefile und das Menü Erstellen benutzen" }
+  ],
+  "open": ["{$NAME}.c"]
+}

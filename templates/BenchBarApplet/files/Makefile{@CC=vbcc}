@@ -1,0 +1,31 @@
+# Makefile of {$NAME}.
+#
+# Needs vbcc (the command vc, set up for AmigaOS 68k) and a make for
+# AmigaOS (GNU make); the commands run in the AmigaShell.
+
+CC = vc
+CFLAGS = -O1
+DEBUGFLAGS = -g
+
+# Where BenchBar looks for applets: this drawer, or Applets beside BenchBar
+# if that is installed in a drawer of its own.
+APPLETS = SYS:Tools/Applets
+
+{$NAME}: {$NAME}.c benchbar_client.c benchbar.h
+	$(CC) $(CFLAGS) -o {$NAME} {$NAME}.c benchbar_client.c -lamiga
+
+# The program with debug information, for a source-level debugger
+# (Build/Debug).
+{$NAME}.debug: {$NAME}.c benchbar_client.c benchbar.h
+	$(CC) $(DEBUGFLAGS) -o {$NAME}.debug {$NAME}.c benchbar_client.c -lamiga
+
+debug: {$NAME}.debug
+
+# Copy the applet to where BenchBar finds it. End it before.
+install: {$NAME}
+	Copy {$NAME} $(APPLETS) CLONE
+
+clean:
+	-Delete {$NAME} {$NAME}.debug QUIET
+
+.PHONY: clean debug install

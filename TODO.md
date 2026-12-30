@@ -12,7 +12,7 @@ Reihenfolge. In Klammern steht das Projekt, wenn es nicht (nur) TinyDev ist.
 - [x] **Desktop-Datei für TinyDev (optional)**: Der Installer schreibt sie auf Wunsch nach
   `SYS:S/Applications` (Startmenü von BenchBar, AppDb), mit Kategorie und Dateitypen.
 - [x] **Desktop-Datei für den HelpViewer (optional)** (Amiga-HelpViewer): ebenso
-- [ ] **Template für BenchBar-Applets**: C-Projekt nach `HelloApplet.c`, mit `benchbar_client.c` und
+- [x] **Template für BenchBar-Applets**: C-Projekt nach `HelloApplet.c`, mit `benchbar_client.c` und
   den Headern aus Amiga-BenchBar
 
 ## 2. Benachrichtigungen
