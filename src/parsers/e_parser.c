@@ -175,6 +175,7 @@ const char *const e_parser_functions[] = {
 const char *const e_parser_variables[] = {
     "self", "stdout", "stdin", "conout", "arg", "execbase", "dosbase", "intuitionbase",
     "gfxbase", "stdrast", "wbmessage", "mathieeesingbasbase", "exception", "exceptioninfo",
+    "exceptionline", "exceptionsrc",
     "thistask", "utilitybase",
     NULL
 };

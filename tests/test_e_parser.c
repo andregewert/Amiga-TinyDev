@@ -580,6 +580,10 @@ static void test_rpc(void)
     TEST_ASSERT(kw && json_array_length(json_obj_get_array(kw, "type")) == 9);
     TEST_ASSERT(kw && json_array_length(json_obj_get_array(kw, "constant")) > 10);
     TEST_ASSERT(kw && json_array_length(json_obj_get_array(kw, "variable")) > 10);
+    /* new in E-VO 3.10 */
+    TEST_ASSERT(strstr(json_writer_get(&out), "\"exceptionline\"") != NULL);
+    TEST_ASSERT(strstr(json_writer_get(&out), "\"exceptionsrc\"") != NULL);
+    TEST_ASSERT(strstr(json_writer_get(&out), "\"MemDebugReport\"") != NULL);
     json_value_free(v);
 
     out.length = 0;

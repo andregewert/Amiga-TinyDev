@@ -3,11 +3,13 @@
   "name": "{$PROJECT}",
   "build": [
     { "name": "Build", "command": "evo {$NAME}.e", "default": true },
-    { "name": "Debug build", "command": "evo {$NAME}.e DEBUG SYM EXENAME {$NAME}.debug" }
+    { "name": "Debug build", "command": "evo {$NAME}.e DEBUG SYM DEBUGLINENOS EXENAME {$NAME}.debug" },
+    { "name": "Memory check", "command": "evo {$NAME}.e MEMDEBUG EXENAME {$NAME}.memcheck" }
   ],
   "run": [
     { "name": "{$NAME}", "command": "{$NAME}", "default": true },
-    { "name": "With arguments", "command": "{$NAME} Amiga 3" }
+    { "name": "With arguments", "command": "{$NAME} Amiga 3" },
+    { "name": "Memory check", "command": "{$NAME}.memcheck" }
   ],
   "debug": [
     { "name": "EDBG", "command": "EDBG {$NAME}.debug", "default": true }
