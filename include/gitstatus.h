@@ -290,4 +290,18 @@ void gitshow_clear(GitShow *show);
  */
 int gitshow_parse(GitShow *show, const char *text);
 
+/**
+ * @brief Tell whether the output of am-git's fetch, pull, push or clone
+ *        reports a failure: its return code is 0 also then (0.12.1).
+ *
+ * From am-git's sources: these commands begin only their failures with
+ * their name ("push: info/refs (receive-pack) returned HTTP 404 Not
+ * Found", "clone failed: ..."), but for "pull: ... have diverged -
+ * merging"; a push the server refused ends with "Push reported failures".
+ *
+ * @param text The output.
+ * @return Non-zero if it has one.
+ */
+int gitstatus_output_failed(const char *text);
+
 #endif

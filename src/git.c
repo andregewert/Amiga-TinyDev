@@ -786,6 +786,22 @@ void git_fix_dot_drawer(EditorApp *app, const char *root)
     if (!move_contents(dot, root)) ui_error(app, S(MSG_GIT_TITLE), S(MSG_GIT_DOTFAILED));
 }
 
+int git_job_failed(const char *output)
+{
+    char path[EDITOR_PATH_MAX], *text = NULL;
+    BPTR lock;
+    int failed;
+    if (gs.clone_target[0] != '\0' && !git_is_repository(gs.clone_target)) return 1;
+    failed = datafile_read(output, &text) > 0 && gitstatus_output_failed(text);
+    free(text);
+    if (failed || !gs.pulling) return failed;
+    strcpy(path, gs.job_root);
+    if (!AddPart((STRPTR)path, (STRPTR)".git/MERGE_HEAD", sizeof(path)) ||
+        (lock = Lock((STRPTR)path, ACCESS_READ)) == 0) return 0;
+    UnLock(lock);
+    return 1;
+}
+
 /**
  * @brief The end of Fetch, Pull or Push (build_run_job()).
  * @param app The application state.
@@ -876,7 +892,7 @@ static void remote_action(EditorApp *app, ULONG id)
     gs.job = 1;
     gs.pulling = id == MID_GIT_PULL;
     strcpy(gs.job_root, root);
-    if (!build_run_job(app, S(name), text, root, job_done)) {
+    if (!build_run_job(app, S(name), text, root, NULL, job_done)) {
         gs.job = gs.pulling = 0;
         free(gs.pull_docs);
         gs.pull_docs = NULL;
@@ -930,7 +946,7 @@ int git_clone(EditorApp *app, const char *url, const char *drawer, const char *n
         return 0;
     }
     gs.job = 1;
-    if (!build_run_job(app, S(MSG_GIT_JOB_CLONE), text, drawer, clone_done)) {
+    if (!build_run_job(app, S(MSG_GIT_JOB_CLONE), text, drawer, name, clone_done)) {
         gs.job = 0;
         gs.clone_target[0] = '\0';
         return 0;

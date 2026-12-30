@@ -44,7 +44,7 @@ below the tree's root.
   projects, author and e-mail address for the templates), Advanced with Scout, the drawer of
   the temporary files, the Shell window and the output window's font, Git
   (am-git on or off, its command, and am-git's environment variables with
-  a window of its own for the lines of `AM_GIT_NETRC`), and File Types: Standard and
+  a window of its own for the lines of `AM_GIT_NETRC`), Notifications, and File Types: Standard and
   Scout's languages in a hierarchical list sharing one page),
   built like Kickdown's; it opens on the page shown when it was last
   closed ("prefspage", `settings_save_prefspage()`) if that page is there.
@@ -102,6 +102,13 @@ below the tree's root.
   Pascal or E (for the output window's jump); no Amiga headers.
 - `src/linediff.c`, `include/linediff.h`: the portable line diff (Myers
   in linear space) written as unified hunks; no Amiga headers.
+- `src/notify.c`: notifications: the end of Build and of git's Fetch, Pull,
+  Push and Clone (called from `build.c`), if the settings want it and no
+  window of TinyDev is active, sent to Herald (ARexx port `HERALD`)
+  without waiting; a double-click there comes back to a public port
+  (`TINYDEV.<n>`) and brings TinyDev to the front (`ui_to_front()`).
+- `src/notifytext.c`, `include/notifytext.h`: their portable part: whether
+  a run is reported, Herald's commands; no Amiga headers.
 - `src/comment.c`, `include/comment.h`: the portable comment toggle: the
   comment style of a language's lexical rules (line comment, comment
   word, column comment or block) and commenting or uncommenting lines;
@@ -391,6 +398,7 @@ below the tree's root.
 - `tests/test_linediff.c`: host-native tests of the line diff.
 - `tests/test_buildmsg.c`: host-native tests of the reader of compiler messages.
 - `tests/test_comment.c`: host-native tests of the comment toggle.
+- `tests/test_notifytext.c`: host-native tests of the notifications' portable part.
 - `tests/test_sprout_tmpl.c`: host-native tests of Sprout's core (also
   reads the `template.json` of the templates that come with TinyDev).
 - `tests/test_sprout_lha.c`: host-native tests of the LhA reader with the

@@ -703,7 +703,17 @@
 #define MSG_COMMENT_NONE             698
 #define MSG_PREFS_REOPEN             699
 #define MSG_PREFS_DEFGITCOLOURS      700
-#define MSG_COUNT                    701
+#define MSG_CAT_NOTIFY               701
+#define MSG_PREFS_NOTIFY_WHEN        702
+#define MSG_PREFS_NOTIFY_NEVER       703
+#define MSG_PREFS_NOTIFY_ERRORS      704
+#define MSG_PREFS_NOTIFY_ALWAYS      705
+#define MSG_PREFS_NOTIFY_SECS        706
+#define MSG_PREFS_NOTIFY_HERALD      707
+#define MSG_PREFS_NOTIFY_NOTE        708
+#define MSG_NOTIFY_FAILED            709
+#define MSG_NOTIFY_DURATION          710
+#define MSG_COUNT                    711
 
 /* the built-in (English) strings, defined where TINYDEV_STRINGS is set */
 #ifdef TINYDEV_STRINGS
@@ -1409,6 +1419,16 @@ static const char *const msg_builtin[MSG_COUNT] = {
     "The file type of this document has no comments.",
     "Last pro_ject",
     "D_efault colours",
+    "Notifications",
+    "_Report ",
+    "Never",
+    "Only failures",
+    "Always",
+    "_Minimum duration (seconds) ",
+    "Show with _Herald",
+    "Reports the end of Build and of Git Fetch, Pull, Push and\nClone while no window of TinyDev is active.",
+    "%s has failed.",
+    "Duration: %ld:%02ld min",
 };
 #endif
 

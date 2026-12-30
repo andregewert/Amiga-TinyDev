@@ -73,6 +73,10 @@
  *   keeps "am-git"), and the colours of the git states in the folder tree
  *   ("#RRGGBB", keys untracked, staged, modified and conflict); am-git's
  *   own settings are environment variables, not kept here;
+ * - "notify": messages about the end of Build and of git's Fetch, Pull,
+ *   Push and Clone, while no window of TinyDev is active: when ("never",
+ *   "errors" or "always"), "minseconds", the shortest run that is
+ *   reported, and "herald", with the notification server Herald;
  * - "colours": the colours of the highlighting, "#RRGGBB", with the keys
  *   text, keyword, string, comment, preprocessor, type, function, macro,
  *   constant and variable.
@@ -86,6 +90,14 @@ enum ToolbarMode {
     TBMODE_BOTH,        /**< images with a text below */
     TBMODE_TEXT,        /**< text only, no images are loaded */
     TBMODE_COUNT        /**< number of modes */
+};
+
+/** Which runs a notification reports the end of. */
+enum NotifyWhen {
+    NOTIFY_NEVER = 0,   /**< none */
+    NOTIFY_ERRORS,      /**< those that failed */
+    NOTIFY_ALWAYS,      /**< all (the default) */
+    NOTIFY_COUNT        /**< number of choices */
 };
 
 /** Configurable colours of the editor (syntax highlighting), in this order:
@@ -150,6 +162,9 @@ typedef struct Settings {
     int git;               /**< the git integration through am-git is on */
     char gitcommand[256];  /**< the command that runs am-git (default "am-git") */
     unsigned long gitcolours[GITCOL_COUNT]; /**< 0xRRGGBB, SettingsGitColour order */
+    int notify;            /**< NotifyWhen: the runs reported */
+    long notifysecs;       /**< the shortest run reported, in seconds (default 10) */
+    int herald;            /**< report with the notification server Herald */
     char icon_name[300];   /**< program icon without .info, for splash, About and AppIcon (not saved) */
 } Settings;
 

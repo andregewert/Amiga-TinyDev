@@ -43,6 +43,9 @@ static const char *const gitcolour_names[GITCOL_COUNT] = { "untracked", "staged"
 /** Values of "toolbar"/"show", in the order of enum ToolbarMode. */
 static const char *const tbmode_names[TBMODE_COUNT] = { "images", "both", "text" };
 
+/** Values of "notify"/"when", in the order of enum NotifyWhen. */
+static const char *const notify_names[NOTIFY_COUNT] = { "never", "errors", "always" };
+
 /** Keys of "colours", SettingsColour order. */
 static const char *const colour_names[SCOL_COUNT] = {
     "text", "keyword", "string", "comment", "preprocessor",
@@ -85,6 +88,9 @@ void settings_default(Settings *s)
     strcpy(s->tempdir, "T:");
     strcpy(s->shellwindow, "CON:");
     strcpy(s->gitcommand, "am-git");
+    s->notify = NOTIFY_ALWAYS;
+    s->notifysecs = 10;
+    s->herald = 1;
     memcpy(s->colours, settings_default_colours, sizeof(s->colours));
     memcpy(s->gitcolours, settings_default_gitcolours, sizeof(s->gitcolours));
 }
@@ -248,6 +254,13 @@ int appprefs_parse(Settings *s, const char *json)
                     if ((v = json_obj_get(o, gitcolour_names[i])) != NULL && v->type == JSON_STRING)
                         parse_colour(v->u.str_val, &s->gitcolours[i]);
         }
+        if ((o = json_obj_get_obj(st, "notify")) != NULL) {
+            if ((v = json_obj_get(o, "when")) != NULL && v->type == JSON_STRING)
+                for (i = 0; i < NOTIFY_COUNT; ++i)
+                    if (strcmp(v->u.str_val, notify_names[i]) == 0) s->notify = i;
+            get_long(o, "minseconds", 0, &s->notifysecs);
+            get_bool(o, "herald", &s->herald);
+        }
         if ((o = json_obj_get_obj(st, "colours")) != NULL)
             for (i = 0; i < SCOL_COUNT; ++i)
                 if ((v = json_obj_get(o, colour_names[i])) != NULL && v->type == JSON_STRING)
@@ -376,6 +389,11 @@ static int write_settings(JsonValue *st, const Settings *s)
         !json_obj_set(o, "command", json_new_string(s->gitcommand)) ||
         (o = child_object(o, "colours")) == NULL ||
         !set_colours(o, gitcolour_names, s->gitcolours, GITCOL_COUNT))
+        return 0;
+    if ((o = child_object(st, "notify")) == NULL ||
+        !json_obj_set(o, "when", json_new_string(notify_names[s->notify >= 0 && s->notify < NOTIFY_COUNT ? s->notify : 0])) ||
+        !json_obj_set(o, "minseconds", json_new_int(s->notifysecs)) ||
+        !json_obj_set(o, "herald", json_new_bool(s->herald)))
         return 0;
     return (o = child_object(st, "colours")) != NULL &&
            set_colours(o, colour_names, s->colours, SCOL_COUNT);

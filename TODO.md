@@ -20,7 +20,7 @@ Reihenfolge. In Klammern steht das Projekt, wenn es nicht (nur) TinyDev ist.
 Gemeinsame Grundlage: ein Modul, das das Ende eines Build- oder Git-Laufs meldet, mit
 Einstellungen, wohin und wann (z. B. nur bei Fehlern oder nur nach längeren Läufen).
 
-- [ ] **Per Herald**: ARexx-Nachricht an den Port `HERALD`; Doppelklick holt TinyDev nach vorn
+- [x] **Per Herald**: ARexx-Nachricht an den Port `HERALD`; Doppelklick holt TinyDev nach vorn
 - [ ] **Per PixooLib**: Ergebnis auf dem Pixoo über die `pixoo.library`, in einem eigenen Prozess, damit
   das Netzwerk den Editor nicht aufhält
 

@@ -1477,6 +1477,27 @@ static int ui_uniconify(EditorApp *app)
     return 1;
 }
 
+/**
+ * @brief Open the iconified main window again; if that fails, say so and
+ *        stay an icon rather than lose unsaved documents.
+ * @param app The application state.
+ */
+static void reopen_window(EditorApp *app)
+{
+    if (ui_uniconify(app)) return;
+    ui_error(app, APP_NAME, S(MSG_ERR_REOPEN));
+    DoMethod(app->window_object, WM_ICONIFY, NULL);
+}
+
+void ui_to_front(EditorApp *app)
+{
+    if (app->window == NULL) reopen_window(app);
+    if (app->window == NULL) return;
+    ScreenToFront(app->window->WScreen);
+    WindowToFront(app->window);
+    ActivateWindow(app->window);
+}
+
 static void menu_action(EditorApp *app, ULONG id)
 {
     if (id >= MID_PC_FIRST && id < MID_PC_PARENT) {
@@ -1768,7 +1789,7 @@ int ui_run(EditorApp *app)
         /* A finished minimap render job only needs to wake the loop: the
          * minimap_poll() at its end shows the new picture. */
         signals = Wait(mask | scroll_mask | minimap_mask | tree_mask | find_sigmask() |
-                       bmlist_sigmask() | outwin_sigmask() | build_sigmask() | scoutlink_sigmask() |
+                       bmlist_sigmask() | outwin_sigmask() | build_sigmask() | scoutlink_sigmask() | notify_sigmask() |
                        symlist_sigmask() | diaglist_sigmask() | complete_sigmask() | git_sigmask() |
                        SIGBREAKF_CTRL_C);
         /* See "Background updates and the mouse" in TECHNICAL.md. Only
@@ -1776,6 +1797,7 @@ int ui_run(EditorApp *app)
         defer = build_running() && ui_mouse_held();
         build_handle(app, signals);
         git_handle(app, signals);
+        notify_handle(app);
         if (!defer) scoutlink_handle(app);
         /* a shown directory changed (a file was made, deleted, renamed) */
         if ((signals & tree_mask) != 0) tree_changed = 1;
@@ -1790,13 +1812,7 @@ int ui_run(EditorApp *app)
             ULONG kind = result & WMHI_CLASSMASK;
             if (kind == WMHI_CLOSEWINDOW) { if (close_all(app)) app->running = 0; }
             else if (kind == WMHI_ICONIFY) ui_iconify(app);
-            else if (kind == WMHI_UNICONIFY) {
-                if (!ui_uniconify(app)) {
-                    /* back as an icon rather than lose unsaved documents */
-                    ui_error(app, APP_NAME, S(MSG_ERR_REOPEN));
-                    DoMethod(app->window_object, WM_ICONIFY, NULL);
-                }
-            }
+            else if (kind == WMHI_UNICONIFY) reopen_window(app);
             else if (kind == WMHI_GADGETUP && (result & WMHI_GADGETMASK) == GID_TABS) tab_event(app);
             else if (kind == WMHI_GADGETUP && (result & WMHI_GADGETMASK) == GID_TREE) tree_handle_event(app);
             else if (kind == WMHI_GADGETUP && (result & WMHI_GADGETMASK) >= GID_TREE_FROM_TEMPLATE &&
@@ -1882,6 +1898,7 @@ void ui_destroy(EditorApp *app)
     diaglist_cleanup(app);
     complete_cleanup(app);
     navigate_cleanup();
+    notify_cleanup();
     scoutlink_cleanup(app);
     outwin_cleanup(app);
     find_cleanup();

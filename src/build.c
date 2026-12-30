@@ -30,7 +30,8 @@
  *
  * build_run_job() runs another script the same way (git's Fetch, Pull and
  * Push), with the messages of the commands (pr_CES) in the output too, and
- * calls a function at its end; it shares the one slot with Build.
+ * calls a function at its end; it shares the one slot with Build. The end
+ * of both goes to notify_job_done(), unless the user stopped it.
  *
  * Run and Debug start asynchronously in a console window of their own
  * and are independent of TinyDev; their scripts stay until TinyDev quits
@@ -94,7 +95,9 @@ static struct {
     struct MsgPort *timer_port;
     struct timerequest *timer;
     int timer_open, timer_pending;
-    int errors;                         /* messages (pr_CES) into the output too */
+    int errors;                         /* messages (pr_CES) into the output too: a job, not Build */
+    char project[128];                  /* the project's name, for the notification */
+    ULONG started;                      /* when it was started (seconds) */
     void (*done_hook)(EditorApp *, LONG); /* called at the end (build_run_job()) */
 } bj;
 
@@ -394,17 +397,25 @@ static void release(void)
 static void finished(EditorApp *app)
 {
     char text[200];
+    ULONG now, micros;
+    int failed;
     /* closing writes what is still in the handle's buffer */
     if (bj.out_w != 0) Close(bj.out_w);
     bj.out_w = 0;
     read_output(app);
     outwin_flush(app);
-    if (bj.rc == 0) snprintf(text, sizeof(text), S(MSG_BUILD_DONE), bj.name);
+    failed = bj.rc != 0 || (bj.errors && git_job_failed(bj.output));
+    if (bj.rc == 0 && failed && !bj.stopping) snprintf(text, sizeof(text), S(MSG_NOTIFY_FAILED), bj.name);
+    else if (bj.rc == 0) snprintf(text, sizeof(text), S(MSG_BUILD_DONE), bj.name);
     else if (bj.stopping) snprintf(text, sizeof(text), S(MSG_BUILD_STOPPED), bj.name);
     else if (bj.rc < 0) snprintf(text, sizeof(text), S(MSG_BUILD_NOSTART), bj.name);
     else snprintf(text, sizeof(text), S(MSG_BUILD_FAILED), bj.name, (long)bj.rc);
     outwin_set_status(text, 0);
-    if (bj.rc != 0 && !bj.stopping && app->screen != NULL) DisplayBeep(app->screen);
+    if (failed && !bj.stopping && app->screen != NULL) DisplayBeep(app->screen);
+    if (!bj.stopping) {
+        CurrentTime(&now, &micros);
+        notify_job_done(app, bj.project, text, failed, now > bj.started ? (long)(now - bj.started) : 0);
+    }
     bj.running = bj.stopping = bj.done = 0;
     release();
     if (bj.done_hook != NULL) {
@@ -435,6 +446,7 @@ static void start_job(EditorApp *app, BPTR lock)
 {
     char text[200];
     struct Process *proc;
+    ULONG micros;
 
     snprintf(bj.command, sizeof(bj.command), "Execute \"%s\"", bj.script);
     if ((bj.port = CreateMsgPort()) == NULL || !open_timer() ||
@@ -452,6 +464,7 @@ static void start_job(EditorApp *app, BPTR lock)
     bj.msg.mn_Length = sizeof(bj.msg);
     bj.rc = -1;
     bj.stopping = bj.done = 0;
+    CurrentTime(&bj.started, &micros);
 
     outwin_clear(app);
     snprintf(text, sizeof(text), S(MSG_BUILD_RUNNING), bj.name);
@@ -510,13 +523,14 @@ static void start_build(EditorApp *app)
     }
     if ((lock = prepare(app, PROJ_BUILD, bj.script, bj.name)) == 0) return;
     if (!NameFromLock(lock, (STRPTR)build_dir, sizeof(build_dir))) build_dir[0] = '\0';
+    if (!ui_project_name(app, bj.project, sizeof(bj.project))) bj.project[0] = '\0';
     bj.errors = 0;
     bj.done_hook = NULL;
     start_job(app, lock);
 }
 
 int build_run_job(EditorApp *app, const char *name, const char *text, const char *dir,
-                  void (*done)(EditorApp *app, LONG rc))
+                  const char *project, void (*done)(EditorApp *app, LONG rc))
 {
     BPTR fh, lock;
     int ok;
@@ -545,6 +559,12 @@ int build_run_job(EditorApp *app, const char *name, const char *text, const char
         bj.script[0] = '\0';
         ui_error(app, name, S(MSG_BUILD_SCRIPT));
         return 0;
+    }
+    if (project != NULL) {
+        strncpy(bj.project, project, sizeof(bj.project) - 1);
+        bj.project[sizeof(bj.project) - 1] = '\0';
+    } else if (!ui_project_name(app, bj.project, sizeof(bj.project))) {
+        bj.project[0] = '\0';
     }
     bj.errors = 1;
     bj.done_hook = done;

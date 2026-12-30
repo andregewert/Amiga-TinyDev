@@ -23,6 +23,7 @@ static void test_parse(void)
     assert(d.scout && strcmp(d.tempdir, "T:") == 0 && strcmp(d.shellwindow, "CON:") == 0);
     assert(d.colours[SCOL_KEYWORD] == settings_default_colours[SCOL_KEYWORD]);
     assert(d.outfont[0] == '\0' && d.outfontsize == 0);
+    assert(d.notify == NOTIFY_ALWAYS && d.notifysecs == 10 && d.herald);
     assert(!d.git && strcmp(d.gitcommand, "am-git") == 0);
     assert(d.gitcolours[GITCOL_CONFLICT] == settings_default_gitcolours[GITCOL_CONFLICT]);
 
@@ -52,6 +53,7 @@ static void test_parse(void)
         "  \"outputfont\": { \"name\": \"Holstein.font\", \"size\": 16 },"
         "  \"git\": { \"enabled\": true, \"command\": \"Work:am-git/am-git\","
         "             \"colours\": { \"staged\": \"#010203\", \"modified\": \"x\" } },"
+        "  \"notify\": { \"when\": \"errors\", \"minseconds\": -1, \"herald\": false },"
         "  \"colours\": { \"text\": \"#102030\", \"keyword\": \"A0B0C0\", \"string\": \"#12345\","
         "                 \"comment\": 5, \"macro\": \"#GGGGGG\" }"
         "} }") == 1);
@@ -68,6 +70,7 @@ static void test_parse(void)
     assert(strcmp(s.tempdir, "RAM:") == 0);
     assert(strcmp(s.shellwindow, "CON:") == 0);        /* "" keeps the default */
     assert(strcmp(s.projectdir, "Work:Projects") == 0);
+    assert(s.notify == NOTIFY_ERRORS && s.notifysecs == 10 && !s.herald);
     assert(strcmp(s.author, "Andr\xe9 Gewert") == 0 && strcmp(s.authormail, "a@b.c") == 0);
     assert(s.colours[SCOL_TEXT] == 0x102030 && s.colours[SCOL_KEYWORD] == 0xA0B0C0);
     assert(s.colours[SCOL_STRING] == settings_default_colours[SCOL_STRING]);
@@ -131,6 +134,9 @@ static void test_format(void)
     s.git = 1;
     strcpy(s.gitcommand, "C:am-git");
     s.gitcolours[GITCOL_UNTRACKED] = 0xABCDEF;
+    s.notify = NOTIFY_NEVER;
+    s.notifysecs = 30;
+    s.herald = 0;
     s.colours[SCOL_TYPE] = 0x0a0b0c;
     strcpy(s.icon_name, "PROGDIR:TinyDev");
 
@@ -145,6 +151,7 @@ static void test_format(void)
     assert(strstr(text, "\"name\": \"Tamzen.font\"") != NULL && strstr(text, "\"size\": 15") != NULL);
     assert(strstr(text, "\"enabled\": true") != NULL && strstr(text, "\"command\": \"C:am-git\"") != NULL);
     assert(strstr(text, "\"untracked\": \"#ABCDEF\"") != NULL);
+    assert(strstr(text, "\"when\": \"never\"") != NULL && strstr(text, "\"minseconds\": 30") != NULL);
     assert(strstr(text, "PROGDIR:TinyDev") == NULL);    /* not a setting */
     settings_default(&r);
     assert(appprefs_parse(&r, text) == 1);

@@ -645,3 +645,21 @@ int gitshow_parse(GitShow *show, const char *text)
     }
     return 1;
 }
+
+int gitstatus_output_failed(const char *text)
+{
+    static const char *const starts[] = {
+        "push: ", "fetch: ", "pull: ", "clone: ", "clone failed: ", "Push reported failures"
+    };
+    static const char merging[] = "have diverged - merging";
+    const size_t m = sizeof(merging) - 1;
+    while (*text != '\0') {
+        size_t n = strcspn(text, "\r\n"), i;
+        for (i = 0; i < sizeof(starts) / sizeof(starts[0]); ++i)
+            if (strncmp(text, starts[i], strlen(starts[i])) == 0 &&
+                (n < m || strncmp(text + n - m, merging, m) != 0)) return 1;
+        text += n;
+        text += strspn(text, "\r\n");
+    }
+    return 0;
+}

@@ -2810,3 +2810,43 @@ MSG_PREFS_DEFGITCOLOURS
 Standardfa_rben
 ; D_efault colours
 ;
+MSG_CAT_NOTIFY
+Benachrichtigungen
+; Notifications
+;
+MSG_PREFS_NOTIFY_WHEN
+_Melden 
+; _Report 
+;
+MSG_PREFS_NOTIFY_NEVER
+Nie
+; Never
+;
+MSG_PREFS_NOTIFY_ERRORS
+Nur Fehlschläge
+; Only failures
+;
+MSG_PREFS_NOTIFY_ALWAYS
+Immer
+; Always
+;
+MSG_PREFS_NOTIFY_SECS
+Min_destdauer (Sekunden) 
+; _Minimum duration (seconds) 
+;
+MSG_PREFS_NOTIFY_HERALD
+Mit _Herald anzeigen
+; Show with _Herald
+;
+MSG_PREFS_NOTIFY_NOTE
+Meldet das Ende von Erstellen und von Git Fetch, Pull, Push\nund Clone, solange kein Fenster von TinyDev aktiv ist.
+; Reports the end of Build and of Git Fetch, Pull, Push and\nClone while no window of TinyDev is active.
+;
+MSG_NOTIFY_FAILED
+%s ist fehlgeschlagen.
+; %s has failed.
+;
+MSG_NOTIFY_DURATION
+Dauer: %ld:%02ld min
+; Duration: %ld:%02ld min
+;

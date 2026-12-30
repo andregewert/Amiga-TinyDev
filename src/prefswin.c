@@ -112,6 +112,7 @@ enum {
     PG_SCOUT, PG_TEMPDIR, PG_CHOOSETEMP, PG_SHELLWINDOW, PG_OUTFONTOWN, PG_OUTFONT,
     PG_GIT, PG_GITCOMMAND, PG_CHOOSEGIT, PG_GITNAME, PG_GITEMAIL, PG_GITFROMPROJECT,
     PG_GITLOGIN, PG_GITPASSWORD, PG_GITSSH, PG_GITNETRCINFO, PG_GITNETRC,
+    PG_NOTIFY, PG_NOTIFYSECS, PG_HERALD,
     PG_FT_NAME, PG_FT_STANDARD, PG_FT_TABSIZE, PG_FT_INDENTWITH, PG_FT_INDENT, PG_FT_AUTO,
     PG_FT_TABKEY, PG_FT_NUMBERS, PG_FT_CUTCOPY,
     PG_SAVE, PG_USE, PG_CANCEL,
@@ -123,12 +124,12 @@ enum {
  */
 static const LONG categories[] = {
     MSG_CAT_GENERAL, MSG_CAT_COLOURS, MSG_CAT_TOOLBAR, MSG_CAT_PROJECT, MSG_CAT_ADVANCED,
-    MSG_CAT_GIT
+    MSG_CAT_GIT, MSG_CAT_NOTIFY
 };
 /**
  * Number of categories (pages) before the file types.
  */
-#define NUMCATEGORIES 6
+#define NUMCATEGORIES 7
 /** The page of the file types (after the categories). */
 #define PAGE_FILETYPES NUMCATEGORIES
 /** LBNA_UserData of the list's nodes: the categories are their page numbers. */
@@ -138,7 +139,7 @@ static const LONG categories[] = {
 
 /** Names of the categories' pages in the setting "prefspage", categories' order. */
 static const char *const page_names[NUMCATEGORIES] = {
-    "general", "colours", "toolbar", "project", "advanced", "git"
+    "general", "colours", "toolbar", "project", "advanced", "git", "notify"
 };
 /** Prefix of a language's page in "prefspage", followed by its identifier. */
 #define PAGE_LANGUAGE "language/"
@@ -155,6 +156,12 @@ static const LONG tbmode_texts[TBMODE_COUNT] = {
     MSG_PREFS_TBMODE_IMAGES, MSG_PREFS_TBMODE_BOTH, MSG_PREFS_TBMODE_TEXT
 };
 static STRPTR tbmodes[TBMODE_COUNT + 1];      /**< the chooser's labels, filled from tbmode_texts[] */
+
+/** Labels of the chooser of the runs reported, in the order of enum NotifyWhen. */
+static const LONG notify_texts[NOTIFY_COUNT] = {
+    MSG_PREFS_NOTIFY_NEVER, MSG_PREFS_NOTIFY_ERRORS, MSG_PREFS_NOTIFY_ALWAYS
+};
+static STRPTR notify_labels[NOTIFY_COUNT + 1]; /**< the chooser's labels, filled from notify_texts[] */
 
 /** Labels and requester titles of the colours, SettingsColour order. */
 static const LONG colour_labels[SCOL_COUNT] = {
@@ -213,6 +220,7 @@ static struct {
     Object *projectdir, *author, *authormail;
     Object *scout, *tempdir, *shellwindow, *outfontown, *outfont;
     Object *git, *gitcommand, *gitname, *gitemail, *gitlogin, *gitpassword, *gitssh, *gitnetrcinfo;
+    Object *notify, *notifysecs, *herald;
     Object *ft_name, *ft_standard, *ft_tabsize, *ft_indentwith, *ft_indent, *ft_auto,
            *ft_tabkey, *ft_numbers, *ft_cutcopy;
     FileTypes *ft;          /**< the settings per file type being edited */
@@ -530,7 +538,7 @@ static void netrc_info(void)
  */
 static Object *build(EditorApp *app, const Settings *s)
 {
-    Object *general, *colours, *toolbar, *project, *advanced, *git, *filetypes;
+    Object *general, *colours, *toolbar, *project, *advanced, *git, *notify, *filetypes;
     struct TextAttr font;
     ULONG i, swatch;
     int k, own_font;
@@ -779,6 +787,30 @@ static Object *build(EditorApp *app, const Settings *s)
         LAYOUT_AddChild, (ULONG)filler(),
         TAG_END);
 
+    /* Notifications: which runs are reported, and with what */
+    for (i = 0; i < NOTIFY_COUNT; ++i) notify_labels[i] = (STRPTR)S(notify_texts[i]);
+    k = s->notify == NOTIFY_NEVER;
+    pw.notify = NewObject(CHOOSER_GetClass(), NULL,
+        GA_ID, PG_NOTIFY, GA_RelVerify, TRUE, CHOOSER_PopUp, TRUE,
+        CHOOSER_LabelArray, (ULONG)notify_labels, CHOOSER_Selected, (ULONG)s->notify, TAG_END);
+    pw.notifysecs = NewObject(INTEGER_GetClass(), NULL,
+        GA_ID, PG_NOTIFYSECS, GA_RelVerify, TRUE, GA_Disabled, (ULONG)k,
+        INTEGER_Number, (ULONG)s->notifysecs, INTEGER_Arrows, TRUE,
+        INTEGER_Minimum, 0, INTEGER_Maximum, 9999, INTEGER_MaxChars, 4, TAG_END);
+    pw.herald = NewObject(CHECKBOX_GetClass(), NULL,
+        GA_ID, PG_HERALD, GA_RelVerify, TRUE, GA_Text, (ULONG)S(MSG_PREFS_NOTIFY_HERALD),
+        GA_Disabled, (ULONG)k, CHECKBOX_Checked, (ULONG)s->herald, TAG_END);
+    notify = NewObject(LAYOUT_GetClass(), NULL, PAGE_GROUP(S(MSG_CAT_NOTIFY)),
+        LAYOUT_AddChild, (ULONG)pw.notify, FIXED,
+        CHILD_Label, (ULONG)label(S(MSG_PREFS_NOTIFY_WHEN)),
+        LAYOUT_AddChild, (ULONG)pw.notifysecs, FIXED, CHILD_WeightedWidth, 0,
+        CHILD_Label, (ULONG)label(S(MSG_PREFS_NOTIFY_SECS)),
+        LAYOUT_AddChild, (ULONG)pw.herald, FIXED,
+        LAYOUT_AddImage, (ULONG)label(S(MSG_PREFS_NOTIFY_NOTE)),
+        FIXED,
+        LAYOUT_AddChild, (ULONG)filler(),
+        TAG_END);
+
     /* File types: one page for all, filled by ft_show() */
     for (i = 0; i < 2; ++i) {
         indentwith[i] = (STRPTR)S(indentwith_texts[i]);
@@ -824,6 +856,7 @@ static Object *build(EditorApp *app, const Settings *s)
         PAGE_Add, (ULONG)project,
         PAGE_Add, (ULONG)advanced,
         PAGE_Add, (ULONG)git,
+        PAGE_Add, (ULONG)notify,
         PAGE_Add, (ULONG)filetypes,
         PAGE_Current, 0,
         TAG_END);
@@ -947,6 +980,9 @@ static void read_gadgets(Settings *s)
             s->outfontsize = ta->ta_YSize;
         }
     }
+    s->notify = (int)get(pw.notify, CHOOSER_Selected);
+    s->notifysecs = (long)(LONG)get(pw.notifysecs, INTEGER_Number);
+    s->herald = get(pw.herald, CHECKBOX_Checked) != 0;
     s->git = get(pw.git, CHECKBOX_Checked) != 0;
     {
         const char *cmd = (const char *)get(pw.gitcommand, STRINGA_TextVal);
@@ -1409,6 +1445,14 @@ int prefs_dialog(EditorApp *app, Settings *s, FileTypes *ft, GitEnv *genv)
                     set_page_gadget(pw.outfont, GA_Disabled, (ULONG)!get(pw.outfontown, CHECKBOX_Checked));
                     RefreshPageGadget((struct Gadget *)pw.outfont, pw.page, pw.win, NULL);
                     break;
+                case PG_NOTIFY: {
+                    ULONG off = get(pw.notify, CHOOSER_Selected) == NOTIFY_NEVER;
+                    set_page_gadget(pw.notifysecs, GA_Disabled, off);
+                    set_page_gadget(pw.herald, GA_Disabled, off);
+                    RefreshPageGadget((struct Gadget *)pw.notifysecs, pw.page, pw.win, NULL);
+                    RefreshPageGadget((struct Gadget *)pw.herald, pw.page, pw.win, NULL);
+                    break;
+                }
                 case PG_OUTFONT: {
                     struct gfRequest msg;
                     msg.MethodID = GFONT_REQUEST;

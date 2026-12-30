@@ -924,6 +924,12 @@ void ui_error(EditorApp *app, const char *title, const char *message);
  */
 int ui_project_name(EditorApp *app, char *out, size_t size);
 /**
+ * @brief Bring the main window (and its screen) to the front and make it
+ *        active; an iconified one is opened again.
+ * @param app The application state.
+ */
+void ui_to_front(EditorApp *app);
+/**
  * @brief Show the About window (as in Kickdown), with a requester as fallback.
  *
  * The details name the website, mail address and licence and the versions
@@ -1452,13 +1458,15 @@ int build_save_documents(EditorApp *app);
  * @param name Its name in the output window's status and messages.
  * @param text The script (lines ending with a line feed).
  * @param dir The drawer it runs in.
+ * @param project The name notifications give it (notify_job_done()), NULL
+ *        for the open project's.
  * @param done Called when it has ended, with the return code (-1 if it
  *        could not be started), or NULL.
  * @return Non-zero if it was started (otherwise a message was shown and
  *         @p done is not called).
  */
 int build_run_job(EditorApp *app, const char *name, const char *text, const char *dir,
-                  void (*done)(EditorApp *app, LONG rc));
+                  const char *project, void (*done)(EditorApp *app, LONG rc));
 /**
  * @brief Tell whether a build runs.
  * @return Non-zero if one runs.
@@ -2130,6 +2138,15 @@ int git_remote_url(const char *root, char *url, size_t size);
  */
 void git_fix_dot_drawer(EditorApp *app, const char *root);
 /**
+ * @brief Tell whether Fetch, Pull, Push or Clone failed, called at its end
+ *        before its function of build_run_job(): am-git returns 0 also
+ *        then, so its output is searched for a message (gitstatus.h),
+ *        and Pull and Clone are checked by what they left.
+ * @param output The file with its output.
+ * @return Non-zero if it failed (or left a merge with conflicts).
+ */
+int git_job_failed(const char *output);
+/**
  * @brief Remember the date and size of the files of the open documents in
  *        a repository, before am-git changes files (Pull, switching or
  *        merging branches); git_documents_reload() compares them.
@@ -2790,5 +2807,34 @@ void complete_handle(EditorApp *app);
  * @param app The application state.
  */
 void complete_cleanup(EditorApp *app);
+
+/* notify.c */
+
+/**
+ * @brief Report the end of a run in the background, if the settings want
+ *        it and no window of TinyDev is active.
+ * @param app The application state.
+ * @param project The project's name ("" if there is none).
+ * @param result What to say: the run and its result.
+ * @param failed Non-zero if it failed.
+ * @param seconds How long it took.
+ */
+void notify_job_done(EditorApp *app, const char *project, const char *result, int failed, long seconds);
+/**
+ * @brief Return the signal of the port Herald answers to.
+ * @return The mask, 0 before the first message.
+ */
+ULONG notify_sigmask(void);
+/**
+ * @brief Handle what arrived there: free the answers, come to the front
+ *        after a double-click on a message.
+ * @param app The application state.
+ */
+void notify_handle(EditorApp *app);
+/**
+ * @brief Close the port when TinyDev quits; call it before
+ *        scoutlink_cleanup(), which closes rexxsyslib.library.
+ */
+void notify_cleanup(void);
 
 #endif

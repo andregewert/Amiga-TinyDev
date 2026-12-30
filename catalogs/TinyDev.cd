@@ -2138,3 +2138,33 @@ Last pro_ject
 MSG_PREFS_DEFGITCOLOURS (//)
 D_efault colours
 ;
+MSG_CAT_NOTIFY (//)
+Notifications
+;
+MSG_PREFS_NOTIFY_WHEN (//)
+_Report 
+;
+MSG_PREFS_NOTIFY_NEVER (//)
+Never
+;
+MSG_PREFS_NOTIFY_ERRORS (//)
+Only failures
+;
+MSG_PREFS_NOTIFY_ALWAYS (//)
+Always
+;
+MSG_PREFS_NOTIFY_SECS (//)
+_Minimum duration (seconds) 
+;
+MSG_PREFS_NOTIFY_HERALD (//)
+Show with _Herald
+;
+MSG_PREFS_NOTIFY_NOTE (//)
+Reports the end of Build and of Git Fetch, Pull, Push and\nClone while no window of TinyDev is active.
+;
+MSG_NOTIFY_FAILED (//)
+%s has failed.
+;
+MSG_NOTIFY_DURATION (//)
+Duration: %ld:%02ld min
+;

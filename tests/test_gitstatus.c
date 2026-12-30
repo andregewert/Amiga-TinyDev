@@ -276,6 +276,21 @@ static void test_log(void)
     gitshow_clear(&show);
 }
 
+/** @brief Failures reported in am-git's output only. */
+static void test_output_failed(void)
+{
+    assert(gitstatus_output_failed("Ssl: SSL_connect returned 1\n"
+                                   "push: info/refs (receive-pack) returned HTTP 404 Not Found\n"));
+    assert(gitstatus_output_failed("pull: no URL set for remote 'origin'\r\n"));
+    assert(gitstatus_output_failed("fetch: x"));
+    assert(gitstatus_output_failed("clone failed: HELP@\n"));
+    assert(gitstatus_output_failed("ng refs/heads/main rejected\nPush reported failures - see lines above.\n"));
+    assert(!gitstatus_output_failed(""));
+    assert(!gitstatus_output_failed("Pushing to https://host/x\nunpack: ok\nok refs/heads/main\nPush complete.\n"));
+    assert(!gitstatus_output_failed("Pulling main from x\npull: main and origin/main have diverged - merging\n"));
+    assert(gitstatus_output_failed("pull: main and origin/main have diverged - merging\npull: missing object\n"));
+}
+
 /**
  * @brief Run the tests.
  * @return 0.
@@ -290,6 +305,7 @@ int main(void)
     test_branches();
     test_utf8();
     test_log();
+    test_output_failed();
     puts("git status tests passed");
     return 0;
 }
