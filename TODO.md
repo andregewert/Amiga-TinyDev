@@ -30,6 +30,6 @@ Einstellungen, wohin und wann (z. B. nur bei Fehlern oder nur nach längeren Lä
 - [x] **mdtoguide** (Amiga-Kickdown): gibt einen Verzeichnisbaum mit Markdown-Dateien als AmigaGuide
   aus, Gegenstück zu `mdtohtml`. Danach in TinyDev das Submodule nachziehen und das Programm in der
   Vorlage HelpProject anbieten.
-- [ ] **Einfache Suchfunktion im HelpViewer** (Amiga-HelpViewer): Suche über alle Hilfeseiten mit
+- [x] **Einfache Suchfunktion im HelpViewer** (Amiga-HelpViewer): Suche über alle Hilfeseiten mit
   Trefferliste. Treffer in der Seite hervorzuheben, geht erst mit einer Erweiterung von
   html.gadget, das bisher keine Suche hat.
