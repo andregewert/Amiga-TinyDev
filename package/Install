@@ -73,6 +73,8 @@
     (if (OR (exists "SYS:Classes/Gadgets/dirtree.gadget" (noreq))
             (exists "SYS:Classes/Gadgets/minimap.gadget" (noreq))) 8 0))
 
+; keep the choices short: if one does not fit into a line, the Installer
+; shows them all in a small font
 (set #parts
     (askoptions
         (prompt (select #l "What should be installed besides TinyDev?" "Was soll außer TinyDev installiert werden?"))
@@ -83,9 +85,9 @@
             @askoptions-help)
         (choices
             (select #l "Documentation" "Dokumentation")
-            (select #l "An additional copy of mdtohtml in C:" "Eine zusätzliche Kopie von mdtohtml in C:")
-            (select #l "The bitmap fonts Holstein and Tamzen in FONTS:" "Die Bitmap-Schriften Holstein und Tamzen in FONTS:")
-            (select #l "The gadget classes for other programs too, in SYS:Classes" "Die Gadget-Klassen auch für andere Programme, in SYS:Classes"))
+            (select #l "mdtohtml also in C:" "mdtohtml zusätzlich in C:")
+            (select #l "Fonts Holstein and Tamzen in FONTS:" "Schriften Holstein und Tamzen in FONTS:")
+            (select #l "Gadget classes also in SYS:Classes" "Gadget-Klassen zusätzlich in SYS:Classes"))
         (default (+ 1 #global))))
 
 (set #style
