@@ -7,24 +7,23 @@
 # catalogs, help pages and the fonts (Holstein, Tamzen) from bin/ (laid out as on the Amiga, so it runs
 # from the archive),
 # the templates packed as LhA archives (Templates/<Id>.lha, for Sprout),
-# the documentation (README.md converted to ISO-8859-1), the sources and
-# icons (classic icons next to the files, complete GlowIcons and NewIcons
+# the documentation (README.md converted to ISO-8859-1), the licences of
+# the libraries used and icons (classic icons next to the files, complete GlowIcons and NewIcons
 # sets in Icons/, see mkicons.py), then packs it with lha. The common parts
-# come from amiga-devkit/tools/distlib.py. Run "make dist".
+# come from amiga-devkit/tools/distlib.py. The sources are not in the
+# archive, the readme names the repository. Run "make dist".
 
 import os, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mkicons import ROOT, PARSER_C, PARSER_DOS, PARSER_MAKE, PARSER_MD, PARSER_JSON, PARSER_MARKUP, PARSER_AREXX, PARSER_ASM, PARSER_E, PARSER_ACE, PARSER_PASCAL, PARSER_GUIDE, WBDRAWER, WBTOOL, WBPROJECT  # noqa: E402  (registers the motifs)
-from distlib import copy, copytree, copy_devkit, latin1_copy, package_icons, pack  # noqa: E402
+from distlib import copy, copytree, latin1_copy, package_icons, pack, to_latin1_text  # noqa: E402
 
 NAME = 'TinyDev'
 DRAWER_ICON = NAME + '-Drawer'      # Icons/<Style>/: icon of the package drawer
 DIST = os.path.join(ROOT, 'dist')
 PKG = os.path.join(DIST, NAME)
 MULTIVIEW = 'SYS:Utilities/MultiView'
-MDTOHTML_SOURCES = ('mdtohtml.c', 'mdtree.c', 'mdtree.h', 'mdtree_dos.c', 'mdconv.c', 'mdconv.h',
-                    'entity_stub.c', 'fileio.c', 'fileio.h')
 
 
 def pack_templates(dest):
@@ -82,29 +81,14 @@ def main():
     copy(b('icons', 'preview.png'), os.path.join(docs, 'icons', 'preview.png'))
     copy(b('LICENSE'), os.path.join(docs, 'LICENSE'))
 
-    # sources in the same layout as the repository, so "make" works there
-    src = os.path.join(PKG, 'Source')
-    for d in ('src', 'include', 'sfd', 'catalogs', 'tests', 'scripts', 'tools', 'package', 'templates', 'helpsrc', 'fonts'):
-        copytree(b(d), os.path.join(src, d), ignore=('__pycache__',))
-    for f in ('Makefile', 'README.md', 'LICENSE', 'AGENTS.md', 'CLAUDE.md', 'TECHNICAL.md',
-              'screenshot.png', 'logo.png'):
-        copy(b(f), os.path.join(src, f))
-    copy(b('icons', 'preview.png'), os.path.join(src, 'icons', 'preview.png'))
-    copytree(b('external', 'regex'), os.path.join(src, 'external', 'regex'), ignore=('.git',))
-    copytree(b('external', 'html_gadget', 'include'), os.path.join(src, 'external', 'html_gadget', 'include'))
-    copy(b('external', 'html_gadget', 'LICENSE'), os.path.join(src, 'external', 'html_gadget', 'LICENSE'))
-    copytree(b('external', 'openurl', 'developer', 'C', 'include'),
-             os.path.join(src, 'external', 'openurl', 'developer', 'C', 'include'))
-    copy(b('external', 'openurl', 'COPYING'), os.path.join(src, 'external', 'openurl', 'COPYING'))
-    # mdtohtml: only what the Makefile compiles of the Kickdown project
-    mdtools = os.path.join(src, 'external', 'mdtools')
-    for f in MDTOHTML_SOURCES:
-        copy(b('external', 'mdtools', 'src', f), os.path.join(mdtools, 'src', f))
-    copy(b('external', 'mdtools', 'LICENSE'), os.path.join(mdtools, 'LICENSE'))
-    for f in ('md4c.c', 'md4c.h', 'md4c-html.c', 'md4c-html.h', 'entity.h'):
-        copy(b('external', 'mdtools', 'md4c', 'src', f), os.path.join(mdtools, 'md4c', 'src', f))
-    copy(b('external', 'mdtools', 'md4c', 'LICENSE.md'), os.path.join(mdtools, 'md4c', 'LICENSE.md'))
-    copy_devkit(os.path.join(src, 'amiga-devkit'))
+    # licences of what is linked into the programs (html.gadget and mdtohtml
+    # itself are ours, see LICENSE); the fonts have theirs in Fonts/
+    lic = os.path.join(PKG, 'Licenses')
+    copy(b('external', 'regex', 'COPYRIGHT'), os.path.join(lic, 'regex.license'))
+    with open(b('external', 'mdtools', 'md4c', 'LICENSE.md'), encoding='utf-8') as f:
+        text = f.read().replace('\u0161', 's')      # no s with caron in ISO-8859-1
+    with open(os.path.join(lic, 'md4c.license'), 'wb') as f:
+        f.write(to_latin1_text(text))
 
     # icons: classic ones next to the files, every style also in Icons/<Style>/
     icons = [('Install', 'install', WBPROJECT,
@@ -130,7 +114,7 @@ def main():
              ('LICENSE', 'license', WBPROJECT, dict(default_tool=MULTIVIEW)),
              ('Docs/README.md', 'readme', WBPROJECT, dict(default_tool=MULTIVIEW))]
     # Fonts/ gets an icon, its size drawers (Fonts/Holstein) none, as in FONTS:
-    shown = ['Docs', 'Icons', 'Source', 'parsers', 'Classes', 'Catalogs', 'Help', 'Templates', 'Fonts']
+    shown = ['Docs', 'Icons', 'Licenses', 'parsers', 'Classes', 'Catalogs', 'Help', 'Templates', 'Fonts']
     for top in ('Classes', 'Catalogs', 'Help'):
         shown += drawers(os.path.join(PKG, top))
     for d in shown:

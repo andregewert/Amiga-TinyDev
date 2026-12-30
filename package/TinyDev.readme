@@ -4,7 +4,7 @@ Uploader:     André Gewert <agewert@ubergeek.de>
 Type:         dev/misc
 Version:      1.0
 Architecture: m68k-amigaos >= 3.2.0
-Requires:     AmigaOS 3.2, dev/gui/html_gadget.lha (1.2, for the help)
+Requires:     AmigaOS 3.2
 Distribution: Aminet
 
 TinyDev is a simple development environment for programmers on AmigaOS
@@ -76,8 +76,8 @@ Installation
 Double-click Install: everything goes into one drawer, so deleting the
 drawer removes TinyDev. For an update, choose the same place; your settings
 stay. TinyDev also runs directly from the archive, as it finds all its
-parts next to it. html.gadget must be installed in SYS:Classes/Gadgets/ or
-lie in the drawer Classes/Gadgets of TinyDev.
+parts next to it. Classes installed in SYS:Classes/Gadgets/ are preferred
+to the ones that come with TinyDev.
 
 The installer does not change the user-startup. TinyDev needs no assigns
 of its own.
@@ -99,15 +99,21 @@ Contents
  Templates/           the templates of new projects and files
  mdtohtml             Markdown to HTML, also whole drawers (help pages)
  Help/                help pages (english, deutsch)
- Classes/Gadgets/     dirtree.gadget and minimap.gadget
+ Classes/Gadgets/     dirtree.gadget, minimap.gadget and html.gadget
  Catalogs/            translations (German)
  Fonts/               monospaced bitmap fonts: Holstein (sizes 16, 17)
                       and Tamzen (15, 16), with their licences
  Docs/                documentation (README.md)
  Icons/               the archive's icons as Classic, GlowIcons and
                       NewIcons (and scripts that put them in place)
- Source/              complete source code (C, cross compiled with
-                      bebbo's amiga-gcc)
+ Licenses/            licences of the libraries used
+
+Source code
+-----------
+The source code (C, cross compiled with bebbo's amiga-gcc) is on GitHub; every
+release has a tag (e.g. v1.0). It uses submodules, so clone it with
+git clone --recursive
+https://github.com/andregewert/Amiga-TinyDev
 
 What is not included
 --------------------
@@ -116,7 +122,6 @@ debuggers. Depending on your needs, the following tools should be
 installed. Most of them are available on Aminet; SAS/C, a commercial
 product, is to my knowledge no longer available, not even as so-called
 "abandonware".
- - html.gadget for the help pages
  - am-git for the git integration
  - vbcc as C compiler
  - GNU make as build system
@@ -128,6 +133,9 @@ product, is to my knowledge no longer available, not even as so-called
 
 History
 -------
+1.1
+ - html.gadget 1.3, which the HelpViewer needs, is included
+ - the source code is no longer in the archive, but on GitHub
 1.0
  - first release
 
@@ -135,9 +143,10 @@ License
 -------
 MIT License, see LICENSE.
 regex: Henry Spencer's regular expression library, see
-Source/external/regex/COPYRIGHT.
-mdtohtml: from Kickdown, with md4c (both MIT License), see
-Source/external/mdtools/.
+Licenses/regex.license.
+html.gadget: MIT License, see LICENSE.
+mdtohtml: from Kickdown (MIT License, see LICENSE), with md4c by Martin Mitas
+(MIT License), see Licenses/md4c.license.
 Holstein: derived from DejaVu Sans Mono (Bitstream Vera licence), see
 Fonts/Holstein.license.
 Tamzen: by Suraj N. Kurapati, a fork of Tamsyn by Scott Fial (free), see
@@ -220,9 +229,8 @@ Installation
 Doppelklick auf Install: Alles kommt in eine Schublade, wer sie löscht,
 entfernt also TinyDev. Für ein Update denselben Ort wählen; die
 Einstellungen bleiben erhalten. TinyDev läuft auch direkt aus dem Archiv,
-da es alle seine Teile neben sich findet. html.gadget muss in
-SYS:Classes/Gadgets/ installiert sein oder in der Schublade
-Classes/Gadgets von TinyDev liegen.
+da es alle seine Teile neben sich findet. In SYS:Classes/Gadgets/
+installierte Klassen haben Vorrang vor den mitgelieferten.
 
 Der Installer modifiziert nicht die user-startup. TinyDev benötigt keine
 eigenen Assigns.
@@ -246,15 +254,21 @@ Inhalt
  mdtohtml             Markdown nach HTML, auch ganze Schubladen
                       (Hilfeseiten)
  Help/                Hilfeseiten (english, deutsch)
- Classes/Gadgets/     dirtree.gadget und minimap.gadget
+ Classes/Gadgets/     dirtree.gadget, minimap.gadget und html.gadget
  Catalogs/            Übersetzungen (Deutsch)
  Fonts/               Bitmap-Schriften mit fester Zeichenbreite: Holstein
                       (Größen 16, 17) und Tamzen (15, 16), mit Lizenzen
  Docs/                Dokumentation (README.md)
  Icons/               die Icons des Archivs als Classic, GlowIcons und
                       NewIcons (und Skripte, die sie an ihren Platz bringen)
- Source/              vollständiger Quellcode (C, cross-kompiliert mit
-                      bebbos amiga-gcc)
+ Licenses/            Lizenzen der verwendeten Bibliotheken
+
+Quellcode
+---------
+Der Quellcode (C, cross-kompiliert mit bebbos amiga-gcc) liegt auf GitHub;
+jedes Release hat ein Tag (z. B. v1.0). Er benutzt Submodule, deshalb klonen
+mit git clone --recursive
+https://github.com/andregewert/Amiga-TinyDev
 
 Was nicht enthalten ist
 -----------------------
@@ -263,7 +277,6 @@ Debugger. Je nach persönlichen Anforderungen sollten folgende Tools
 installiert sein. Das meiste ist im Aminet verfügbar; SAS/C als
 kommerzielles Produkt ist meines Wissens nicht mehr verfügbar, auch nicht
 als sogenannte "Abandonware".
- - html.gadget für die Hilfeseiten
  - am-git für git-Integration
  - vbcc als C-Compiler
  - GNU make als Build-System
@@ -275,6 +288,9 @@ als sogenannte "Abandonware".
 
 Versionsgeschichte
 ------------------
+1.1
+ - html.gadget 1.3, das der HelpViewer braucht, liegt jetzt bei
+ - der Quellcode liegt nicht mehr im Archiv, sondern auf GitHub
 1.0
  - erste Veröffentlichung
 
@@ -282,9 +298,10 @@ Lizenz
 ------
 MIT-Lizenz, siehe LICENSE.
 regex: die Bibliothek für reguläre Ausdrücke von Henry Spencer, siehe
-Source/external/regex/COPYRIGHT.
-mdtohtml: aus Kickdown, mit md4c (beide MIT-Lizenz), siehe
-Source/external/mdtools/.
+Licenses/regex.license.
+html.gadget: MIT-Lizenz, siehe LICENSE.
+mdtohtml: aus Kickdown (MIT-Lizenz, siehe LICENSE), mit md4c von Martin Mitas
+(MIT-Lizenz), siehe Licenses/md4c.license.
 Holstein: abgeleitet von DejaVu Sans Mono (Bitstream-Vera-Lizenz), siehe
 Fonts/Holstein.license.
 Tamzen: von Suraj N. Kurapati, ein Fork von Tamsyn von Scott Fial (frei),

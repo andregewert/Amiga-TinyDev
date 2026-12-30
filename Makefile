@@ -62,7 +62,7 @@ PARSER_PASCAL_TARGET := $(BIN_DIR)/parsers/pascal_parser
 PARSER_GUIDE_TARGET := $(BIN_DIR)/parsers/guide_parser
 
 # HelpViewer (src/helpviewer/): shows a directory of HTML help pages with
-# html.gadget (submodule external/html_gadget, for its headers) and
+# html.gadget (submodule external/html_gadget, see HTML_TARGET) and
 # dirtree.gadget. Its catalogs are src/helpviewer/catalogs/.
 HV_TARGET := $(BIN_DIR)/HelpViewer
 HV_SOURCES := src/helpviewer/helpviewer.c src/helpviewer/printwin.c src/helpviewer/htmltitle.c
@@ -99,6 +99,14 @@ CLASS_CFLAGS := -std=gnu99 -m68000 -msoft-float -Os -fno-common -fomit-frame-poi
     -Wall -Wextra -Wshadow -Wconversion -Wno-pointer-sign -MMD -MP -Iinclude -Isrc/classes/common
 CLASS_LIBS := -L$(AMIGA_PREFIX)/m68k-amigaos/libnix/lib -Wl,--start-group -lgcc -lnix -lnix20 -Wl,--end-group
 CLASS_GADGETS := $(foreach c,$(CLASS_NAMES),$(CLASS_DIR)/$(c).gadget)
+
+# html.gadget (the bitmap font version) comes with TinyDev for the
+# HelpViewer. Its own Makefile builds it, into build/html_gadget (it writes a
+# .debug file next to the class) and with our copy of the devkit, so the
+# submodule stays clean and its nested submodule is not needed.
+HTML_TARGET := $(CLASS_DIR)/html.gadget
+HTML_OBJ_DIR := $(BUILD_DIR)/html_gadget
+HTML_SOURCES := $(wildcard $(HTML_GADGET)/src/*.c $(HTML_GADGET)/src/*.h $(HTML_GADGET)/include/gadgets/*.h) $(HTML_GADGET)/Makefile
 
 # $(1): class name
 define CLASS_RULES
@@ -154,7 +162,7 @@ SCOUT_LANGUAGES := $(basename $(notdir $(wildcard src/scout/catalogs/*.ct)))
 SCOUT_CATALOGS := $(foreach l,$(SCOUT_LANGUAGES),$(BIN_DIR)/Catalogs/$(l)/TinyDev-Scout.catalog)
 
 .PHONY: all clean test icons dist templates charcheck-templates check-templates
-all: charcheck charcheck-templates $(TARGET) $(CLASS_GADGETS) $(SCOUT_TARGET) $(SCOUT_CATALOGS) $(PARSER_C_TARGET) $(PARSER_DOS_TARGET) $(PARSER_MAKE_TARGET) $(PARSER_MARKDOWN_TARGET) $(PARSER_JSON_TARGET) $(PARSER_MARKUP_TARGET) $(PARSER_AREXX_TARGET) $(PARSER_ASM_TARGET) $(PARSER_E_TARGET) $(PARSER_ACE_TARGET) $(PARSER_PASCAL_TARGET) $(PARSER_GUIDE_TARGET) $(CATALOGS) \
+all: charcheck charcheck-templates $(TARGET) $(CLASS_GADGETS) $(HTML_TARGET) $(SCOUT_TARGET) $(SCOUT_CATALOGS) $(PARSER_C_TARGET) $(PARSER_DOS_TARGET) $(PARSER_MAKE_TARGET) $(PARSER_MARKDOWN_TARGET) $(PARSER_JSON_TARGET) $(PARSER_MARKUP_TARGET) $(PARSER_AREXX_TARGET) $(PARSER_ASM_TARGET) $(PARSER_E_TARGET) $(PARSER_ACE_TARGET) $(PARSER_PASCAL_TARGET) $(PARSER_GUIDE_TARGET) $(CATALOGS) \
      $(HV_TARGET) $(HV_CATALOGS) $(HELP_FILES) $(SPROUT_TARGET) $(MDTOHTML_TARGET) $(FONT_TARGETS) $(FONT_LICENSES) templates
 
 # Included after "all" so that charcheck does not become the default goal.
@@ -178,6 +186,12 @@ $(foreach c,$(CLASS_NAMES),$(eval $(call DOXYGEN_DOCS,docs-$(c),$(c).gadget,1.0,
 ifeq ($(wildcard $(HTML_GADGET)/include/gadgets/html.h),)
 $(error $(HTML_GADGET) is missing: git submodule update --init)
 endif
+$(HTML_TARGET): $(HTML_SOURCES)
+	@mkdir -p $(HTML_OBJ_DIR) $(dir $@)
+	$(MAKE) -C $(HTML_GADGET) PREFIX=$(AMIGA_PREFIX) DEVKIT=$(CURDIR)/$(DEVKIT) \
+		B=$(CURDIR)/$(HTML_OBJ_DIR) O=$(CURDIR)/$(HTML_OBJ_DIR) $(CURDIR)/$(HTML_OBJ_DIR)/html.gadget
+	cp $(HTML_OBJ_DIR)/html.gadget $@
+
 ifeq ($(wildcard $(OPENURL)/developer/C/include/libraries/openurl.h),)
 $(error $(OPENURL) is missing: git submodule update --init)
 endif

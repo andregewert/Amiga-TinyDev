@@ -193,14 +193,18 @@ TinyDev and the HelpViewer open an installed class first
 version therefore hides a fresh build; check with
 `Version gadgets/dirtree.gadget FULL` before looking for a bug.
 
+html.gadget (from the submodule `external/html_gadget`) is delivered the
+same way, for the HelpViewer. An installed older one is used instead of
+the copy, so newer features need a fallback or a check of the revision.
+
 ## Build layout and the archive
 
 - `bin/` is laid out as on the Amiga (programs, `Classes/Gadgets/`,
   `Catalogs/<language>/`, `Help/<language>/`), `build/` holds everything in
   between, `dist/` the archive.
 - `tools/mkdist.py` copies `bin/` as it is, so the archive runs without
-  installing; the sources in it must build without git (submodule
-  contents and the devkit are copied).
+  installing. The sources are not in it (the readme names the
+  repository), only the licences of the libraries used (`Licenses/`).
 
 ## Ideas not done yet
 

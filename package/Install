@@ -72,7 +72,6 @@
         (help @askoptions-help)
         (choices
             (select #l "Documentation" "Dokumentation")
-            (select #l "Source code" "Quelltexte")
             (select #l "An additional copy of mdtohtml in C:" "Eine zusätzliche Kopie von mdtohtml in C:")
             (select #l "The bitmap fonts Holstein and Tamzen in FONTS:" "Die Bitmap-Schriften Holstein und Tamzen in FONTS:"))
         (default 1)))
@@ -114,10 +113,9 @@
 (P_COPYDIR "Help")
 (P_COPYDIR "Templates")
 (P_COPYDIR "Fonts")
+(P_COPYDIR "Licenses")
 (if (IN #parts 0)
     (P_COPYDIR "Docs"))
-(if (IN #parts 1)
-    (P_COPYDIR "Source"))
 
 ; icons already there may hold settings, or be others from the archive
 (set #keep 0)
@@ -157,8 +155,6 @@
         (P_DROP "Docs/README.md.info")
         (P_DROP "Docs")
         (P_DROP "Docs.info")))
-(if (= (exists (tackon #dest "Source")) 0)
-    (P_DROP "Source.info"))
 
 ; the drawer's own icon: an update leaves it where the user has put it
 (set #parent (pathonly #dest))
@@ -170,7 +166,7 @@
         (dest #parent)
         (newname "TinyDev.info")))
 
-(if (IN #parts 2)
+(if (IN #parts 1)
     (copyfiles
         (prompt (select #l "Copying mdtohtml to C:" "mdtohtml wird nach C: kopiert"))
         (help @copyfiles-help)
@@ -196,18 +192,10 @@
             (source (tackon "Fonts" #font))
             (dest (tackon "FONTS:" #font))
             (all))))
-(if (IN #parts 3)
+(if (IN #parts 2)
     (
         (P_FONT "Holstein")
         (P_FONT "Tamzen")))
-
-; html.gadget is needed for the help (Aminet dev/gui/html_gadget.lha)
-(if (AND (= (exists "SYS:Classes/Gadgets/html.gadget" (noreq)) 0)
-         (= (exists (tackon #dest "Classes/Gadgets/html.gadget") (noreq)) 0))
-    (message
-        (select #l
-            "html.gadget is not installed in SYS:Classes/Gadgets. The HelpViewer needs it to show the help: please install it from Aminet (dev/gui/html_gadget.lha), or put it into the drawer Classes/Gadgets of TinyDev. TinyDev itself works without it."
-            "html.gadget ist nicht in SYS:Classes/Gadgets installiert. Der HelpViewer braucht es, um die Hilfe anzuzeigen: Bitte von Aminet installieren (dev/gui/html_gadget.lha) oder in die Schublade Classes/Gadgets von TinyDev legen. TinyDev selbst läuft auch ohne.")))
 
 (exit
     (select #l

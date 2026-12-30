@@ -459,10 +459,13 @@ below the tree's root.
   (sample in `tests/data/guide_parser/`, ISO-8859-1).
 - `amiga-devkit/`: git submodule (pinned tag) with shared Amiga tools and AI
   guidelines; see `CLAUDE.md`. Do not edit files inside the submodule.
-- `external/html_gadget/`: git submodule (version 1.3, commit `f6e361b`,
-  not tagged yet), html.gadget, for the headers the HelpViewer is built
-  with (the class itself is installed separately; 1.2 is enough, the keys
-  of `HTMLM_HandleKey` need 1.3). Do not edit it.
+- `external/html_gadget/`: git submodule (tag `v1.3`), html.gadget for the
+  HelpViewer: its headers, and the class with bitmap fonts, which its own
+  Makefile builds into `build/html_gadget/` (with TinyDev's devkit; its
+  nested submodule is not needed) and which comes with TinyDev.
+  htmlttf.gadget is not included. An installed html.gadget is preferred,
+  so the HelpViewer must keep working with 1.2 (`HTMLM_HandleKey` needs
+  1.3). Do not edit it.
 - `external/openurl/`: git submodule (tag `7.18`), for the headers of
   `openurl.library` (`developer/C/include`), with which the HelpViewer opens
   `http:` and `https:` links. The library is optional and opened at the
@@ -470,8 +473,8 @@ below the tree's root.
 - `external/mdtools/`: git submodule (tag `v1.2`; the Kickdown project,
   repository Amiga-Kickdown) for `bin/mdtohtml`, which turns a tree of Markdown files
   into HTML pages. The Makefile compiles only its converter, unchanged and
-  without our warning flags, with the nested submodule `md4c`; `make dist`
-  ships those sources only. Do not edit it: changes belong in
+  without our warning flags, with the nested submodule `md4c`.
+  Do not edit it: changes belong in
   `~/Dokumente/Amiga-MDTools`.
 - `external/regex/`: git submodule (tag `alpha3.8p1`), Henry Spencer's POSIX
   regex library for `src/search.c`. Its `regex.h` and `*.ih` headers are
@@ -508,7 +511,8 @@ below the tree's root.
   makes the C templates with the portable core of Sprout and builds them
   with vbcc (`/opt/vbcc`, if installed) and the gcc cross compiler.
 - `tools/mkdist.py`: `make dist` builds `dist/TinyDev.lha` from `bin/`,
-  the README, the sources (built without git) and icons, with
+  the README, the licences of the libraries used (no sources, the readme
+  names the repository) and icons, with
   `amiga-devkit/tools/distlib.py`.
 - `tests/prefs_default.c`: host tool of `make dist`, writes
   `build/TinyDev.json`, the settings of a new installation (the defaults,
@@ -555,7 +559,7 @@ make test
   `bin/parsers/ace_parser`,
   `bin/parsers/pascal_parser`,
   `bin/parsers/guide_parser`,
-  `bin/Classes/Gadgets/<name>.gadget`,
+  `bin/Classes/Gadgets/<name>.gadget` (also `html.gadget`),
   `bin/Catalogs/<language>/TinyDev.catalog`, `bin/HelpViewer`,
   `bin/Sprout`, `bin/mdtohtml`, `bin/Templates/`,
   `bin/Fonts/Holstein.font` (with `Holstein/16`, `Holstein/17` and
