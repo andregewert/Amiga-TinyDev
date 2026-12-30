@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "kind": "file",
+  "name": "Desktop file",
+  "name[deutsch]": "Desktop-Datei",
+  "description": "Describes a program for start menus and docks, for example BenchBar. It belongs in SYS:S/Applications. All keys are in the file, explained in comments.",
+  "description[deutsch]": "Beschreibt ein Programm für Startmenüs und Docks, zum Beispiel BenchBar. Sie gehört nach SYS:S/Applications. Alle Schlüsselwörter stehen in der Datei, in Kommentaren erklärt.",
+  "category": "Scripts",
+  "category[deutsch]": "Skripte",
+  "icon": { "type": "document" },
+  "placeholders": [
+    { "key": "NAME", "label": "Program name", "label[deutsch]": "Programmname", "required": true,
+      "description": "Also the name of the file: at most 22 characters, no spaces",
+      "description[deutsch]": "Auch der Name der Datei: höchstens 22 Zeichen, keine Leerzeichen" },
+    { "key": "COMMENT", "label": "Description", "label[deutsch]": "Beschreibung", "required": true,
+      "description": "One short English sentence that says what the program does",
+      "description[deutsch]": "Ein kurzer englischer Satz dazu, was das Programm tut" },
+    { "key": "PROGRAM", "label": "Program file", "label[deutsch]": "Programmdatei", "default": "SYS:Utilities/{$NAME}",
+      "description": "The full path of the program",
+      "description[deutsch]": "Der vollständige Pfad des Programms" },
+    { "key": "CATEGORY", "label": "Category", "label[deutsch]": "Kategorie",
+      "choices": ["Utility", "Development", "Education", "Game", "Graphics", "Network", "Office", "Science",
+                  "AudioVideo", "System", "Settings"],
+      "description": "Decides about the submenu",
+      "description[deutsch]": "Entscheidet über das Untermenü" }
+  ],
+  "open": ["{$NAME}.desktop"]
+}

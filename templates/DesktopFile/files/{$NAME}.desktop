@@ -1,0 +1,75 @@
+# Desktop file of {$NAME}
+#
+# Copy it to SYS:S/Applications; an installer should write it there, since
+# only then the place of the program is known. An existing file belongs to
+# the user: keep it, unless the program has got a new place.
+#
+# - ISO-8859-1. Lines beginning with # are comments; they cannot follow a
+#   value on its line.
+# - The names of the keys and the values true and false are written exactly
+#   as here, with upper and lower case.
+# - The elements of a list end with a semicolon.
+# - To use a key that is commented out, remove the # before it.
+
+[Desktop Entry]
+
+# Necessary: Type (always Application), Name and Exec.
+Type=Application
+Name={$NAME}
+
+# What kind of program it is, and one short sentence about what it does.
+#GenericName=Text editor
+Comment={$COMMENT}
+
+# Name, GenericName, Comment and Icon can be translated: the language in
+# brackets, as in the Locale preferences. The key without one is English.
+#Name[deutsch]={$NAME}
+#GenericName[deutsch]=Texteditor
+#Comment[deutsch]=Ein kurzer Satz
+
+# The program with its full path, in quotes; arguments may follow, separated
+# by spaces. A percent sign is written %%.
+Exec="{$PROGRAM}"
+
+# The entry is ignored if this file does not exist (a path without quotes).
+TryExec={$PROGRAM}
+
+# The first of these decides about the submenu: Utility, Development,
+# Education, Game, Graphics, Network, Office, Science, AudioVideo, System,
+# Settings. Others may follow for details, for example TextEditor.
+Categories={$CATEGORY};
+
+# The types of the files it opens when it is started with them.
+#MimeType=text/plain;image/png;
+
+# Another icon than the program's own: an icon file with .info or a picture.
+#Icon={$PROGRAM}.info
+
+# Workbench (with tooltypes and the stack of the icon) or Shell. Without this
+# key: Shell with arguments, with Terminal=true or without an icon, else
+# Workbench.
+#X-Amiga-Launch=Workbench
+
+# Only when started like from the Shell: the current directory (without it
+# the drawer of the program), and whether it needs a console window.
+#Path=RAM:
+#Terminal=true
+
+# How a taskbar recognizes its windows, if not by the name of the program
+# file: the name of the process that opens them, or an AmigaDOS pattern for
+# their titles.
+#StartupWMClass={$NAME}
+#X-Amiga-WindowTitle={$NAME}#?
+
+# Not in menus, but known for everything else, for example the icon of its
+# windows; or only in the menus of certain desktops, or not there (the one
+# of the Amiga is called Amiga).
+#NoDisplay=true
+#OnlyShowIn=Amiga;
+#NotShowIn=Amiga;
+
+# Choices of the user, a program should not come with them: ignore the whole
+# file; the place in the quick launch area.
+#Hidden=true
+#X-Amiga-QuickLaunch=true
+#X-Amiga-QuickLaunchPosition=1

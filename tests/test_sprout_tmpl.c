@@ -629,6 +629,7 @@ static void test_shipped_others(void)
         { "ARexxFile", "m.rexx", { "NAME=m", NULL } },
         { "DosScript", "m", { "NAME=m", NULL } },
         { "MakefileFile", "Makefile", { "TARGET=m", NULL } },
+        { "DesktopFile", "m.desktop", { "NAME=m", "COMMENT=c", NULL } },
         { "HtmlPage", "m.html", { "NAME=m", NULL } },
         { "MarkdownPage", "m.md", { "NAME=m", NULL } },
         { "AmigaGuide", "m.guide", { "NAME=m", NULL } },

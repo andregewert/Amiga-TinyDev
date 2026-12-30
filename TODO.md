@@ -14,6 +14,7 @@ Reihenfolge. In Klammern steht das Projekt, wenn es nicht (nur) TinyDev ist.
 - [x] **Desktop-Datei für den HelpViewer (optional)** (Amiga-HelpViewer): ebenso
 - [x] **Template für BenchBar-Applets**: C-Projekt nach `HelloApplet.c`, mit `benchbar_client.c` und
   den Headern aus Amiga-BenchBar
+- [x] **Template für Desktop-Dateien**: Dateivorlage mit allen Schlüsselwörtern, in Kommentaren erklärt
 
 ## 2. Benachrichtigungen
 
