@@ -9,9 +9,9 @@ Reihenfolge. In Klammern steht das Projekt, wenn es nicht (nur) TinyDev ist.
   - E-Parser: Variablen `exceptionline` und `exceptionsrc`; das Format der Module (`.m`) ist gleich
     geblieben.
   - Vorlage AmigaE: Debug-Build mit `DEBUGLINENOS`, neuer Befehl „Memory check“ mit `MEMDEBUG`
-- [ ] **Desktop-Datei für TinyDev (optional)**: Der Installer schreibt sie auf Wunsch nach
+- [x] **Desktop-Datei für TinyDev (optional)**: Der Installer schreibt sie auf Wunsch nach
   `SYS:S/Applications` (Startmenü von BenchBar, AppDb), mit Kategorie und Dateitypen.
-- [ ] **Desktop-Datei für den HelpViewer (optional)** (Amiga-HelpViewer): ebenso
+- [x] **Desktop-Datei für den HelpViewer (optional)** (Amiga-HelpViewer): ebenso
 - [ ] **Template für BenchBar-Applets**: C-Projekt nach `HelloApplet.c`, mit `benchbar_client.c` und
   den Headern aus Amiga-BenchBar
 

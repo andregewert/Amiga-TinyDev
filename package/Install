@@ -6,12 +6,12 @@
 ; Everything goes into one drawer: TinyDev finds its classes, catalogs, help
 ; pages, parsers, HelpViewer and mdtohtml there (PROGDIR:), so removing the
 ; drawer removes TinyDev. If chosen, copies of mdtohtml, the fonts and the
-; gadget classes also go to C:, FONTS: and SYS:Classes/Gadgets. TinyDev
-; keeps its settings in TinyDev.json: an update leaves this file alone, only
-; a new installation gets one with the defaults. The icons of TinyDev-Scout
-; and HelpViewer hold the user's settings as tool types: if there are such
-; icons already, the user chooses to keep them or to take those of the
-; chosen set.
+; gadget classes also go to C:, FONTS: and SYS:Classes/Gadgets, and an
+; entry for the start menu to SYS:S/Applications. TinyDev keeps its settings
+; in TinyDev.json: an update leaves this file alone, only a new installation
+; gets one with the defaults. The icons of TinyDev-Scout and HelpViewer hold
+; the user's settings as tool types: if there are such icons already, the
+; user chooses to keep them or to take those of the chosen set.
 ;
 (set #l (if (= @language "deutsch") 1 0))
 (set @app-name "TinyDev")
@@ -73,6 +73,9 @@
     (if (OR (exists "SYS:Classes/Gadgets/dirtree.gadget" (noreq))
             (exists "SYS:Classes/Gadgets/minimap.gadget" (noreq))) 8 0))
 
+; the start menu of BenchBar reads the desktop files of this drawer
+(set #menu (if (exists "SYS:S/Applications" (noreq)) 16 0))
+
 ; keep the choices short: if one does not fit into a line, the Installer
 ; shows them all in a small font
 (set #parts
@@ -80,15 +83,16 @@
         (prompt (select #l "What should be installed besides TinyDev?" "Was soll außer TinyDev installiert werden?"))
         (help
             (select #l
-                "TinyDev does not need the copies in C:, FONTS: and SYS:Classes, as it finds everything in its own drawer. They are for other programs and for the Shell.\n\nThe gadget classes are dirtree.gadget, minimap.gadget and html.gadget. A newer version that is already installed is not replaced.\n\n"
-                "TinyDev selbst braucht die Kopien in C:, FONTS: und SYS:Classes nicht, es findet alles in seiner eigenen Schublade. Sie sind für andere Programme und die Shell gedacht.\n\nDie Gadget-Klassen sind dirtree.gadget, minimap.gadget und html.gadget. Eine bereits installierte neuere Version wird nicht ersetzt.\n\n")
+                "TinyDev does not need the copies in C:, FONTS: and SYS:Classes, as it finds everything in its own drawer. They are for other programs and for the Shell.\n\nThe gadget classes are dirtree.gadget, minimap.gadget and html.gadget. A newer version that is already installed is not replaced.\n\nThe entry in the start menu is a file in SYS:S/Applications. It is of use if BenchBar is installed, or will be later.\n\n"
+                "TinyDev selbst braucht die Kopien in C:, FONTS: und SYS:Classes nicht, es findet alles in seiner eigenen Schublade. Sie sind für andere Programme und die Shell gedacht.\n\nDie Gadget-Klassen sind dirtree.gadget, minimap.gadget und html.gadget. Eine bereits installierte neuere Version wird nicht ersetzt.\n\nDer Eintrag im Startmenü ist eine Datei in SYS:S/Applications. Er nützt etwas, wenn BenchBar installiert ist oder später dazukommt.\n\n")
             @askoptions-help)
         (choices
             (select #l "Documentation" "Dokumentation")
             (select #l "mdtohtml also in C:" "mdtohtml zusätzlich in C:")
             (select #l "Fonts Holstein and Tamzen in FONTS:" "Schriften Holstein und Tamzen in FONTS:")
-            (select #l "Gadget classes also in SYS:Classes" "Gadget-Klassen zusätzlich in SYS:Classes"))
-        (default (+ 1 #global))))
+            (select #l "Gadget classes also in SYS:Classes" "Gadget-Klassen zusätzlich in SYS:Classes")
+            (select #l "Entry in the start menu (BenchBar)" "Eintrag im Startmenü (BenchBar)"))
+        (default (+ 1 #global #menu))))
 
 (set #style
     (askchoice
@@ -228,6 +232,35 @@
         (P_CLASS "dirtree.gadget")
         (P_CLASS "minimap.gadget")
         (P_CLASS "html.gadget")))
+
+; the entry in the start menu, a desktop file as BenchBar and AppDb read it.
+; It belongs to the user, who may have changed it: it stays as it is unless
+; TinyDev has got a new place (then its path is not found in it)
+(if (IN #parts 4)
+    (
+        (set #entry "SYS:S/Applications/TinyDev.desktop")
+        (set #program (tackon #dest "TinyDev"))
+        (if (= (exists "SYS:S/Applications" (noreq)) 0)
+            (makedir "SYS:S/Applications"))
+        (set #write 1)
+        (if (exists #entry)
+            (if (= (run (cat "Search >NIL: \"" #entry "\" \"" #program "\"")) 0)
+                (set #write 0)))
+        (if #write
+            (textfile
+                (dest #entry)
+                (append (cat
+                    "[Desktop Entry]\n"
+                    "Type=Application\n"
+                    "Name=TinyDev\n"
+                    "GenericName=Text editor\n"
+                    "GenericName[deutsch]=Texteditor\n"
+                    "Comment=Editor for programmers\n"
+                    "Comment[deutsch]=Editor für Programmierer\n"
+                    "Exec=\"" #program "\"\n"
+                    "TryExec=" #program "\n"
+                    "Categories=Development;TextEditor;\n"
+                    "MimeType=text/plain;text/x-csrc;text/x-chdr;text/markdown;text/html;application/xml;application/json;\n"))))))
 
 (exit
     (select #l
