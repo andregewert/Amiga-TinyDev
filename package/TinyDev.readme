@@ -104,8 +104,8 @@ Contents
  Fonts/               monospaced bitmap fonts: Holstein (sizes 16, 17)
                       and Tamzen (15, 16), with their licences
  Docs/                documentation (README.md)
- Icons/               the archive's icons as Classic, GlowIcons and
-                      NewIcons (and scripts that put them in place)
+ Icons/               the archive's icons as Classic, Modern Icons, NewIcons
+                      and Masonicons (and scripts that put them in place)
  Licenses/            licences of the libraries used
 
 Source code
@@ -136,6 +136,8 @@ History
 1.1
  - html.gadget 1.3, which the HelpViewer needs, is included
  - the source code is no longer in the archive, but on GitHub
+ - Masonicons: a set of icons by Martin "Mason" Merz, preset in the installer;
+   the former "GlowIcons" are now called Modern Icons
 1.0
  - first release
 
@@ -149,6 +151,8 @@ mdtohtml: from Kickdown (MIT License, see LICENSE), with md4c by Martin Mitas
 (MIT License), see Licenses/md4c.license.
 Holstein: derived from DejaVu Sans Mono (Bitstream Vera licence), see
 Fonts/Holstein.license.
+Masonicons: by Martin "Mason" Merz (http://www.masonicons.info/), used with
+his kind permission, not under the MIT License; see Icons/Masonicons/AUTHOR.
 Tamzen: by Suraj N. Kurapati, a fork of Tamsyn by Scott Fial (free), see
 Fonts/Tamzen.license.
 
@@ -259,8 +263,9 @@ Inhalt
  Fonts/               Bitmap-Schriften mit fester Zeichenbreite: Holstein
                       (Größen 16, 17) und Tamzen (15, 16), mit Lizenzen
  Docs/                Dokumentation (README.md)
- Icons/               die Icons des Archivs als Classic, GlowIcons und
-                      NewIcons (und Skripte, die sie an ihren Platz bringen)
+ Icons/               die Icons des Archivs als Classic, Modern Icons,
+                      NewIcons und Masonicons (und Skripte, die sie an ihren
+                      Platz bringen)
  Licenses/            Lizenzen der verwendeten Bibliotheken
 
 Quellcode
@@ -291,6 +296,8 @@ Versionsgeschichte
 1.1
  - html.gadget 1.3, das der HelpViewer braucht, liegt jetzt bei
  - der Quellcode liegt nicht mehr im Archiv, sondern auf GitHub
+ - Masonicons: ein Icon-Satz von Martin "Mason" Merz, im Installer
+   vorgewählt; die bisherigen "GlowIcons" heißen jetzt Modern Icons
 1.0
  - erste Veröffentlichung
 
@@ -304,6 +311,9 @@ mdtohtml: aus Kickdown (MIT-Lizenz, siehe LICENSE), mit md4c von Martin Mitas
 (MIT-Lizenz), siehe Licenses/md4c.license.
 Holstein: abgeleitet von DejaVu Sans Mono (Bitstream-Vera-Lizenz), siehe
 Fonts/Holstein.license.
+Masonicons: von Martin "Mason" Merz (http://www.masonicons.info/), mit
+freundlicher Genehmigung, nicht unter der MIT-Lizenz; siehe
+Icons/Masonicons/AUTHOR.
 Tamzen: von Suraj N. Kurapati, ein Fork von Tamsyn von Scott Fial (frei),
 siehe Fonts/Tamzen.license.
 

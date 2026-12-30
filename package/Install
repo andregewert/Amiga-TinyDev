@@ -78,11 +78,12 @@
 
 (set #style
     (askchoice
-        (prompt (select #l "Which icons do you want?" "Welche Icons möchten Sie?"))
+        (prompt (select #l "Which icons do you want? The Masonicons were made by Martin \"Mason\" Merz."
+                           "Welche Icons möchten Sie? Die Masonicons stammen von Martin \"Mason\" Merz."))
         (help @askchoice-help)
-        (choices "Classic" "GlowIcons" "NewIcons")
-        (default 1)))
-(set #set (tackon "Icons" (select #style "Classic" "GlowIcons" "NewIcons")))
+        (choices "Classic" "Modern Icons" "NewIcons" "Masonicons")
+        (default 3)))
+(set #set (tackon "Icons" (select #style "Classic" "ModernIcons" "NewIcons" "Masonicons")))
 
 (set #dest
     (askdir
@@ -150,6 +151,9 @@
 (P_DROP "TinyDev-Drawer.info")
 (P_DROP "Install.info")
 (P_DROP "Icons.info")
+; who made the Masonicons is said in the archive's set
+(P_DROP "AUTHOR")
+(P_DROP "AUTHOR.info")
 (if (= (exists (tackon #dest "Docs/README.md")) 0)
     (
         (P_DROP "Docs/README.md.info")

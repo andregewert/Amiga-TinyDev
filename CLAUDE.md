@@ -45,10 +45,6 @@ Wo `AGENTS.md` und die Devkit-Dokumente sich widersprechen, gilt Folgendes:
 - **Noch nicht vorhanden** (nur nach Absprache einführen): `README.de.md`. `package/` enthält
   die Aminet-Readme, das Installer-Skript (`Install`) und die Hilfeseiten
   (`package/help/<Sprache>/`), `make dist` baut das Archiv.
-- **Archiv ohne Quellen:** Das Aminet-Archiv enthält keine Quellen, weder eigene noch die der
-  Submodule; die Readme verweist auf GitHub. Die Lizenztexte der verwendeten Bibliotheken liegen
-  in `Licenses/`. (Das gepinnte Devkit verlangt noch Quellen, die ohne Git bauen; mit dem
-  nächsten Devkit-Tag gilt das hier allgemein, dann entfällt dieser Punkt.)
 - **Installer:** Alles kommt in eine Schublade, auch die Kataloge (nicht nach `LOCALE:`, anders
   als der Styleguide vorsieht) und die Klassen: `help.c` und das Hilfe-Template erwarten
   HelpViewer und `mdtohtml` im Programmverzeichnis, und eine global installierte Klasse verdeckt

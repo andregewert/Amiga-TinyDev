@@ -487,7 +487,14 @@ below the tree's root.
   `tests/data/c_parser/` (it starts `bin/TinyDev-Scout` if needed).
 - `tools/mkicons.py`: motifs of the Workbench icons (TinyDev, Scout, parsers,
   HelpViewer) for `amiga-devkit/tools/amigaicons.py`; `make icons` writes
-  `icons/`. These files are generated, never edited by hand.
+  `icons/`. These files are generated, never edited by hand, except
+  `icons/Masonicons/` (with `icons/UseMasonicons.info`): finished icons by
+  Martin "Mason" Merz (permission in `AUTHOR`, not under the MIT License),
+  not to be changed, laid out like the sets in the archive. The devkit's
+  `package_icons()` adds them as a fourth set and puts them next to the
+  files; `make dist` warns if one is missing or left over (a new drawer or
+  parser needs one: copy a fitting icon of the set).
+  `make icons` draws `icons/masonicons.png` from them.
 - `package/`: what the Aminet archive needs besides the build:
   `TinyDev.readme` (the Aminet readme, ISO-8859-1, at most 78 columns),
   `Install` (the Installer script, ISO-8859-1: everything into one drawer,

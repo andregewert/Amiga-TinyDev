@@ -182,13 +182,17 @@ other programs as well. Their interface is documented in
 ## Icons
 
 `make icons` draws sample Workbench icons in three styles (classic 4 colour,
-GlowIcons, NewIcons) into `icons/<Style>/` and a preview `icons/preview.png`.
+Modern Icons, NewIcons) into `icons/<Style>/` and a preview `icons/preview.png`.
 The motifs are in `tools/mkicons.py`, the icon writer comes from
 `amiga-devkit/tools/amigaicons.py`:
 
-![Icon preview: classic, GlowIcons and NewIcons, each normal and selected](icons/preview.png)
+![Icon preview: classic, Modern Icons and NewIcons, each normal and selected](icons/preview.png)
 
-The installer lets you choose which icons will be installed.
+A fourth set, the **Masonicons**, was made by Martin "Mason" Merz:
+
+![Masonicons: drawer, TinyDev, TinyDev-Scout, HelpViewer, parser, templates, readme, license and installer, each normal and selected](icons/masonicons.png)
+
+The installer lets you choose which icons will be installed (preset: Masonicons).
 
 ## Languages
 
@@ -209,6 +213,10 @@ as a submodule; the library is installed separately.
 
 Markdown: `mdtohtml` from [Kickdown](https://github.com/andregewert/Amiga-Kickdown)
 with [md4c](https://github.com/mity/md4c) (MIT License), used unchanged as a submodule.
+
+Icons: the Masonicons by Martin "Mason" Merz
+([masonicons.info](http://www.masonicons.info/)), used with his kind permission;
+they are not covered by the MIT License.
 
 Font: Holstein is derived from [DejaVu Sans Mono](https://dejavu-fonts.github.io/)
 (Bitstream Vera Sans Mono with the DejaVu changes), rendered as a bitmap and

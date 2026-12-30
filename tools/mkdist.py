@@ -8,8 +8,8 @@
 # from the archive),
 # the templates packed as LhA archives (Templates/<Id>.lha, for Sprout),
 # the documentation (README.md converted to ISO-8859-1), the licences of
-# the libraries used and icons (classic icons next to the files, complete GlowIcons and NewIcons
-# sets in Icons/, see mkicons.py), then packs it with lha. The common parts
+# the libraries used and icons (the Masonicons of icons/Masonicons/ next to
+# the files, complete sets of every style in Icons/, see mkicons.py), then packs it with lha. The common parts
 # come from amiga-devkit/tools/distlib.py. The sources are not in the
 # archive, the readme names the repository. Run "make dist".
 
@@ -50,6 +50,19 @@ def drawers(top):
     return out
 
 
+def check_masonicons(icons):
+    """ names what icons/Masonicons/ lacks (it stays a Modern Icon next to the
+        files, but gets no icon from the installer) or has too much      """
+    top = os.path.join(ROOT, 'icons', 'Masonicons')
+    have = {os.path.relpath(os.path.join(d, f), top)[:-5]
+            for d, _, files in os.walk(top) for f in files if f.endswith('.info')}
+    want = {i[0] for i in icons} | {DRAWER_ICON, 'AUTHOR'}
+    for name in sorted(want - have):
+        print('warning: no Masonicon for', name)
+    for name in sorted(have - want):
+        print('warning: Masonicon without a file:', name)
+
+
 def main():
     b = lambda *p: os.path.join(ROOT, *p)
     shutil.rmtree(DIST, ignore_errors=True)
@@ -79,6 +92,7 @@ def main():
     copy(b('screenshot.png'), os.path.join(docs, 'screenshot.png'))
     copy(b('logo.png'), os.path.join(docs, 'logo.png'))
     copy(b('icons', 'preview.png'), os.path.join(docs, 'icons', 'preview.png'))
+    copy(b('icons', 'masonicons.png'), os.path.join(docs, 'icons', 'masonicons.png'))
     copy(b('LICENSE'), os.path.join(docs, 'LICENSE'))
 
     # licences of what is linked into the programs (html.gadget and mdtohtml
@@ -90,7 +104,7 @@ def main():
     with open(os.path.join(lic, 'md4c.license'), 'wb') as f:
         f.write(to_latin1_text(text))
 
-    # icons: classic ones next to the files, every style also in Icons/<Style>/
+    # icons: Masonicons next to the files, every style also in Icons/<Style>/
     icons = [('Install', 'install', WBPROJECT,
               dict(default_tool='Installer', tooltypes=('APPNAME=' + NAME, 'MINUSER=AVERAGE'))),
              ('TinyDev', 'tinydev', WBTOOL,
@@ -121,6 +135,7 @@ def main():
         icons.append((d, 'drawer', WBDRAWER, {}))
     # The icon of the package drawer has a name of its own in Icons/<Style>/:
     # the drawer is called like the program, whose icon is TinyDev.info.
+    check_masonicons(icons)
     package_icons(PKG, NAME, icons, DRAWER_ICON)
 
     pack(DIST, NAME)
