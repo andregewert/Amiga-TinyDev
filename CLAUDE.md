@@ -48,7 +48,9 @@ Wo `AGENTS.md` und die Devkit-Dokumente sich widersprechen, gilt Folgendes:
 - **Installer:** Alles kommt in eine Schublade, auch die Kataloge (nicht nach `LOCALE:`, anders
   als der Styleguide vorsieht) und die Klassen: `help.c` und das Hilfe-Template erwarten
   HelpViewer und `mdtohtml` im Programmverzeichnis, und eine global installierte Klasse verdeckt
-  die neuere daneben. Nur `mdtohtml` gibt es wahlweise zusätzlich in `C:`. Icons mit
+  die neuere daneben. Zusätzliche Kopien gibt es nur auf Wunsch: `mdtohtml` in
+  `C:`, die Schriften in `FONTS:`, die Klassen in `SYS:Classes/Gadgets` (vorgewählt, wenn sie dort
+  schon liegen, damit ein Update sie nicht veralten lässt). Icons mit
   Einstellungen (TinyDev-Scout, HelpViewer) überschreibt ein Update nicht.
 - **Hilfeseiten:** Die Texte unter `package/help/` schreibt der Benutzer selbst. Claude
   ändert sie nicht von sich aus, auch nicht für neue Funktionen: die deutschen gar nicht,

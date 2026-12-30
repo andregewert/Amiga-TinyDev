@@ -77,7 +77,8 @@ Double-click Install: everything goes into one drawer, so deleting the
 drawer removes TinyDev. For an update, choose the same place; your settings
 stay. TinyDev also runs directly from the archive, as it finds all its
 parts next to it. Classes installed in SYS:Classes/Gadgets/ are preferred
-to the ones that come with TinyDev.
+to the ones that come with TinyDev. The installer puts the gadget classes
+there as well if you want to use them in other programs.
 
 The installer does not change the user-startup. TinyDev needs no assigns
 of its own.
@@ -140,6 +141,7 @@ History
 -------
 1.1
  - html.gadget 1.3, which the HelpViewer needs, is included
+ - the installer can also install the gadget classes for other programs
  - the source code is no longer in the archive, but on GitHub
  - Masonicons: a set of icons by Martin "Mason" Merz, preset in the installer;
    the former "GlowIcons" are now called Modern Icons
@@ -239,7 +241,9 @@ Doppelklick auf Install: Alles kommt in eine Schublade, wer sie löscht,
 entfernt also TinyDev. Für ein Update denselben Ort wählen; die
 Einstellungen bleiben erhalten. TinyDev läuft auch direkt aus dem Archiv,
 da es alle seine Teile neben sich findet. In SYS:Classes/Gadgets/
-installierte Klassen haben Vorrang vor den mitgelieferten.
+installierte Klassen haben Vorrang vor den mitgelieferten. Auf Wunsch
+installiert der Installer die Gadget-Klassen zusätzlich dort, damit auch
+andere Programme sie benutzen können.
 
 Der Installer modifiziert nicht die user-startup. TinyDev benötigt keine
 eigenen Assigns.
@@ -305,6 +309,8 @@ Versionsgeschichte
 ------------------
 1.1
  - html.gadget 1.3, das der HelpViewer braucht, liegt jetzt bei
+ - der Installer kann die Gadget-Klassen auch für andere Programme
+   installieren
  - der Quellcode liegt nicht mehr im Archiv, sondern auf GitHub
  - Masonicons: ein Icon-Satz von Martin "Mason" Merz, im Installer
    vorgewählt; die bisherigen "GlowIcons" heißen jetzt Modern Icons

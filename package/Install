@@ -5,12 +5,13 @@
 ;
 ; Everything goes into one drawer: TinyDev finds its classes, catalogs, help
 ; pages, parsers, HelpViewer and mdtohtml there (PROGDIR:), so removing the
-; drawer removes TinyDev. Only the fonts Holstein and Tamzen may also go to
-; FONTS:, if chosen. TinyDev keeps its settings in TinyDev.json, which is
-; not in the archive, so an update leaves it alone. The icons of
-; TinyDev-Scout and HelpViewer hold the user's settings as tool types: if
-; there are such icons already, the user chooses to keep them or to take
-; those of the chosen set.
+; drawer removes TinyDev. If chosen, copies of mdtohtml, the fonts and the
+; gadget classes also go to C:, FONTS: and SYS:Classes/Gadgets. TinyDev
+; keeps its settings in TinyDev.json: an update leaves this file alone, only
+; a new installation gets one with the defaults. The icons of TinyDev-Scout
+; and HelpViewer hold the user's settings as tool types: if there are such
+; icons already, the user chooses to keep them or to take those of the
+; chosen set.
 ;
 (set #l (if (= @language "deutsch") 1 0))
 (set @app-name "TinyDev")
@@ -66,15 +67,26 @@
     (if (exists (tackon #dest #name))
         (delete (tackon #dest #name))))
 
+; an installed class is preferred to the one in TinyDev's drawer: if an
+; earlier installation has put ours there, an update should renew it
+(set #global
+    (if (OR (exists "SYS:Classes/Gadgets/dirtree.gadget" (noreq))
+            (exists "SYS:Classes/Gadgets/minimap.gadget" (noreq))) 8 0))
+
 (set #parts
     (askoptions
         (prompt (select #l "What should be installed besides TinyDev?" "Was soll außer TinyDev installiert werden?"))
-        (help @askoptions-help)
+        (help
+            (select #l
+                "TinyDev does not need the copies in C:, FONTS: and SYS:Classes, as it finds everything in its own drawer. They are for other programs and for the Shell.\n\nThe gadget classes are dirtree.gadget, minimap.gadget and html.gadget. A newer version that is already installed is not replaced.\n\n"
+                "TinyDev selbst braucht die Kopien in C:, FONTS: und SYS:Classes nicht, es findet alles in seiner eigenen Schublade. Sie sind für andere Programme und die Shell gedacht.\n\nDie Gadget-Klassen sind dirtree.gadget, minimap.gadget und html.gadget. Eine bereits installierte neuere Version wird nicht ersetzt.\n\n")
+            @askoptions-help)
         (choices
             (select #l "Documentation" "Dokumentation")
             (select #l "An additional copy of mdtohtml in C:" "Eine zusätzliche Kopie von mdtohtml in C:")
-            (select #l "The bitmap fonts Holstein and Tamzen in FONTS:" "Die Bitmap-Schriften Holstein und Tamzen in FONTS:"))
-        (default 1)))
+            (select #l "The bitmap fonts Holstein and Tamzen in FONTS:" "Die Bitmap-Schriften Holstein und Tamzen in FONTS:")
+            (select #l "The gadget classes for other programs too, in SYS:Classes" "Die Gadget-Klassen auch für andere Programme, in SYS:Classes"))
+        (default (+ 1 #global))))
 
 (set #style
     (askchoice
@@ -200,6 +212,20 @@
     (
         (P_FONT "Holstein")
         (P_FONT "Tamzen")))
+
+; the gadget classes for all programs; copylib keeps a newer version
+(procedure P_CLASS #class
+    (copylib
+        (prompt (cat (select #l "Installing " "Installiere ") #class " in SYS:Classes/Gadgets"))
+        (help @copylib-help)
+        (source (tackon "Classes/Gadgets" #class))
+        (dest "SYS:Classes/Gadgets")
+        (confirm)))
+(if (IN #parts 3)
+    (
+        (P_CLASS "dirtree.gadget")
+        (P_CLASS "minimap.gadget")
+        (P_CLASS "html.gadget")))
 
 (exit
     (select #l
