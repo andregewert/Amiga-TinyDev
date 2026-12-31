@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>ReAction Gadgets</title>
+</head>
+<body>
+<table width="100%" border="0">
+    <tr>
+        <!--<td><h1>ReAction Gadgets</h1></td>-->
+        <td align="right">
+            <img src="../../assets/logo-150.gif" alt="TinyDev">
+        </td>
+    </tr>
+</table>
+<hr>
+
+<h1 id="reaction-gadgets">ReAction Gadgets</h1>
+<p>TinyDev itself comes with two ReAction gadgets. They are installed in the program
+drawer, but can also be copied into your own applications or installed globally
+(<code>sys:classes/gadgets</code>).</p>
+<h2 id="folder-tree-dirtreegadget">Folder tree: dirtree.gadget</h2>
+<p>This gadget is used by TinyDev to show the structure of the project, and also by
+the HelpViewer, which shows its table of contents with it. Among other things,
+its use in the HelpViewer demonstrates how a hook can show other titles instead
+of the actual file names.</p>
+<p>The superclass is <code>listbrowser.gadget</code>. The gadget reads drawers only when they
+are expanded, draws its own symbols and watches the drawers shown for changes.
+The most important attributes:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DIRTREE_Root</code></td>
+<td>Drawer whose contents are shown</td>
+</tr>
+<tr>
+<td><code>DIRTREE_HideIcons</code></td>
+<td>Hide <code>.info</code> files</td>
+</tr>
+<tr>
+<td><code>DIRTREE_Pattern</code></td>
+<td>AmigaDOS pattern of the files shown</td>
+</tr>
+<tr>
+<td><code>DIRTREE_HideEmpty</code></td>
+<td>Hide drawers without matching files</td>
+</tr>
+<tr>
+<td><code>DIRTREE_Sort</code></td>
+<td>Order: drawers first, or natural order</td>
+</tr>
+<tr>
+<td><code>DIRTREE_NameHook</code></td>
+<td>Hook for the names shown</td>
+</tr>
+<tr>
+<td><code>DIRTREE_PenHook</code></td>
+<td>Hook for the text colour of the entries</td>
+</tr>
+<tr>
+<td><code>DIRTREE_SelectedPath</code></td>
+<td>Path of the selected entry</td>
+</tr>
+</tbody>
+</table>
+<p>File access is not allowed while Intuition processes input. The gadget therefore
+only reports <em>that</em> something has happened. The application starts the actual work
+itself after each <code>WMHI_GADGETUP</code>:</p>
+<pre><code>ULONG ev = DIRTREE_EV_NONE;
+SetGadgetAttrs((struct Gadget *)tree, window, NULL,
+               DIRTREE_HandleEvent, TRUE, TAG_END);
+GetAttr(DIRTREE_Event, tree, &amp;ev);
+if (ev == DIRTREE_EV_ACTIVATE) {
+    STRPTR path = NULL;
+    GetAttr(DIRTREE_ActivePath, tree, (ULONG *)&amp;path);
+    /* open the file */
+}
+</code></pre>
+<p>For automatic updates, the application also waits for the signals in
+<code>DIRTREE_SignalMask</code> and then sets <code>DIRTREE_Refresh</code> to <code>DIRTREE_RF_CHANGED</code>.</p>
+<h2 id="editor-minimap-minimapgadget">Editor minimap: minimap.gadget</h2>
+<p>This gadget shows the text of a <code>texteditor.gadget</code> scaled down and highlights the
+visible part. It draws in a process of its own, so the application stays
+responsive even with long texts.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MINIMAP_TextEditor</code></td>
+<td>The editor whose text is shown</td>
+</tr>
+<tr>
+<td><code>MINIMAP_ColorHook</code></td>
+<td>Hook that colours the lines</td>
+</tr>
+<tr>
+<td><code>MINIMAP_TextChanged</code></td>
+<td>Tells the gadget that the text has changed</td>
+</tr>
+<tr>
+<td><code>MINIMAP_Update</code></td>
+<td>Show the finished picture and draw it again if necessary</td>
+</tr>
+<tr>
+<td><code>MINIMAP_SignalMask</code></td>
+<td>Signals the application has to wait for</td>
+</tr>
+<tr>
+<td><code>MINIMAP_Top</code></td>
+<td>Line the editor should scroll to</td>
+</tr>
+</tbody>
+</table>
+<p>The gadget does not notice changes in the editor by itself. The application
+therefore sets <code>MINIMAP_TextChanged</code> after every change of the text, and
+<code>MINIMAP_Update</code> after processing input and when a signal arrives.</p>
+<p>Before the editor is disposed of, <code>MINIMAP_TextEditor</code> has to be set to <code>NULL</code>.</p>
+<h2 id="showing-html-htmlgadget">Showing HTML: html.gadget</h2>
+<p>The HTML gadget is not part of the TinyDev project, but comes from a
+<a href="http://github.com/andregewert/Amiga-HTML-Gadget">project</a> of its own.
+It is used by the <code>HelpViewer</code>, so its variant for bitmap fonts comes with
+TinyDev. The TrueType variant <code>htmlttf.gadget</code>, the documentation and examples
+are included in the separate
+<a href="http://aminet.net/package/dev/gui/html_gadget">package</a>.</p>
+<h2 id="using-them-in-your-own-programs">Using them in your own programs</h2>
+<p>The header files <code>gadgets/dirtree.h</code> and <code>gadgets/minimap.h</code> are found in the
+<a href="https://github.com/andregewert/Amiga-ReAction-Gadgets">GitHub project of the gadgets</a>
+in the drawer <code>include</code>. They also contain the complete description of all
+attributes. The gadgets are under the MIT License and may be passed on with your
+own programs.</p>
+
+
+<br>
+<br>
+<br>
+<hr>
+<table width="100%" border="0">
+    <tr>
+        <td align="center">
+            <small>&copy; 2026 Andr&eacute; Gewert<br>
+            <a href="https://www.ubergeek.de/">www.ubergeek.de</a></small>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

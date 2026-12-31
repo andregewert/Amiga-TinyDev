@@ -16,6 +16,176 @@
 <hr>
 
 <h1 id="extending-tinydev">Extending TinyDev</h1>
+<p>TinyDev can be extended in two places without changing the program itself: with
+templates and with parsers of your own.</p>
+<h2 id="your-own-templates">Your own templates</h2>
+<p>Templates are kept in the drawer <code>Templates</code> next to TinyDev. A template is
+either a drawer or an LhA archive with the following structure:</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>template.json</code></td>
+<td>Description of the template (required)</td>
+</tr>
+<tr>
+<td><code>template.info</code></td>
+<td>Icon of the template (optional)</td>
+</tr>
+<tr>
+<td><code>files/</code></td>
+<td>Files that are copied into the new project</td>
+</tr>
+</tbody>
+</table>
+<p>The easiest way to start is the included project template &raquo;Template for
+Sprout&laquo;, which creates a complete skeleton.</p>
+<h3 id="the-description">The description</h3>
+<p>A simple <code>template.json</code> looks like this:</p>
+<pre><code>{
+  &quot;version&quot;: 1,
+  &quot;kind&quot;: &quot;project&quot;,
+  &quot;name&quot;: &quot;Small program&quot;,
+  &quot;name[deutsch]&quot;: &quot;Kleines Programm&quot;,
+  &quot;description&quot;: &quot;A program with a Makefile.&quot;,
+  &quot;category&quot;: &quot;C&quot;,
+  &quot;icon&quot;: { &quot;type&quot;: &quot;program&quot; },
+  &quot;placeholders&quot;: [
+    { &quot;key&quot;: &quot;NAME&quot;, &quot;label&quot;: &quot;Program name&quot;, &quot;default&quot;: &quot;{$PROJECT.ident}&quot; },
+    { &quot;key&quot;: &quot;CC&quot;, &quot;label&quot;: &quot;Compiler&quot;, &quot;choices&quot;: [&quot;vbcc&quot;, &quot;gcc&quot;] }
+  ],
+  &quot;open&quot;: [&quot;{$NAME}.c&quot;]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td><code>project</code> for projects, <code>file</code> for single files</td>
+</tr>
+<tr>
+<td><code>name</code>, <code>description</code>, <code>category</code></td>
+<td>Texts shown; translations with the language in square brackets</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>Symbol: <code>generic</code>, <code>program</code>, <code>library</code>, <code>class</code>, <code>script</code> or <code>document</code></td>
+</tr>
+<tr>
+<td><code>placeholders</code></td>
+<td>Values asked for when the template is used</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>Files that TinyDev opens afterwards</td>
+</tr>
+<tr>
+<td><code>verbatim</code></td>
+<td>Patterns for files that are copied unchanged</td>
+</tr>
+</tbody>
+</table>
+<h3 id="placeholders">Placeholders</h3>
+<p>Placeholders of the form <code>{$NAME}</code> are replaced in file names and in text
+files. Besides those you define, the following are always available:</p>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{$PROJECT}</code></td>
+<td>Name of the project</td>
+</tr>
+<tr>
+<td><code>{$DRAWER}</code></td>
+<td>Name of the project drawer</td>
+</tr>
+<tr>
+<td><code>{$AUTHOR}</code>, <code>{$AUTHORMAIL}</code></td>
+<td>Name and e-mail address of the author</td>
+</tr>
+<tr>
+<td><code>{$DATE}</code>, <code>{$YEAR}</code></td>
+<td>Current date (YYYY-MM-DD) and year</td>
+</tr>
+</tbody>
+</table>
+<p>A suffix changes the value: <code>{$NAME.upper}</code> and <code>{$NAME.lower}</code> change the
+case, <code>{$NAME.ident}</code> makes a valid C identifier of it, and <code>{$DATE.amiga}</code>
+gives the date in the form DD.MM.YYYY.</p>
+<h3 id="files-only-for-certain-values">Files only for certain values</h3>
+<p>A condition in the file name decides whether the file is copied. For example,
+<code>Makefile{@CC=gcc}</code> becomes the file <code>Makefile</code> if <code>gcc</code> was chosen as the
+compiler; otherwise it is left out.</p>
+<h3 id="trying-it-out">Trying it out</h3>
+<p>Templates are processed by the Shell program
+<a href="11-reference/03-sprout.html">Sprout</a>, so they can be tested with it directly:</p>
+<pre><code>Sprout Work:MyTemplate RAM:Test AUTHOR=Me
+</code></pre>
+<p>After that, copy the drawer to <code>Templates</code>. The next time the window <em>New
+Project</em> is opened, the template can be chosen there.</p>
+<h2 id="your-own-parsers">Your own parsers</h2>
+<p>Each language is handled by a small program of its own in the drawer
+<code>parsers</code>. To support another language, it is enough to copy a suitable
+parser there. After that, Scout has to be started again, or the drawer has to
+be read again with Scout&#x27;s window.</p>
+<p>A parser is started without arguments, reads requests from the standard input
+and writes the answers to the standard output. Each request and each answer is
+a JSON object on a single line. There are two methods:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scout/describe</code></td>
+<td>Name, languages, file extensions, capabilities and rules for syntax highlighting</td>
+</tr>
+<tr>
+<td><code>scout/analyze</code></td>
+<td>Symbols, problems, references and colour information of a file</td>
+</tr>
+</tbody>
+</table>
+<p>For testing, the requests can be written into a file and redirected with the
+Shell:</p>
+<pre><code>parsers/c_parser &lt;requests.json &gt;answers.json
+</code></pre>
+<p>A request looks like this, for example:</p>
+<pre><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;scout/describe&quot;}
+</code></pre>
+<p>Even a parser that only gives a useful answer to <code>scout/describe</code> provides
+syntax highlighting for its language.</p>
+<p>When writing a parser, note the following:</p>
+<ul>
+<li>It has to answer every request, even if there is an error, and flush the
+output buffer after each answer.</li>
+<li>Nothing but the answers may be written.</li>
+<li>At the end of the input it exits with the return code 0.</li>
+<li>It should be finished after a few seconds and react to Ctrl-C.</li>
+</ul>
+<p>The complete protocol is described in the
+<a href="https://github.com/andregewert/Amiga-TinyDev">GitHub project</a> in the file
+<code>src/scout/docs/Scout-Protocol.md</code>, the format of the templates in
+<code>src/sprout/docs/Sprout.md</code>.</p>
 
 
 <br>

@@ -10,8 +10,7 @@ when it is needed, so there is no need to copy it into the drawer
 `WBStartup` (starting it with the Workbench would rarely be useful).
 
 The analysis can be switched off in *Settings / Advanced*. The traffic light
-at the right of the status line shows its current state: green (ready),
-yellow (working), red (Scout could not be started) or off.
+in the [status line](02-edit.md#status-line) shows its current state.
 
 ## Supported languages
 
@@ -29,7 +28,8 @@ yellow (working), red (Scout could not be started) or off.
 - AmigaGuide
 - JSON
 
-Further languages can be added with parsers of your own.
+Further languages can be added with
+[parsers of your own](07-extending-tinydev.md).
 
 ## Syntax highlighting
 
@@ -82,24 +82,3 @@ words of the current document.
 Below the list, the full declaration of the selected entry is shown. There is
 no selection by context, for example only the fields of a structure after
 `->`.
-
-## Scout's window and tool types
-
-Ctrl+Alt+S, the program *Exchange* or starting Scout again opens its window.
-It shows the current state, the sessions and the parsers found.
-
-The following settings can be given as tool types of the icon of
-`TinyDev-Scout`, or as Shell arguments of the same names:
-
-|Tool type|Default|Meaning|
-|---|---|---|
-|`TEMPDIR`|`T:`|Drawer for temporary files|
-|`PARSERS`|`PROGDIR:Parsers`|Drawer of the parsers|
-|`TIMEOUT`|`10`|Seconds a parser may take per file|
-|`MINFREE`|`1024`|Free memory in KB below which unused sessions are closed (0: never)|
-|`CX_POPKEY`|`ctrl alt s`|Hotkey that opens the window|
-|`CX_POPUP`|`NO`|`YES` opens the window at the start|
-|`CX_PRIORITY`|`0`|Priority of the commodity|
-
-Other programs can use Scout, too: its ARexx port `TINYDEV_SCOUT` answers in
-JSON.

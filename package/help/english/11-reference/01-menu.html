@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Application Menu</title>
+</head>
+<body>
+<table width="100%" border="0">
+    <tr>
+        <!--<td><h1>Application Menu</h1></td>-->
+        <td align="right">
+            <img src="../../assets/logo-150.gif" alt="TinyDev">
+        </td>
+    </tr>
+</table>
+<hr>
+
+<h1 id="application-menu">Application Menu</h1>
+<h2 id="project">Project</h2>
+<table>
+<thead>
+<tr>
+<th>Menu item</th>
+<th>Shortcut</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New File</td>
+<td>Amiga+N</td>
+<td>Creates an empty document</td>
+</tr>
+<tr>
+<td>New File from Template...</td>
+<td></td>
+<td>Creates files from a file template</td>
+</tr>
+<tr>
+<td>Open File...</td>
+<td>Amiga+O</td>
+<td>Opens a file</td>
+</tr>
+<tr>
+<td>Open Project...</td>
+<td></td>
+<td>Opens a drawer as the project</td>
+</tr>
+<tr>
+<td>New Project...</td>
+<td></td>
+<td>Creates a project from a template</td>
+</tr>
+<tr>
+<td>Folder Tree</td>
+<td></td>
+<td>Submenu, see below</td>
+</tr>
+<tr>
+<td>Save File</td>
+<td>Amiga+S</td>
+<td>Saves the current document</td>
+</tr>
+<tr>
+<td>Save File As...</td>
+<td></td>
+<td>Saves under another name</td>
+</tr>
+<tr>
+<td>Close File</td>
+<td>Amiga+W</td>
+<td>Closes the current document</td>
+</tr>
+<tr>
+<td>Close All Files</td>
+<td></td>
+<td>Closes all documents</td>
+</tr>
+<tr>
+<td>Close Project</td>
+<td></td>
+<td>Closes the project</td>
+</tr>
+<tr>
+<td>New Shell</td>
+<td></td>
+<td>Opens a Shell in the project drawer</td>
+</tr>
+<tr>
+<td>Project Settings...</td>
+<td></td>
+<td>Commands, include drawers and git address of the project</td>
+</tr>
+<tr>
+<td>Settings...</td>
+<td>Amiga+,</td>
+<td>Settings of TinyDev</td>
+</tr>
+<tr>
+<td>Help...</td>
+<td></td>
+<td>Opens this help</td>
+</tr>
+<tr>
+<td>About...</td>
+<td>Amiga+?</td>
+<td>Version and copyright</td>
+</tr>
+<tr>
+<td>Iconify</td>
+<td>Amiga+I</td>
+<td>Puts TinyDev on the Workbench as an icon</td>
+</tr>
+<tr>
+<td>Quit</td>
+<td>Amiga+Q</td>
+<td>Quits TinyDev</td>
+</tr>
+</tbody>
+</table>
+<p>The submenu <em>Folder Tree</em> refers to the entry selected in the folder tree:</p>
+<table>
+<thead>
+<tr>
+<th>Menu item</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New File from Template...</td>
+<td>Creates files from a file template</td>
+</tr>
+<tr>
+<td>New File...</td>
+<td>Creates an empty file</td>
+</tr>
+<tr>
+<td>New Drawer...</td>
+<td>Creates a drawer</td>
+</tr>
+<tr>
+<td>Rename...</td>
+<td>Renames the entry</td>
+</tr>
+<tr>
+<td>Delete...</td>
+<td>Deletes the entry after asking</td>
+</tr>
+<tr>
+<td>Refresh</td>
+<td>Reads the tree again</td>
+</tr>
+<tr>
+<td>Hide Info Files</td>
+<td>Hides or shows <code>.info</code> files</td>
+</tr>
+</tbody>
+</table>
+<h2 id="edit">Edit</h2>
+<table>
+<thead>
+<tr>
+<th>Menu item</th>
+<th>Shortcut</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Undo</td>
+<td>Amiga+Z</td>
+<td>Takes back the last change</td>
+</tr>
+<tr>
+<td>Redo</td>
+<td>Amiga+Y</td>
+<td>Restores a change that was taken back</td>
+</tr>
+<tr>
+<td>Cut</td>
+<td>Amiga+X</td>
+<td>Moves the selection to the clipboard</td>
+</tr>
+<tr>
+<td>Copy</td>
+<td>Amiga+C</td>
+<td>Copies the selection to the clipboard</td>
+</tr>
+<tr>
+<td>Paste</td>
+<td>Amiga+V</td>
+<td>Inserts the contents of the clipboard</td>
+</tr>
+<tr>
+<td>Select All</td>
+<td>Amiga+A</td>
+<td>Selects the whole text</td>
+</tr>
+<tr>
+<td>Rectangular Selection</td>
+<td></td>
+<td>Switches between selecting by lines and rectangular selection</td>
+</tr>
+<tr>
+<td>Comment Lines</td>
+<td>Amiga+P</td>
+<td>Comments lines or removes the comment</td>
+</tr>
+<tr>
+<td>Find...</td>
+<td>Amiga+F</td>
+<td>Opens the window for finding and replacing</td>
+</tr>
+<tr>
+<td>Find Next</td>
+<td>Amiga+G</td>
+<td>Jumps to the next match</td>
+</tr>
+<tr>
+<td>Go to Line...</td>
+<td>Amiga+M</td>
+<td>Jumps to a line, e.g. <code>12</code>, or <code>12:5</code> with a column</td>
+</tr>
+<tr>
+<td>Go to Definition</td>
+<td>Amiga+T</td>
+<td>Jumps to the definition of the name at the cursor</td>
+</tr>
+<tr>
+<td>Open Included File</td>
+<td>Amiga+H</td>
+<td>Opens the include or link of the line</td>
+</tr>
+<tr>
+<td>Go Back</td>
+<td>Amiga+U</td>
+<td>Returns to the previous place</td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>Amiga+L</td>
+<td>Suggests names for the word begun</td>
+</tr>
+</tbody>
+</table>
+<h2 id="file-type">File Type</h2>
+<table>
+<thead>
+<tr>
+<th>Menu item</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Automatic</td>
+<td>TinyDev determines the file type itself</td>
+</tr>
+<tr>
+<td>Plain Text</td>
+<td>Treats the file as plain text</td>
+</tr>
+<tr>
+<td>(Languages)</td>
+<td>Sets one of the languages supported by Scout</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bookmarks">Bookmarks</h2>
+<table>
+<thead>
+<tr>
+<th>Menu item</th>
+<th>Shortcut</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set/Remove Bookmark</td>
+<td>Amiga+B</td>
+<td>Toggles the bookmark of the current line</td>
+</tr>
+<tr>
+<td>Next Bookmark</td>
+<td>Amiga+J</td>
+<td>Jumps forward</td>
+</tr>
+<tr>
+<td>Previous Bookmark</td>
+<td>Amiga+K</td>
+<td>Jumps backward</td>
+</tr>
+<tr>
+<td>Remove All in This File</td>
+<td></td>
+<td>Deletes all bookmarks of the document</td>
+</tr>
+</tbody>
+</table>
+<h2 id="build">Build</h2>
+<table>
+<thead>
+<tr>
+<th>Menu item</th>
+<th>Shortcut</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build Project</td>
+<td>Amiga+E</td>
+<td>Saves changed documents and starts the default command for <em>Build</em></td>
+</tr>
+<tr>
+<td>Run</td>
+<td>Amiga+R</td>
+<td>Starts the default command for <em>Run</em></td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>Amiga+D</td>
+<td>Starts the default command for <em>Debug</em></td>
+</tr>
+<tr>
+<td>Stop Build</td>
+<td></td>
+<td>Stops a running job</td>
+</tr>
+<tr>
+<td>Build Command, Run Command, Debug Command</td>
+<td></td>
+<td>Chooses the default command of the action</td>
+</tr>
+</tbody>
+</table>
+<h2 id="git">Git</h2>
+<p>This menu is only visible if the <a href="../05-git.html">git integration</a> is switched on.</p>
+<table>
+<thead>
+<tr>
+<th>Menu item</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Commit...</td>
+<td>Select files and commit them</td>
+</tr>
+<tr>
+<td>Show Changes of the File...</td>
+<td>Differences between the document and the last commit</td>
+</tr>
+<tr>
+<td>Resolve Conflicts...</td>
+<td>Work on files with conflicts</td>
+</tr>
+<tr>
+<td>Branches...</td>
+<td>Create, switch, delete and merge branches</td>
+</tr>
+<tr>
+<td>History...</td>
+<td>Show commits, set and delete tags</td>
+</tr>
+<tr>
+<td>Fetch</td>
+<td>Load new commits from the server</td>
+</tr>
+<tr>
+<td>Pull</td>
+<td>Load new commits and apply them</td>
+</tr>
+<tr>
+<td>Push</td>
+<td>Transfer your own commits to the server</td>
+</tr>
+<tr>
+<td>Refresh Status</td>
+<td>Read the file status again</td>
+</tr>
+<tr>
+<td>Create Repository...</td>
+<td>Make the project a git repository</td>
+</tr>
+<tr>
+<td>Clone Repository...</td>
+<td>Load a repository from a server</td>
+</tr>
+</tbody>
+</table>
+<h2 id="view">View</h2>
+<table>
+<thead>
+<tr>
+<th>Menu item</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Folder Tree</td>
+<td>Shows or hides the folder tree</td>
+</tr>
+<tr>
+<td>Line Numbers</td>
+<td>Shows or hides the line numbers</td>
+</tr>
+<tr>
+<td>Minimap</td>
+<td>Shows or hides the minimap</td>
+</tr>
+<tr>
+<td>Bookmarks</td>
+<td>Opens or closes the bookmark list</td>
+</tr>
+<tr>
+<td>Symbol List</td>
+<td>Opens or closes the symbol list</td>
+</tr>
+<tr>
+<td>Problem List</td>
+<td>Opens or closes the problem list</td>
+</tr>
+<tr>
+<td>Output Window</td>
+<td>Opens or closes the output window</td>
+</tr>
+<tr>
+<td>Snapshot Tool Windows</td>
+<td>Saves the arrangement of the tool windows</td>
+</tr>
+<tr>
+<td>Unsnapshot Tool Windows</td>
+<td>Restores the default arrangement</td>
+</tr>
+</tbody>
+</table>
+
+
+<br>
+<br>
+<br>
+<hr>
+<table width="100%" border="0">
+    <tr>
+        <td align="center">
+            <small>&copy; 2026 Andr&eacute; Gewert<br>
+            <a href="https://www.ubergeek.de/">www.ubergeek.de</a></small>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

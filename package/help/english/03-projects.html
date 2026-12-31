@@ -24,7 +24,7 @@ bookmarks).</p>
 <p>Once a drawer or project has been opened, the folder tree shows its
 contents; <code>.info</code> files are hidden by default. The menu item
 <em>Project / Project Settings</em> is now available as well.</p>
-<h2 id="creating-projects">Creating projects</h2>
+<h2 id="creating-a-new-project">Creating a new project</h2>
 <p>The menu item <em>Project / New Project...</em> opens the window for creating a new
 project. There you choose a project template and the target drawer.</p>
 <p>If the git integration is switched on, the new project drawer can be made a git
@@ -86,11 +86,11 @@ template.</p>
 </tr>
 <tr>
 <td>Help pages</td>
-<td>Help pages in Markdown for the <a href="06-misc.html">HelpViewer</a> or as an AmigaGuide file</td>
+<td>Help pages in Markdown for the <a href="10-components/01-helpviewer.html">HelpViewer</a> or as an AmigaGuide file</td>
 </tr>
 <tr>
 <td>Template for Sprout</td>
-<td>Framework for your own templates</td>
+<td>Skeleton for <a href="07-extending-tinydev.html">your own templates</a></td>
 </tr>
 </tbody>
 </table>
@@ -106,64 +106,92 @@ header file, a Makefile or an Aminet readme. They are created with
 <p>The template &raquo;Desktop file&laquo; describes a program for start menus and
 docks such as BenchBar. The file belongs in <code>SYS:S/Applications</code>. It contains
 all possible keys as comments, with explanations.</p>
+<h2 id="the-folder-tree">The folder tree</h2>
+<p>A double-click on a file opens it in the editor, a double-click on a drawer
+expands or collapses it. Changes that other programs make in the project drawer
+are shown automatically if the file system supports this. Otherwise, use the
+menu item <em>Project / Folder Tree / Refresh</em>.</p>
+<p>With the small buttons above the tree (and in the menu
+<em>Project / Folder Tree</em>), files and drawers can be created, renamed and
+deleted. The <code>.info</code> files that belong to them are renamed or deleted as well.
+TinyDev asks before it deletes anything.</p>
 <h2 id="project-settings">Project settings</h2>
-<p>The project settings offer the following settings:</p>
+<p>The window <em>Project Settings</em> (menu: Project / Project Settings...) offers the
+following settings:</p>
+<h3 id="project-name">Project name</h3>
+<p>Templates can use the project name, and TinyDev shows it with its <em>AppIcon</em> when
+it is iconified.</p>
 <h3 id="build-run-debug">Build, Run, Debug</h3>
-<p>...</p>
+<p>The settings of these three functions are alike; the difference is that each of
+the three actions has a command of its own in the toolbar, in the menu and as
+a keyboard shortcut.</p>
+<p>For each action you can enter AmigaDOS commands that are executed when the
+action is started. If there are several commands, each has to be on a line of
+its own. The included project templates are good examples of possible scripts.</p>
+<p>Several commands can be defined for each action, one of them being the default.
+For the action &raquo;Build&laquo;, for example, it is common to distinguish
+between a release build and a debug build. The menu <em>Build</em> lets you switch
+quickly between the entries.</p>
+<p>The following placeholders can be used in the commands:</p>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{project}</code></td>
+<td>Project drawer</td>
+</tr>
+<tr>
+<td><code>{file}</code></td>
+<td>Active document with its full path</td>
+</tr>
+<tr>
+<td><code>{base}</code></td>
+<td>Like <code>{file}</code>, but without the file extension</td>
+</tr>
+<tr>
+<td><code>{tinydev}</code></td>
+<td>TinyDev&#x27;s program drawer, e.g. <code>{tinydev}mdtohtml</code></td>
+</tr>
+</tbody>
+</table>
+<p>If a path may contain spaces, the placeholder has to be put in quotes:
+<code>&quot;{file}&quot;</code>.</p>
+<p>The command for <em>Build</em> runs in the background. Its output appears in the
+output window (<em>View / Output Window</em>), where it can also be stopped. A
+double-click on an error message of the compiler opens the file concerned at
+that line. This works with the messages of gcc, vbcc, vasm, BAsm, SAS/C, Free
+Pascal and AmigaE. The commands for <em>Run</em> and <em>Debug</em>, on the other hand, are
+started in a console window of their own.</p>
 <p>If building takes longer, TinyDev can <a href="06-misc.html#notifications">report</a> its end
 while you are working in another program.</p>
 <h3 id="include-drawers">Include drawers</h3>
-<p>...</p>
+<p>Here you can (and should!) enter include drawers that are outside the project
+and that Scout should read as well, for example to make suggestions for code
+completion.</p>
+<p>For C projects it makes sense to enter the include drawers of the compiler and
+the drawer <code>Include_H</code> of the NDK. Note that analysing the NDK&#x27;s drawer can
+take a while on slow Amigas.</p>
+<p>For E projects, the drawer with the modules should be entered. The E parser
+extracts symbol definitions from compiled modules, too, which are then available
+for code completion.</p>
 <h3 id="git">Git</h3>
-<p>...</p>
-<h2 id="sprout">Sprout</h2>
-<p><code>Sprout</code> creates a project from a template: it makes the project drawer,
-copies the template&#x27;s files and fills in placeholders (<code>{$NAME}</code>) in file
-names and texts; files can depend on a value (e.g. a Makefile per
-compiler). A file template copies its files into an existing
-drawer instead. Templates are LhA archives (<code>&lt;name&gt;.lha</code>) or drawers in
-<code>Templates/</code>.</p>
-<pre><code>Sprout &lt;template&gt; &lt;project drawer&gt; [KEY=value ...] [VALUES &lt;file&gt;] [DIR &lt;drawer&gt;] [FORCE] [QUIET]
-Sprout LIST [DIR &lt;drawer&gt;]
-Sprout &lt;template&gt; INFO [ICON &lt;file&gt;]
-</code></pre>
-<p>For example <code>Sprout HelloWorld Work:Hello AUTHOR=Me</code>; keys may be written
-in any case, and <code>PROJECT=&lt;name&gt;</code> names the project (otherwise it is named
-after its drawer).</p>
-<h2 id="bookmarks-file">Bookmarks file</h2>
-<p>The bookmarks of a project are kept in <code>.tinydev/bookmarks.json</code> in the
-project directory, a file you may edit by hand (JSON, ISO-8859-1; <code>line</code>
-counts from 1, <code>text</code> finds the line again after changes outside TinyDev):</p>
-<pre><code>{
-  &quot;version&quot;: 1,
-  &quot;bookmarks&quot;: [
-    { &quot;file&quot;: &quot;src/ui.c&quot;, &quot;line&quot;: 99, &quot;text&quot;: &quot;void tree_handle_event(EditorApp *app)&quot; }
-  ]
-}
-</code></pre>
-<h2 id="project-file">Project file</h2>
-<p>The project settings are kept in <code>.tinydev/project.json</code> in the project
-directory, a file you may edit by hand and keep with the project (JSON,
-ISO-8859-1). <code>name</code> is the project&#x27;s name, shown by the icon of the
-iconified TinyDev (otherwise the directory&#x27;s name). Each action has a list of commands; <code>command</code> is a Shell
-command line or a list of lines run as a script, <code>name</code> and <code>dir</code> (relative
-to the project) are optional, <code>default</code> marks the command the action runs.
-<code>include</code> lists drawers with headers (relative to the project or absolute,
-e.g. the NDK&#x27;s) that TinyDev-Scout indexes for Go to Definition and
-completion. <code>{file}</code>, <code>{base}</code> (without extension) and <code>{project}</code> are
-replaced with the active document and the project directory, <code>{tinydev}</code> with
-TinyDev&#x27;s drawer (<code>&quot;{tinydev}mdtohtml&quot; ...</code>, as it is not on the command path):</p>
-<pre><code>{
-  &quot;version&quot;: 1,
-  &quot;name&quot;: &quot;TinyDev&quot;,
-  &quot;build&quot;: [
-    { &quot;name&quot;: &quot;Build&quot;, &quot;command&quot;: &quot;make&quot;, &quot;default&quot;: true },
-    { &quot;name&quot;: &quot;Clean&quot;, &quot;command&quot;: [&quot;Delete build ALL QUIET&quot;, &quot;Delete bin/TinyDev QUIET&quot;] }
-  ],
-  &quot;run&quot;: [ { &quot;command&quot;: &quot;TinyDev&quot;, &quot;dir&quot;: &quot;bin&quot; } ],
-  &quot;debug&quot;: []
-}
-</code></pre>
+<p>This page is only there if the <a href="05-git.html">git integration</a> is switched on and
+the project is a git repository. Here you enter the address of the remote
+<code>origin</code>, which is used for <em>Fetch</em>, <em>Pull</em> and <em>Push</em>.</p>
+<h2 id="where-is-the-project-data-saved">Where is the project data saved?</h2>
+<p>TinyDev puts the data into the drawer <code>.tinydev</code> of the project:</p>
+<ul>
+<li><code>project.json</code> contains the project settings. There is nothing personal in
+this file, and it can be passed on with the project.</li>
+<li><code>bookmarks.json</code> contains the bookmarks.</li>
+</ul>
+<p>Both files can also be edited by hand. Their structure is described in
+<a href="11-reference/04-settings-files.html">Settings Files</a>.</p>
 
 
 <br>

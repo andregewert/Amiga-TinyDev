@@ -24,8 +24,7 @@ included files.</p>
 when it is needed, so there is no need to copy it into the drawer
 <code>WBStartup</code> (starting it with the Workbench would rarely be useful).</p>
 <p>The analysis can be switched off in <em>Settings / Advanced</em>. The traffic light
-at the right of the status line shows its current state: green (ready),
-yellow (working), red (Scout could not be started) or off.</p>
+in the <a href="02-edit.html#status-line">status line</a> shows its current state.</p>
 <h2 id="supported-languages">Supported languages</h2>
 <ul>
 <li>C</li>
@@ -42,7 +41,8 @@ yellow (working), red (Scout could not be started) or off.</p>
 <li>AmigaGuide</li>
 <li>JSON</li>
 </ul>
-<p>Further languages can be added with parsers of your own.</p>
+<p>Further languages can be added with
+<a href="07-extending-tinydev.html">parsers of your own</a>.</p>
 <h2 id="syntax-highlighting">Syntax highlighting</h2>
 <p>Comments, strings and keywords are coloured at once while you type. The names
 of types, functions, macros and variables follow after a short pause in
@@ -103,59 +103,6 @@ words of the current document.</p>
 <p>Below the list, the full declaration of the selected entry is shown. There is
 no selection by context, for example only the fields of a structure after
 <code>-&gt;</code>.</p>
-<h2 id="scouts-window-and-tool-types">Scout&#x27;s window and tool types</h2>
-<p>Ctrl+Alt+S, the program <em>Exchange</em> or starting Scout again opens its window.
-It shows the current state, the sessions and the parsers found.</p>
-<p>The following settings can be given as tool types of the icon of
-<code>TinyDev-Scout</code>, or as Shell arguments of the same names:</p>
-<table>
-<thead>
-<tr>
-<th>Tool type</th>
-<th>Default</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>TEMPDIR</code></td>
-<td><code>T:</code></td>
-<td>Drawer for temporary files</td>
-</tr>
-<tr>
-<td><code>PARSERS</code></td>
-<td><code>PROGDIR:Parsers</code></td>
-<td>Drawer of the parsers</td>
-</tr>
-<tr>
-<td><code>TIMEOUT</code></td>
-<td><code>10</code></td>
-<td>Seconds a parser may take per file</td>
-</tr>
-<tr>
-<td><code>MINFREE</code></td>
-<td><code>1024</code></td>
-<td>Free memory in KB below which unused sessions are closed (0: never)</td>
-</tr>
-<tr>
-<td><code>CX_POPKEY</code></td>
-<td><code>ctrl alt s</code></td>
-<td>Hotkey that opens the window</td>
-</tr>
-<tr>
-<td><code>CX_POPUP</code></td>
-<td><code>NO</code></td>
-<td><code>YES</code> opens the window at the start</td>
-</tr>
-<tr>
-<td><code>CX_PRIORITY</code></td>
-<td><code>0</code></td>
-<td>Priority of the commodity</td>
-</tr>
-</tbody>
-</table>
-<p>Other programs can use Scout, too: its ARexx port <code>TINYDEV_SCOUT</code> answers in
-JSON.</p>
 
 
 <br>

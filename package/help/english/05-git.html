@@ -35,8 +35,92 @@ therefore still to be considered experimental.</p>
 <p>Furthermore, working with it comfortably needs a fairly fast Amiga and a
 hard disk as fast as possible. The am-git executable alone is almost
 5 MB in size!</p>
-<p>The end of Fetch, Pull, Push and Clone can be <a href="06-misc.html#notifications">reported</a>
-while you are working in another program.</p>
+<h2 id="setting-it-up">Setting it up</h2>
+<p>The integration is switched on under <em>Settings / Git</em>. After that, the menu
+<em>Git</em> is available. The same page has the following settings:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Command</td>
+<td>Path of am-git; without a path it is looked for in the command path</td>
+</tr>
+<tr>
+<td>Name, E-mail address</td>
+<td>Entered as the author in commits</td>
+</tr>
+<tr>
+<td>User name, Password or token</td>
+<td>Login for the server</td>
+</tr>
+<tr>
+<td>ssh client</td>
+<td>External program for connections with ssh</td>
+</tr>
+<tr>
+<td>Logins per server</td>
+<td>Different logins for several servers</td>
+</tr>
+</tbody>
+</table>
+<p>Addresses with <code>https</code> need AmiSSL.</p>
+<p>TinyDev does not save the identity and the login in its own settings, but in
+the environment variables of am-git (<code>AM_GIT_...</code>). They are therefore also
+used in the Shell. <strong>Attention:</strong> passwords and tokens are kept there
+unencrypted, in <code>ENV:</code> and <code>ENVARC:</code>. A token with limited rights is therefore
+better than a password.</p>
+<p>With ssh, the connection to a new server has to be made once in the Shell, to
+answer the question whether the server can be trusted. This is not possible
+from within TinyDev.</p>
+<h2 id="creating-or-cloning-a-repository">Creating or cloning a repository</h2>
+<p>A new project can be made a repository when it is created. For an existing
+project, use <em>Git / Create Repository...</em>.</p>
+<p><em>Git / Clone Repository...</em> loads a repository from a server into a new drawer
+and then opens it as the project.</p>
+<h2 id="file-status">File status</h2>
+<p>New, staged and changed files and files with conflicts are shown in colour in
+the folder tree. The colours can be changed under <em>Settings / Colours</em>. The
+current branch is shown in the status line. After changes made outside TinyDev,
+use <em>Git / Refresh Status</em> if necessary.</p>
+<h2 id="committing-changes">Committing changes</h2>
+<p>The window <em>Git / Commit...</em> lists all changed files. The files selected become
+part of the commit. <em>Show Changes...</em> shows the differences from the last
+commit. Please note:</p>
+<ul>
+<li>Only saved changes are taken into account.</li>
+<li>The commit message has a single line.</li>
+</ul>
+<h2 id="fetch-pull-and-push">Fetch, Pull and Push</h2>
+<p>These functions need a remote named <code>origin</code>, whose address is entered in the
+<a href="03-projects.html">project settings</a> on the page <em>Git</em>. They run in the
+background, and the messages of am-git appear in the output window. Before a
+<em>Pull</em>, the open documents are saved, and afterwards they are loaded again if
+necessary. If you like, TinyDev can <a href="06-misc.html#notifications">report</a> the end of
+these jobs.</p>
+<h2 id="resolving-conflicts">Resolving conflicts</h2>
+<p>If the same places of a file were changed on both sides, there is a conflict:</p>
+<ol>
+<li>Choose <em>Git / Resolve Conflicts...</em> and open the file concerned.</li>
+<li>Clean up the places marked with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> and
+save the file.</li>
+<li>Choose <em>Mark as Resolved</em> for the file.</li>
+<li>When all conflicts are resolved, finish the merge with <em>Commit...</em>.</li>
+</ol>
+<h2 id="branches">Branches</h2>
+<p>In the window <em>Git / Branches...</em>, branches can be created, switched to,
+deleted and merged into the current branch. For switching and merging, all
+changes have to be saved and committed.</p>
+<p><strong>Caution:</strong> when switching branches, am-git 0.12.1 may delete untracked files,
+including <code>.info</code> files. TinyDev warns you beforehand if there are such files.</p>
+<h2 id="history-and-tags">History and tags</h2>
+<p><em>Git / History...</em> shows the last 200 commits with the files changed in each and
+their differences. Tags can be set and deleted there, too. They stay local, as
+am-git cannot transfer tags to the server.</p>
 
 
 <br>

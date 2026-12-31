@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Scout</title>
+</head>
+<body>
+<table width="100%" border="0">
+    <tr>
+        <!--<td><h1>Scout</h1></td>-->
+        <td align="right">
+            <img src="../../assets/logo-150.gif" alt="TinyDev">
+        </td>
+    </tr>
+</table>
+<hr>
+
+<h1 id="scout">Scout</h1>
+<p><code>TinyDev-Scout</code> is a commodity that analyses source texts for editors. It starts
+the parsers in the drawer <code>parsers</code> (small, independent programs for the
+individual languages), keeps their results and answers requests through the ARexx
+port <code>TINYDEV_SCOUT</code>, as JSON.</p>
+<p>Some of its ideas come from the <em>Language Server Protocol</em>. However, Scout is not
+compatible with it.</p>
+<h2 id="scouts-window">Scout&#x27;s window</h2>
+<p>The hotkey Ctrl+Alt+S, the program <em>Exchange</em> or starting Scout again opens its
+window. It shows the current state, the sessions and the parsers found. From
+here, sessions can be closed, the drawer of the parsers read again, parsers that
+were switched off activated again, and Scout can be quit.</p>
+<h2 id="tool-types">Tool types</h2>
+<p>The following can be given as tool types of the icon or as arguments of the same
+names in the Shell:</p>
+<table>
+<thead>
+<tr>
+<th>Tool type</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TEMPDIR</code></td>
+<td><code>T:</code></td>
+<td>Drawer for temporary files</td>
+</tr>
+<tr>
+<td><code>PARSERS</code></td>
+<td><code>PROGDIR:Parsers</code></td>
+<td>Drawer of the parsers</td>
+</tr>
+<tr>
+<td><code>TIMEOUT</code></td>
+<td><code>10</code></td>
+<td>Seconds a parser may take per file</td>
+</tr>
+<tr>
+<td><code>MINFREE</code></td>
+<td><code>1024</code></td>
+<td>Free memory in KB below which unused sessions are closed (0: never)</td>
+</tr>
+<tr>
+<td><code>CX_POPKEY</code></td>
+<td><code>ctrl alt s</code></td>
+<td>Hotkey that opens the window</td>
+</tr>
+<tr>
+<td><code>CX_POPUP</code></td>
+<td><code>NO</code></td>
+<td><code>YES</code> opens the window at the start</td>
+</tr>
+<tr>
+<td><code>CX_PRIORITY</code></td>
+<td><code>0</code></td>
+<td>Priority of the commodity</td>
+</tr>
+</tbody>
+</table>
+<h2 id="arexx-commands">ARexx commands</h2>
+<p>The arguments are given as with AmigaDOS commands, paths with spaces in quotes.
+Upper and lower case do not matter.</p>
+<p>On success, <code>RC</code> is 0 and <code>RESULT</code> contains the answer. The script needs
+<code>OPTIONS RESULTS</code> for this. Lines and columns count from 1.</p>
+<h3 id="sessions">Sessions</h3>
+<p>A session covers a project. Without a session, only single files can be
+examined.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OPEN</code></td>
+<td><code>PROJECT/A,INCLUDE/M</code></td>
+<td>Opens a session and returns its number</td>
+</tr>
+<tr>
+<td><code>CLOSE</code></td>
+<td><code>SESSION/N/A</code></td>
+<td>Closes a session</td>
+</tr>
+<tr>
+<td><code>INCLUDE</code></td>
+<td><code>SESSION/N/A,PATHS/M,CLEAR/S</code></td>
+<td>Sets the include drawers</td>
+</tr>
+<tr>
+<td><code>ERROR</code></td>
+<td><code>SESSION/K/N</code></td>
+<td>Returns the number and text of the last error</td>
+</tr>
+</tbody>
+</table>
+<h3 id="files">Files</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ANALYZE</code></td>
+<td><code>SESSION/K/N,FILE/A,TEXT/K,VERSION/K/N,LANG/K</code></td>
+<td>Analyses a file; <code>TEXT</code> names a file with the state not saved yet</td>
+</tr>
+<tr>
+<td><code>FORGET</code></td>
+<td><code>SESSION/K/N,FILE/A</code></td>
+<td>Discards the results of an unsaved state</td>
+</tr>
+<tr>
+<td><code>SYMBOLS</code></td>
+<td><code>SESSION/K/N,FILE/K,NAME/K,TO/K</code></td>
+<td>Symbols of a file or the project, filtered by a pattern with <code>NAME</code></td>
+</tr>
+<tr>
+<td><code>DIAGNOSTICS</code></td>
+<td><code>SESSION/K/N,FILE/K,TO/K</code></td>
+<td>Problems of a file or the project</td>
+</tr>
+<tr>
+<td><code>TOKENS</code></td>
+<td><code>SESSION/K/N,FILE/A,TO/K</code></td>
+<td>Colour information for syntax highlighting</td>
+</tr>
+<tr>
+<td><code>DEFINITION</code></td>
+<td><code>SESSION/K/N,FILE/A,LINE/N/A,COLUMN/N/A,NAME/K</code></td>
+<td>Finds the definition of a name</td>
+</tr>
+<tr>
+<td><code>COMPLETE</code></td>
+<td><code>SESSION/K/N,FILE/A,LINE/N/A,COLUMN/N/A,PREFIX/K,MAX/K/N</code></td>
+<td>Suggestions for completion</td>
+</tr>
+<tr>
+<td><code>REFERENCE</code></td>
+<td><code>SESSION/K/N,FILE/A,LINE/N/A,COLUMN/N/A</code></td>
+<td>Finds the file behind an include or link</td>
+</tr>
+</tbody>
+</table>
+<p>An ARexx result may be at most 65535 characters long. For larger answers, <code>TO</code>
+names a file into which Scout writes the result.</p>
+<h3 id="languages-and-parsers">Languages and parsers</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LANGUAGES</code></td>
+<td></td>
+<td>Lists the supported languages</td>
+</tr>
+<tr>
+<td><code>LANGUAGE</code></td>
+<td><code>SESSION/K/N,FILE/A,SET/K,TEXT/S,AUTO/S</code></td>
+<td>Returns or changes the language of a file</td>
+</tr>
+<tr>
+<td><code>SYNTAX</code></td>
+<td><code>LANG/A,TO/K</code></td>
+<td>Rules for the syntax highlighting of a language</td>
+</tr>
+<tr>
+<td><code>REGISTER</code></td>
+<td><code>EXTENSION/A,PARSER/A</code></td>
+<td>Assigns a parser to a file extension</td>
+</tr>
+<tr>
+<td><code>RESCAN</code></td>
+<td></td>
+<td>Reads the drawer of the parsers again</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scout-itself">Scout itself</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STATUS</code></td>
+<td><code>SESSION/K/N</code></td>
+<td>State, version, parsers and queue</td>
+</tr>
+<tr>
+<td><code>SHOW</code></td>
+<td></td>
+<td>Opens the window</td>
+</tr>
+<tr>
+<td><code>QUIT</code></td>
+<td></td>
+<td>Quits Scout</td>
+</tr>
+</tbody>
+</table>
+<h3 id="error-numbers">Error numbers</h3>
+<p>If there is an error, <code>RC</code> is 10 and <code>RC2</code> contains one of the following numbers:</p>
+<table>
+<thead>
+<tr>
+<th>RC2</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Invalid arguments</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Unknown session</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Result too large for ARexx, use <code>TO</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>No parser for this file or language</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The parser failed or Scout is disabled</td>
+</tr>
+<tr>
+<td>6</td>
+<td>File not found or not readable</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Replaced by a newer request</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Not enough memory</td>
+</tr>
+<tr>
+<td>9</td>
+<td>The parser does not support this function</td>
+</tr>
+</tbody>
+</table>
+<p>You can find an example script in
+<a href="../10-components/03-scout.html">Scout as a component</a>.</p>
+
+
+<br>
+<br>
+<br>
+<hr>
+<table width="100%" border="0">
+    <tr>
+        <td align="center">
+            <small>&copy; 2026 Andr&eacute; Gewert<br>
+            <a href="https://www.ubergeek.de/">www.ubergeek.de</a></small>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

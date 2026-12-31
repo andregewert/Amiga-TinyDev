@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Sprout</title>
+</head>
+<body>
+<table width="100%" border="0">
+    <tr>
+        <!--<td><h1>Sprout</h1></td>-->
+        <td align="right">
+            <img src="../../assets/logo-150.gif" alt="TinyDev">
+        </td>
+    </tr>
+</table>
+<hr>
+
+<h1 id="sprout">Sprout</h1>
+<p><code>Sprout</code> creates a project from a template in the Shell: it makes the project
+drawer, copies the template&#x27;s files and replaces the placeholders in file names
+and texts. A file template, on the other hand, copies its files into an existing
+drawer. The window <em>New Project</em> of TinyDev uses Sprout, too.</p>
+<h2 id="starting-it">Starting it</h2>
+<pre><code>Sprout &lt;template&gt; &lt;project drawer&gt; [KEY=value ...] [VALUES &lt;file&gt;]
+       [DIR &lt;drawer&gt;] [FORCE] [QUIET]
+Sprout LIST [DIR &lt;drawer&gt;]
+Sprout &lt;template&gt; INFO [ICON &lt;file&gt;]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;template&gt;</code></td>
+<td>Name of a template in <code>Templates</code>, or path of a drawer or archive</td>
+</tr>
+<tr>
+<td><code>KEY=value</code></td>
+<td>Value of a placeholder; upper and lower case of the name do not matter</td>
+</tr>
+<tr>
+<td><code>VALUES</code></td>
+<td>JSON file with the values, e.g. <code>{ &quot;NAME&quot;: &quot;Hello&quot; }</code></td>
+</tr>
+<tr>
+<td><code>DIR</code></td>
+<td>Another drawer with templates</td>
+</tr>
+<tr>
+<td><code>FORCE</code></td>
+<td>Also write into a drawer that is not empty; files of the same name are replaced</td>
+</tr>
+<tr>
+<td><code>QUIET</code></td>
+<td>No output except errors</td>
+</tr>
+<tr>
+<td><code>LIST</code></td>
+<td>Lists all templates as JSON</td>
+</tr>
+<tr>
+<td><code>INFO</code></td>
+<td>Describes a template as JSON</td>
+</tr>
+<tr>
+<td><code>ICON</code></td>
+<td>Also saves the icon of the template</td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples">Examples</h2>
+<pre><code>Sprout HelloWorld Work:Hello AUTHOR=Me
+Sprout HelloWorld Work:Hello PROJECT=&quot;Hello World&quot; AUTHOR=Me CC=gcc
+Sprout HelloWorld INFO
+</code></pre>
+<p><code>PROJECT</code> sets the name of the project. Without it, the project is named after its
+drawer. If there is an error, Sprout deletes all files it has already created.</p>
+<p>The structure of your own templates is described in
+<a href="../07-extending-tinydev.html">Extending TinyDev</a>.</p>
+
+
+<br>
+<br>
+<br>
+<hr>
+<table width="100%" border="0">
+    <tr>
+        <td align="center">
+            <small>&copy; 2026 Andr&eacute; Gewert<br>
+            <a href="https://www.ubergeek.de/">www.ubergeek.de</a></small>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

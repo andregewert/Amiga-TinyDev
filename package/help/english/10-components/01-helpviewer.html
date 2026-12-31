@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>HelpViewer</title>
+</head>
+<body>
+<table width="100%" border="0">
+    <tr>
+        <!--<td><h1>HelpViewer</h1></td>-->
+        <td align="right">
+            <img src="../../assets/logo-150.gif" alt="TinyDev">
+        </td>
+    </tr>
+</table>
+<hr>
+
+<h1 id="helpviewer">HelpViewer</h1>
+<p>The <code>HelpViewer</code> shows a drawer with HTML pages: on the left a table of contents
+with the titles of the pages, on the right the selected page. TinyDev uses it for
+its own help, but it works with any drawer of HTML pages.</p>
+<h2 id="starting-it">Starting it</h2>
+<pre><code>HelpViewer [DIR] &lt;drawer or page&gt; [TTF] [FONTSET Vera|DejaVu|Noto]
+           [SIZE n] [PORTNAME &lt;name&gt;]
+</code></pre>
+<p>The options can be given in the Shell or as tool types:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DIR</code></td>
+<td>Drawer or page to show; without it, a welcome text appears</td>
+</tr>
+<tr>
+<td><code>TTF</code></td>
+<td>Use <code>htmlttf.gadget</code> (TrueType fonts) instead of <code>html.gadget</code></td>
+</tr>
+<tr>
+<td><code>FONTSET</code>, <code>SIZE</code></td>
+<td>Font family and font size for <code>TTF</code> (default size: 10)</td>
+</tr>
+<tr>
+<td><code>PORTNAME</code></td>
+<td>Only one window per name: a later start with the same name shows its page in the HelpViewer already running</td>
+</tr>
+</tbody>
+</table>
+<p>The following tool types are written by the program itself:</p>
+<table>
+<thead>
+<tr>
+<th>Tool type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WINDOW=l,t,w,h</code></td>
+<td>Position and size of the window (<em>Project / Snapshot Window</em>)</td>
+</tr>
+<tr>
+<td><code>PRINT_MODE</code></td>
+<td>Kind of output: <code>PRINTER</code>, <code>PS</code> or <code>PDF</code></td>
+</tr>
+<tr>
+<td><code>PS_LEVEL</code></td>
+<td>PostScript level: 1 or 2</td>
+</tr>
+<tr>
+<td><code>PRINT_TO</code>, <code>PRINT_DEVICE</code></td>
+<td>Destination of the PostScript output: <code>FILE</code>, <code>PRT</code>, <code>PS</code> or <code>DEVICE</code></td>
+</tr>
+<tr>
+<td><code>PRINT_IMAGEDPI</code></td>
+<td>Resolution of the pictures</td>
+</tr>
+<tr>
+<td><code>PAPER</code></td>
+<td>Paper size: <code>A4</code>, <code>A5</code>, <code>LETTER</code> or <code>LEGAL</code></td>
+</tr>
+<tr>
+<td><code>MARGINS=l,t,r,b</code></td>
+<td>Page margins in millimetres</td>
+</tr>
+<tr>
+<td><code>PRINT_SERIF</code>, <code>PRINT_SIZE</code></td>
+<td>Font and font size for PostScript and PDF</td>
+</tr>
+<tr>
+<td><code>NOPAGENUMBERS</code></td>
+<td>No footer</td>
+</tr>
+<tr>
+<td><code>NOPRINTBACKGROUNDS</code></td>
+<td>No background colours</td>
+</tr>
+</tbody>
+</table>
+<h2 id="structure-of-a-help-drawer">Structure of a help drawer</h2>
+<ul>
+<li>The pages are sorted by their file names, with numbers counting as a whole:
+<code>2-...</code> comes before <code>10-...</code>. The title of the page is shown.</li>
+<li>A drawer in it appears with the title of its <code>index.html</code>.</li>
+<li>The <code>index.html</code> in the main drawer is the home page. Its title is shown above
+the table of contents.</li>
+<li>For several languages, each language gets a drawer of its own, named like the
+languages of AmigaOS (<code>english</code>, <code>deutsch</code> etc.). The HelpViewer opens the
+right language automatically.</li>
+</ul>
+<p>Links between the pages work as usual. Links to the Internet (<code>http:</code> and
+<code>https:</code>) are opened in the browser with OpenURL.</p>
+<h2 id="searching">Searching</h2>
+<p><em>Edit / Search...</em> (Amiga+F) or the button <em>Search</em> opens a window that searches
+all pages of the help shown. Upper and lower case do not matter.</p>
+<p>The list shows the title of the page and the surrounding text for every passage.
+A double-click or <em>Show</em> opens the page at the last heading before the
+passage. For this the heading must have an anchor (<code>&lt;h2 id=&quot;name&quot;&gt;</code>); <code>mdtohtml</code>
+makes such anchors by itself. Without an anchor, the start of the page is shown.</p>
+<p>The passage itself is not highlighted in the page.</p>
+<h2 id="printing">Printing</h2>
+<p>The page shown can be printed as graphics on the selected printer, or saved as
+PostScript or PDF. With TurboPrint, only the way through PostScript is
+possible.</p>
+<h2 id="making-your-own-help-pages">Making your own help pages</h2>
+<p>Help pages can be written conveniently in Markdown and converted to HTML with the
+supplied program <code>mdtohtml</code>:</p>
+<pre><code>mdtohtml FROM src ALL TO Help TEMPLATE template.html
+</code></pre>
+<p>The project template &raquo;Help pages&laquo; sets up everything needed: <em>Build</em>
+makes the HTML pages and reports dead links, <em>Run</em> shows the result in the
+HelpViewer. This help was made this way, too.</p>
+<h2 id="making-an-amigaguide-file">Making an AmigaGuide file</h2>
+<p>From the same Markdown files, the program <code>mdtoguide</code> makes a single AmigaGuide
+file, which can be shown with MultiView, for example:</p>
+<pre><code>mdtoguide [FROM] &lt;file or drawer&gt; [TO] &lt;guide file&gt;
+          [TITLE &lt;text&gt;] [AUTHOR &lt;name&gt;] [VERSION &lt;text&gt;]
+          [WIDTH &lt;n&gt;] [SPLIT &lt;level&gt;] [DIALECT GitHub|CommonMark]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FROM</code></td>
+<td>Markdown file or drawer; every file becomes a page</td>
+</tr>
+<tr>
+<td><code>TO</code></td>
+<td>Name of the AmigaGuide file</td>
+</tr>
+<tr>
+<td><code>TITLE</code></td>
+<td>Title; by default the title of the first page</td>
+</tr>
+<tr>
+<td><code>AUTHOR</code>, <code>VERSION</code></td>
+<td>Author and version noted in the file</td>
+</tr>
+<tr>
+<td><code>WIDTH</code></td>
+<td>Characters per line, 40 to 250 (default: 74)</td>
+</tr>
+<tr>
+<td><code>SPLIT</code></td>
+<td>Headings down to this level begin a page of their own; 1 separates by files only</td>
+</tr>
+<tr>
+<td><code>DIALECT</code></td>
+<td>Kind of Markdown (default: <code>GitHub</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Links between the pages are kept, dead links are reported. If there are several
+pages, a table of contents is added at the end. Pictures are only mentioned by
+their names.</p>
+<p>The project template &raquo;Help pages&laquo; is already prepared for this: in
+the menu <em>Build</em>, choose the command <em>AmigaGuide</em> for both <em>Build</em> and <em>Run</em>.</p>
+
+
+<br>
+<br>
+<br>
+<hr>
+<table width="100%" border="0">
+    <tr>
+        <td align="center">
+            <small>&copy; 2026 Andr&eacute; Gewert<br>
+            <a href="https://www.ubergeek.de/">www.ubergeek.de</a></small>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

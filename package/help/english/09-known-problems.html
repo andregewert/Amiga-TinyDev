@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Known Problems</title>
+</head>
+<body>
+<table width="100%" border="0">
+    <tr>
+        <!--<td><h1>Known Problems</h1></td>-->
+        <td align="right">
+            <img src="../assets/logo-150.gif" alt="TinyDev">
+        </td>
+    </tr>
+</table>
+<hr>
+
+<h1 id="known-problems">Known Problems</h1>
+<h2 id="editor">Editor</h2>
+<ul>
+<li>TinyDev works with 8-bit texts (ISO-8859-1). Files in UTF-8 can be opened, but
+umlauts and special characters then appear as several wrong characters.</li>
+<li>The editor always uses the default font of the screen. A font of its own
+cannot be set.</li>
+<li>The background of the editor always has the background colour of the
+Workbench. This is a limitation of the <code>texteditor.gadget</code> of AmigaOS 3.2.</li>
+<li>Files that contain null bytes (i.e. binary files) are not opened.</li>
+<li>The completion list may appear slightly beside the cursor, as the editor does
+not tell its exact position.</li>
+</ul>
+<h2 id="folder-tree">Folder tree</h2>
+<ul>
+<li>The tree shows at most 16 levels of drawers and 2048 entries.</li>
+<li>Some file systems do not report changes. The tree then has to be read again
+with <em>Project / Folder Tree / Refresh</em>.</li>
+</ul>
+<h2 id="source-analysis">Source analysis</h2>
+<ul>
+<li>The parsers examine each file on its own and do not replace a compiler. Errors
+may be missed or reported wrongly.</li>
+<li>After a large project has been opened, symbols and definitions are only
+completely available when Scout has read all files. Until then, the traffic
+light symbol is yellow.</li>
+<li>A parser that does not even react to being stopped is switched off. It can be
+activated again in Scout&#x27;s window (Ctrl+Alt+S).</li>
+</ul>
+<h2 id="git">Git</h2>
+<p>The following points concern am-git 0.12.1:</p>
+<ul>
+<li>When a branch is switched, untracked files may be deleted, including <code>.info</code>
+files. TinyDev therefore asks first.</li>
+<li>After a merge, the merged files may end up in a drawer named <code>.</code>. TinyDev
+offers to move them to the right place.</li>
+<li>Tags cannot be transferred to the server.</li>
+<li>A merge that has been started cannot be aborted, only finished.</li>
+<li>File names with umlauts look wrong in other git programs.</li>
+</ul>
+<h2 id="help-and-toolbar">Help and toolbar</h2>
+<ul>
+<li>If the images in the toolbar are missing, AISS is not installed or the assign
+<code>TBIMAGES:</code> does not exist. See <a href="01-introduction.html">Requirements</a>.</li>
+<li>Classes installed globally in <code>SYS:Classes/Gadgets</code> take precedence over those
+supplied. If a part of the user interface behaves strangely, an outdated
+version may be the cause. In the Shell, <code>Version gadgets/html.gadget FULL</code>,
+for example, tells you more.</li>
+</ul>
+<h2 id="reporting-errors">Reporting errors</h2>
+<p>Errors can be reported in the
+<a href="https://github.com/andregewert/Amiga-TinyDev/issues">GitHub project</a> or by
+<a href="12-author-and-credits.html">e-mail</a>. It helps to state the version of TinyDev, the
+Amiga used and how the error can be triggered.</p>
+
+
+<br>
+<br>
+<br>
+<hr>
+<table width="100%" border="0">
+    <tr>
+        <td align="center">
+            <small>&copy; 2026 Andr&eacute; Gewert<br>
+            <a href="https://www.ubergeek.de/">www.ubergeek.de</a></small>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

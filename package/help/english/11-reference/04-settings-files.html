@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Settings Files</title>
+</head>
+<body>
+<table width="100%" border="0">
+    <tr>
+        <!--<td><h1>Settings Files</h1></td>-->
+        <td align="right">
+            <img src="../../assets/logo-150.gif" alt="TinyDev">
+        </td>
+    </tr>
+</table>
+<hr>
+
+<h1 id="settings-files">Settings Files</h1>
+<p>TinyDev saves its data in text files in JSON format (ISO-8859-1). They can also be
+edited by hand. Unknown entries are kept when the files are saved. A file that
+cannot be read is not overwritten.</p>
+<h2 id="global-settings-tinydevjson">Global settings: <code>TinyDev.json</code></h2>
+<p>This file is in TinyDev&#x27;s program drawer and contains everything that is set in
+the settings window. If it is deleted, TinyDev starts with the default values.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>settings</code></td>
+<td>Window, view, colours, toolbar, project defaults, Scout, git and notifications</td>
+</tr>
+<tr>
+<td><code>filetypes</code></td>
+<td>Tab size, indentation and further values per file type</td>
+</tr>
+</tbody>
+</table>
+<p>Logins for git are not in this file, see <a href="../05-git.html">Git Integration</a>.</p>
+<h2 id="project-settings-projectjson">Project settings: <code>project.json</code></h2>
+<p>The settings of a project are kept in its drawer in <code>.tinydev/project.json</code>. The
+file can be passed on with the project:</p>
+<pre><code>{
+  &quot;version&quot;: 1,
+  &quot;name&quot;: &quot;TinyDev&quot;,
+  &quot;build&quot;: [
+    { &quot;name&quot;: &quot;Build&quot;, &quot;command&quot;: &quot;make&quot;, &quot;default&quot;: true },
+    { &quot;name&quot;: &quot;Clean&quot;, &quot;command&quot;: [&quot;Delete build ALL QUIET&quot;, &quot;Delete bin/TinyDev QUIET&quot;] }
+  ],
+  &quot;run&quot;: [ { &quot;command&quot;: &quot;TinyDev&quot;, &quot;dir&quot;: &quot;bin&quot; } ],
+  &quot;debug&quot;: [],
+  &quot;include&quot;: [ &quot;include&quot;, &quot;NDK:Include_H&quot; ],
+  &quot;languages&quot;: { &quot;s/Startup-Sequence&quot;: &quot;amigados&quot; }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Name of the project; without it, the name of the drawer is used</td>
+</tr>
+<tr>
+<td><code>build</code>, <code>run</code>, <code>debug</code></td>
+<td>Commands for Build, Run and Debug</td>
+</tr>
+<tr>
+<td><code>include</code></td>
+<td>Include drawers, relative to the project or absolute</td>
+</tr>
+<tr>
+<td><code>languages</code></td>
+<td>File types chosen by hand; an empty value stands for plain text</td>
+</tr>
+</tbody>
+</table>
+<p>Each command can contain the following:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>command</code></td>
+<td>Command line, or a list of lines that are run as a script</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Name shown (optional)</td>
+</tr>
+<tr>
+<td><code>dir</code></td>
+<td>Drawer the command runs in, relative to the project (optional)</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td><code>true</code> marks the default command; without a mark, it is the first one</td>
+</tr>
+</tbody>
+</table>
+<p>The possible placeholders such as <code>{file}</code> are described in
+<a href="../03-projects.html">Project Management</a>.</p>
+<h2 id="bookmarks-bookmarksjson">Bookmarks: <code>bookmarks.json</code></h2>
+<p>The bookmarks of a project are kept in <code>.tinydev/bookmarks.json</code>:</p>
+<pre><code>{
+  &quot;version&quot;: 1,
+  &quot;bookmarks&quot;: [
+    { &quot;file&quot;: &quot;src/ui.c&quot;, &quot;line&quot;: 99, &quot;text&quot;: &quot;void tree_handle_event(EditorApp *app)&quot; }
+  ]
+}
+</code></pre>
+<p>The lines count from 1. With <code>text</code>, TinyDev finds the line again even if the file
+was changed outside TinyDev.</p>
+
+
+<br>
+<br>
+<br>
+<hr>
+<table width="100%" border="0">
+    <tr>
+        <td align="center">
+            <small>&copy; 2026 Andr&eacute; Gewert<br>
+            <a href="https://www.ubergeek.de/">www.ubergeek.de</a></small>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

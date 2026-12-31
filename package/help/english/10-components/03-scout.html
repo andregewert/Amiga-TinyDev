@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Scout</title>
+</head>
+<body>
+<table width="100%" border="0">
+    <tr>
+        <!--<td><h1>Scout</h1></td>-->
+        <td align="right">
+            <img src="../../assets/logo-150.gif" alt="TinyDev">
+        </td>
+    </tr>
+</table>
+<hr>
+
+<h1 id="scout">Scout</h1>
+<p>The components for source analysis, both Scout and the individual parsers, can be
+integrated into your own applications.</p>
+<p>In principle, the parsers examine only <em>one</em> file each time they are called.
+Scout, on the other hand, takes care of sessions, caches, buffers and so on. An
+IDE will therefore usually &raquo;talk&laquo; to the Scout commodity; for simpler
+needs, it can make sense to call a parser directly.</p>
+<p>In both cases, requests and answers are exchanged as JSON, so your own application
+needs at least a JSON parser.</p>
+<h2 id="using-scout-through-arexx">Using Scout through ARexx</h2>
+<p>Scout provides the ARexx port <code>TINYDEV_SCOUT</code>. The following script analyses a
+single file and prints its symbols as JSON:</p>
+<pre><code>/* Show the symbols of a file */
+OPTIONS RESULTS
+ADDRESS &#x27;TINYDEV_SCOUT&#x27;
+&#x27;SYMBOLS FILE &quot;Work:Hello/hello.c&quot;&#x27;
+IF RC = 0 THEN SAY RESULT
+ELSE DO
+    &#x27;ERROR&#x27;
+    SAY &#x27;Error:&#x27; RESULT
+END
+</code></pre>
+<p>Scout has to be running already. For a whole project, first open a session, whose
+number is given with all further commands:</p>
+<pre><code>&#x27;OPEN &quot;Work:Hello&quot;&#x27;
+&#x27;SYMBOLS SESSION 1&#x27;
+&#x27;DEFINITION SESSION 1 FILE &quot;Work:Hello/hello.c&quot; LINE 5 COLUMN 3&#x27;
+&#x27;CLOSE 1&#x27;
+</code></pre>
+<p>The number of the session is in the answer to <code>OPEN</code>; in the example it is 1. All
+commands are listed in the <a href="../11-reference/02-scout.html">Scout reference</a>.</p>
+<h2 id="calling-a-parser-directly">Calling a parser directly</h2>
+<p>Parsers are simple Shell programs that read JSON requests from the standard
+input. You can find out more in
+<a href="../07-extending-tinydev.html">Extending TinyDev</a>.</p>
+
+
+<br>
+<br>
+<br>
+<hr>
+<table width="100%" border="0">
+    <tr>
+        <td align="center">
+            <small>&copy; 2026 Andr&eacute; Gewert<br>
+            <a href="https://www.ubergeek.de/">www.ubergeek.de</a></small>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

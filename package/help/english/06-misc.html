@@ -16,6 +16,25 @@
 <hr>
 
 <h1 id="other-functions">Other Functions</h1>
+<h2 id="tool-windows">Tool windows</h2>
+<p>The bookmarks, the symbol list, the problem list and the output window are
+windows of their own. They are shown and hidden with the menu <em>View</em> and can
+stay open beside the main window.</p>
+<p>During a session, TinyDev remembers the size and position of these windows. The
+arrangement is only saved permanently with <em>View / Snapshot Tool Windows</em>.
+<em>Unsnapshot Tool Windows</em> restores the default values.</p>
+<h2 id="minimap">Minimap</h2>
+<p>The minimap (<em>View / Minimap</em>) shows a scaled-down view of the whole text beside
+the editor. The visible part is highlighted. Click or drag in it to jump quickly
+to another place.</p>
+<h2 id="new-shell">New Shell</h2>
+<p><em>Project / New Shell</em> opens a Shell window whose current directory is the
+project drawer. The console used for it can be set under
+<em>Settings / Advanced</em>.</p>
+<h2 id="opening-the-last-project">Opening the last project</h2>
+<p>If you like, TinyDev opens the project used last when it starts. The option
+<em>Last project</em> is found under <em>Settings / General</em>. It only has an effect if
+TinyDev is started without files.</p>
 <h2 id="notifications">Notifications</h2>
 <p>TinyDev can report the end of jobs that take longer: of <em>Build</em> and of <em>Fetch</em>,
 <em>Pull</em>, <em>Push</em> and <em>Clone Repository</em> in the <em>Git</em> menu. A message only appears
@@ -81,136 +100,57 @@ with the name of the project. This needs the program <code>PixooCtl</code> from 
 </tr>
 </tbody>
 </table>
-<h2 id="helpviewer">HelpViewer</h2>
-<p><code>HelpViewer</code> shows a directory of HTML help pages: the pages by their
-titles in a tree on the left, the page on the right, with Home, Back and
-Forward; Project/Print prints the page, also as PostScript or PDF. TinyDev
-uses it for its own help, but it works with any directory of HTML pages.</p>
-<pre><code>HelpViewer [DIR] &lt;directory or page&gt; [TTF] [FONTSET Vera|DejaVu|Noto] [SIZE n]
-           [PORTNAME &lt;name&gt;]
-</code></pre>
+<h2 id="supplied-fonts">Supplied fonts</h2>
+<p>The editor always uses the default font of the screen. With <em>Holstein</em> (16 and
+17 pixels) and <em>Tamzen</em> (15 and 16 pixels), TinyDev comes with two monospaced
+bitmap fonts that are well suited for source texts. If you like, the installer
+copies them to <code>FONTS:</code>. They are selected in the preferences editor <em>Font</em> of
+AmigaOS.</p>
+<p>For the output window, a font of its own can be chosen under
+<em>Settings / Advanced</em>.</p>
+<h2 id="help-pages">Help pages</h2>
+<p>The help pages are shown with a small HTML viewer, which has a column with a
+table of contents beside the actual contents.</p>
+<p>The help texts are available in English and German and should be opened
+automatically in the language set for the system.</p>
+<p>If the wrong language is opened, the drawer you want can be opened with the
+button <em>Open</em> or the menu item <em>Open Directory</em>.</p>
+<p>With <em>Edit / Search...</em> (Amiga+F), all help pages can be
+<a href="10-components/01-helpviewer.html#searching">searched</a> for a text.</p>
+<h3 id="switching-on-truetype-rendering">Switching on TrueType rendering</h3>
+<p>Various options can be changed with the tool types of the HelpViewer; among
+other things, you can switch between the TrueType renderer and the bitmap font
+renderer. On RTG screens, the TrueType version will usually give the
+&raquo;nicer&laquo; results.</p>
 <table>
 <thead>
 <tr>
-<th>Option / tool type</th>
-<th>Meaning</th>
+<th>Tool type</th>
+<th>Default</th>
+<th>Explanation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>DIR</code></td>
-<td>Directory or page to show; without it, a welcome text</td>
+<td>TTF</td>
+<td>off</td>
+<td>Switches on the TrueType renderer; needs <code>htmlttf.gadget</code></td>
 </tr>
 <tr>
-<td><code>TTF</code></td>
-<td>Use htmlttf.gadget (TrueType fonts) instead of html.gadget</td>
+<td>FONTSET</td>
+<td>Vera</td>
+<td>The font family used if the TrueType renderer is active</td>
 </tr>
 <tr>
-<td><code>FONTSET</code>, <code>SIZE</code></td>
-<td>Font family and text size for <code>TTF</code> (default size 10)</td>
-</tr>
-<tr>
-<td><code>PORTNAME</code></td>
-<td>Only one viewer per name: a later start with the same name shows its page in the running viewer</td>
-</tr>
-<tr>
-<td><code>WINDOW=l,t,w,h</code></td>
-<td>Window position and size (tool type, written by Project/Snapshot Window)</td>
-</tr>
-<tr>
-<td><code>PRINT_MODE=PRINTER|PS|PDF</code>, <code>PS_LEVEL=1|2</code>, <code>PRINT_TO=FILE|PRT|PS|DEVICE</code>, <code>PRINT_DEVICE</code>, <code>PRINT_IMAGEDPI</code></td>
-<td>Print options: kind of output, PostScript level and destination, picture resolution (tool types, written by the print window)</td>
-</tr>
-<tr>
-<td><code>PAPER=A4|A5|LETTER|LEGAL</code>, <code>MARGINS=l,t,r,b</code>, <code>PRINT_SERIF</code>, <code>PRINT_SIZE</code>, <code>NOPAGENUMBERS</code>, <code>NOPRINTBACKGROUNDS</code></td>
-<td>Page options: paper, margins in mm, font and size for PostScript/PDF, footer, background colours</td>
+<td>SIZE</td>
+<td>10</td>
+<td>The font size if the TrueType renderer is active</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li>The tree lists the HTML files of the directory in natural order of their
-names (<code>2-...</code> before <code>10-...</code>); a drawer is shown by the title of its
-<code>index.html</code>. The <code>index.html</code> of the directory itself is the home page,
-its title the header of the tree.</li>
-<li>A help directory may hold one drawer per language, named like the Amiga
-locales (<code>english</code>, <code>deutsch</code> ...); the viewer opens the one of your
-language.</li>
-<li>Links between the pages are followed; <code>http:</code> and <code>https:</code> links open in
-a browser with OpenURL (without <code>openurl.library</code> the status line says so),
-other external links are only shown there.</li>
-<li>Project/Iconify (Amiga+I) or the iconify gadget puts the viewer on the
-Workbench as its icon, titled with the help&#x27;s home page; a later start
-with the same <code>PORTNAME</code> opens it again.</li>
-<li>Printing needs html.gadget 1.2. It prints to the default printer as
-graphics, or writes PostScript (to a file, <code>PRT:</code>, TurboPrint&#x27;s <code>PS:</code> or
-a device) or PDF; with TurboPrint only through PostScript.</li>
-</ul>
-<p>The drawer <code>sample</code> of the
-<a href="https://github.com/andregewert/Amiga-HelpViewer">HelpViewer project</a> is a small
-help directory to try it with.</p>
-<h3 id="searching">Searching</h3>
-<p><em>Edit / Search...</em> (Amiga+F) or the button <em>Search</em> opens a window that searches
-all pages of the help shown. Upper and lower case do not matter.</p>
-<p>The list shows the title of the page and the surrounding text for every passage.
-A double-click or <em>Show</em> opens the page at the last heading before the
-passage. For this the heading must have an anchor (<code>&lt;h2 id=&quot;name&quot;&gt;</code>); <code>mdtohtml</code>
-makes such anchors by itself. Without an anchor, the start of the page is shown.</p>
-<p>The passage itself is not marked in the page.</p>
-<h2 id="making-help-pages">Making help pages</h2>
-<p>Help pages can be written in Markdown and converted to HTML with the
-program <code>mdtohtml</code> (included):</p>
-<pre><code>mdtohtml FROM src ALL TO Help TEMPLATE template.html
-</code></pre>
-<p>From the same Markdown files, the program <code>mdtoguide</code> makes a single AmigaGuide
-file, which can be shown with MultiView, for example:</p>
-<pre><code>mdtoguide [FROM] &lt;file or drawer&gt; [TO] &lt;guide file&gt;
-          [TITLE &lt;text&gt;] [AUTHOR &lt;name&gt;] [VERSION &lt;text&gt;]
-          [WIDTH &lt;n&gt;] [SPLIT &lt;level&gt;] [DIALECT GitHub|CommonMark]
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>Argument</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>FROM</code></td>
-<td>Markdown file or drawer; every file becomes a page</td>
-</tr>
-<tr>
-<td><code>TO</code></td>
-<td>Name of the AmigaGuide file</td>
-</tr>
-<tr>
-<td><code>TITLE</code></td>
-<td>Title; by default the title of the first page</td>
-</tr>
-<tr>
-<td><code>AUTHOR</code>, <code>VERSION</code></td>
-<td>Author and version noted in the file</td>
-</tr>
-<tr>
-<td><code>WIDTH</code></td>
-<td>Characters per line, 40 to 250 (default: 74)</td>
-</tr>
-<tr>
-<td><code>SPLIT</code></td>
-<td>Headings down to this level begin a page of their own; 1 separates by files only</td>
-</tr>
-<tr>
-<td><code>DIALECT</code></td>
-<td>Kind of Markdown (default: <code>GitHub</code>)</td>
-</tr>
-</tbody>
-</table>
-<p>Links between the pages are kept, dead links are reported. If there are several
-pages, a table of contents is added at the end. Pictures are only mentioned by
-their names.</p>
-<p>The project template &raquo;Help pages&laquo; is prepared for both ways: <em>Build</em>
-makes the HTML pages and <em>Run</em> shows them in the HelpViewer. For the guide,
-choose the command <em>AmigaGuide</em> for <em>Build</em> and <em>Run</em> in the <em>Build</em> menu.</p>
+<p>Tool types in parentheses are switched off: to activate TrueType, change
+<code>(TTF)</code> to <code>TTF</code>. All options are described on the page
+<a href="10-components/01-helpviewer.html">HelpViewer</a>.</p>
 
 
 <br>

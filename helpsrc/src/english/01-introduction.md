@@ -1,57 +1,7 @@
 # Introduction
 
-TinyDev is an advanced editor intended primarily for programmers. It was
-developed around the `texteditor` gadget of AmigaOS 3.2 and therefore requires
-at least AmigaOS 3.2. It does not work on older versions of the system.
-
-Among other things, TinyDev offers the following features:
-
-- ReAction-based user interface with support for translations
-- Settings per file type
-- Integrated directory browser
-- Minimap: a coloured overview of the document; click or drag in it to
-  scroll.
-- Simple project management
-- File and project templates
-- Syntax highlighting and simple code analysis for various languages  
-  Currently: ACE BASIC, AmigaDOS, AmigaE, AmigaGuide, ARexx, Assembler, C,
-  Free Pascal, HTML, Installer, JSON, Makefile, Markdown, XML
-- Two monospaced bitmap fonts for the screen: Holstein (sizes 16 and 17,
-  derived from DejaVu Sans Mono) and Tamzen (15 and 16)
-- Bookmark management
-- Static source code analysis
-- Symbol list
-- Auto-completion based on the symbols found  
-(**not** a simple keyword list)
-- Find and replace in multiple documents; supports regular expressions
-- Go to definition, open included files, problem list
-- Build, Run and Debug commands per project, with an output window
-- Notifications when a build or git job ends, with Herald or on a Pixoo
-  display
-- Project templates for C (vbcc, gcc, SAS/C), assembler (vasm, BAsm),
-  AmigaE, Free Pascal, ACE BASIC and ARexx; the C, E and assembler
-  templates start a debug build in BDebug (Barfly), EDBG or CodeProbe
-- Project template for applets of BenchBar
-- Git integration through am-git (experimental): status in the folder
-  tree, commit, branches, history, tags, fetch, pull and push
-- Integrated documentation (work in progress)
-    - The `HelpViewer` is a simple but functional tool for displaying the
-      supplied documentation; it can search all pages
-    - TinyDev includes a project template and all the tools needed to
-      create and edit your own help pages, as HTML pages or as an
-      AmigaGuide file
-- Extensibility without changing TinyDev:
-    - You can add your own templates
-    - You can add your own source code parsers
-- Reusable components:
-    - The ReAction classes `dirtree` and `minimap` can be used in your own
-      ReAction applications
-    - The source code analysis tools (Scout) are designed so that they can
-      be integrated into your own applications through a simple protocol
-      (ARexx and JSON)
-    - The `HelpViewer` is designed as a general-purpose tool. Its license
-      allows it to be embedded in other projects
-
+TinyDev is a simple development environment for programmers on AmigaOS 3.2,
+built with ReAction.
 
 ## Requirements
 
@@ -70,11 +20,16 @@ TrueType fonts, you also need `htmlttf.gadget` from the package
 To open Internet links from the `HelpViewer`, you need
 [OpenURL](http://aminet.net/package/comm/www/OpenURL-7.18).
 
+TinyDev itself includes no compilers, build tools or debuggers. These tools
+have to be installed separately. However, TinyDev comes with project templates
+for several compiler systems, so if one of them is installed, you can *get
+going* right away.
 
 ## Installation
 
-An installation script is provided. All required components are installed
-into the target drawer.
+TinyDev is installed with the supplied Installer script. All parts go into one
+common drawer; no assigns or changes to the `user-startup` are needed. To
+uninstall TinyDev, simply delete this drawer.
 
 If you like, the installer also sets up the following. TinyDev itself needs
 none of it:
@@ -85,11 +40,17 @@ none of it:
   them, too
 - an entry in the start menu of BenchBar (`SYS:S/Applications`)
 
-Catalogs, gadgets and parsers are loaded from the application drawer and do
-not have to be copied to the system partition. The commodity for source code
-analysis (`TinyDev-Scout`) does not have to be copied to `WBStartup` either.
-Starting it automatically would hardly be useful anyway: TinyDev starts the
-commodity itself when needed (from the application drawer).
+For an update, simply choose the same destination again. The settings are
+kept.
 
-The installer does not change the `user-startup`. TinyDev needs no assigns
-of its own.
+## First steps
+
+1. Enter your name and the drawer for new projects in
+   *Project / Settings... / Project Defaults*.
+2. Create a project from a template with *Project / New Project...*, for
+   example &raquo;Hello World&laquo;, and choose the compiler you have
+   installed.
+3. Build the project with Amiga+E and run it with Amiga+R.
+
+You can find out more in [Project Management](03-projects.md). All menu items
+are listed in the [reference](11-reference/01-menu.md).

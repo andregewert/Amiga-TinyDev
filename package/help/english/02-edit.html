@@ -16,6 +16,172 @@
 <hr>
 
 <h1 id="editing-files">Editing Files</h1>
+<h2 id="general">General</h2>
+<p>Files can be opened and edited without creating a project first. Using the
+built-in <a href="03-projects.html">project management</a> is optional.</p>
+<p>If the source analysis is switched on, TinyDev tries to recognise the file
+type automatically, to provide syntax highlighting and other functions. If
+the source analysis is switched off, all files are treated as <em>plain text</em>,
+and extended functions such as the symbol list and the problem list are not
+available.</p>
+<p>If a file type was not recognised correctly, it can be set by hand in the
+menu <em>File Type</em>. For the files of a project, TinyDev remembers this choice.</p>
+<p>When a file is saved, its line endings (LF, CR or CRLF) stay as they were
+when it was loaded. If another program changes an open file, TinyDev loads it
+again. If the document has unsaved changes, TinyDev asks first.</p>
+<h2 id="important-keyboard-shortcuts">Important keyboard shortcuts</h2>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amiga+N</td>
+<td>New file</td>
+</tr>
+<tr>
+<td>Amiga+O</td>
+<td>Open a file</td>
+</tr>
+<tr>
+<td>Amiga+S</td>
+<td>Save the file</td>
+</tr>
+<tr>
+<td>Amiga+W</td>
+<td>Close the file</td>
+</tr>
+<tr>
+<td>Amiga+Z, Amiga+Y</td>
+<td>Undo, redo</td>
+</tr>
+<tr>
+<td>Amiga+X, Amiga+C, Amiga+V</td>
+<td>Cut, copy, paste</td>
+</tr>
+<tr>
+<td>Amiga+A</td>
+<td>Select all</td>
+</tr>
+<tr>
+<td>Amiga+P</td>
+<td>Comment or uncomment lines</td>
+</tr>
+<tr>
+<td>Amiga+F, Amiga+G</td>
+<td>Find, find next</td>
+</tr>
+<tr>
+<td>Amiga+M</td>
+<td>Go to line</td>
+</tr>
+<tr>
+<td>Amiga+T</td>
+<td>Go to definition</td>
+</tr>
+<tr>
+<td>Amiga+H</td>
+<td>Open included file</td>
+</tr>
+<tr>
+<td>Amiga+U</td>
+<td>Go back</td>
+</tr>
+<tr>
+<td>Amiga+L</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Amiga+B</td>
+<td>Set or remove a bookmark</td>
+</tr>
+<tr>
+<td>Amiga+J, Amiga+K</td>
+<td>Next, previous bookmark</td>
+</tr>
+<tr>
+<td>Amiga+E, Amiga+R, Amiga+D</td>
+<td>Build, run, debug the project</td>
+</tr>
+</tbody>
+</table>
+<p>A complete overview is given in the <a href="11-reference/01-menu.html">menu reference</a>.</p>
+<h2 id="commenting-lines">Commenting lines</h2>
+<p><em>Edit / Comment Lines</em> turns the marked lines (or the line the cursor is in)
+into comments. Calling it again reverses this. The file type determines which
+comment characters are used. The function is therefore only available if the
+source analysis is switched on and the language has comments.</p>
+<h2 id="bookmarks">Bookmarks</h2>
+<p>Bookmarks can be set and removed with the menu, a keyboard shortcut or a mouse
+click into the narrow margin left of the text. When lines are inserted or
+deleted, they move along with the text.</p>
+<p>The window <em>View / Bookmarks</em> lists the bookmarks of the current file, of all
+open files or of the whole project. The bookmarks of a project are saved in
+the project drawer and are available again the next time it is opened.</p>
+<h2 id="indentation-and-tabs">Indentation and tabs</h2>
+<p>The tab size, indentation with spaces or tabs, automatic indentation, the
+behaviour of the Tab key and the display of line numbers are set in
+<em>Settings / File Types</em>. The values of <em>Standard (plain text)</em> apply to all
+file types without settings of their own. Makefiles, for example, can thus be
+indented with tabs, while all other files use spaces.</p>
+<h2 id="searching-files">Searching files</h2>
+<p>The search function can search the open file, <em>all</em> open files, or all files
+of the project.</p>
+<p>Regular expressions can be used optionally. Their syntax is that of the
+<em>POSIX Extended Regular Expressions</em>.</p>
+<p>Some examples:</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Finds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[[:digit:]]+</code></td>
+<td>one or more digits (instead of <code>\d+</code>)</td>
+</tr>
+<tr>
+<td><code>^#include</code></td>
+<td><code>#include</code> at the start of a line</td>
+</tr>
+<tr>
+<td><code>[[:space:]]+$</code></td>
+<td>white space at the end of a line</td>
+</tr>
+</tbody>
+</table>
+<p>Alternatives are separated by a vertical bar: <code>(Open|Close)Window</code> finds
+<code>OpenWindow</code> and <code>CloseWindow</code>.</p>
+<p>In the replacement text, <code>\0</code> stands for the whole match, <code>\1</code> to <code>\9</code> for the
+subexpressions in parentheses and <code>\\</code> for a backslash. A match cannot extend
+over several lines.</p>
+<p>When project files are searched, the <em>File pattern</em> limits the files that are
+searched. It uses the patterns of AmigaDOS, for example <code>#?.(c|h)</code>. The
+matches are listed in the search window.</p>
+<h2 id="status-line">Status line</h2>
+<p>The status line shows the following information (from left to right):</p>
+<ul>
+<li>Number of open documents</li>
+<li>Number of lines in the document shown</li>
+<li>Number of symbol definitions the parser found in the document shown</li>
+<li>Number of problems the parser found in the document shown</li>
+<li>Kind of indentation (spaces / tabs)</li>
+<li>File type set, or parser used</li>
+<li>Kind of line endings (LF, CR or CRLF)</li>
+</ul>
+<p>In the lower right corner, a traffic light symbol shows the current state of
+Scout:</p>
+<ul>
+<li>Green: Scout is ready and waits for commands</li>
+<li>Yellow: Scout is busy</li>
+<li>Red: Scout could not be started</li>
+<li>Grey: the use of Scout has been switched off in the settings</li>
+</ul>
 
 
 <br>
