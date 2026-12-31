@@ -147,7 +147,9 @@
             (prompt (select #l
                 "There are icons of TinyDev-Scout or the HelpViewer in this drawer already. They hold your settings as tool types. Keep them, or replace them with the chosen icons?"
                 "In dieser Schublade liegen bereits Icons von TinyDev-Scout oder dem HelpViewer. Sie enthalten Ihre Einstellungen als Tooltypes. Behalten oder durch die gewählten Icons ersetzen?"))
-            (help @askbool-help)
+            (help (select #l
+                "Keep: your settings stay, and so do the icons of TinyDev-Scout and the HelpViewer with the old picture. All other icons are replaced.\n\nReplace: both icons get the picture you have chosen. Settings in the old tool types are lost."
+                "Behalten: Ihre Einstellungen bleiben, ebenso die Icons von TinyDev-Scout und HelpViewer mit dem alten Bild. Alle anderen Icons werden ersetzt.\n\nErsetzen: Beide Icons bekommen das gewählte Bild. Einstellungen in den alten Tooltypes gehen verloren."))
             (choices (select #l "Keep" "Behalten") (select #l "Replace" "Ersetzen"))
             (default 1))))
 
