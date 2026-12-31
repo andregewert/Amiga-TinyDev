@@ -63,7 +63,7 @@ void e_parser_describe(JsonWriter *w)
     version[1] = '\0';
     json_write_raw(w, "{\"protocol\":");
     json_write_raw(w, version);
-    json_write_raw(w, ",\"name\":\"e_parser\",\"version\":\"1.0\","
+    json_write_raw(w, ",\"name\":\"e_parser\",\"version\":\"1.1\","
                       "\"languages\":[{\"id\":\"e\",\"name\":\"AmigaE\","
                       "\"extensions\":[\".e\",\".m\"],"
                       "\"syntax\":{\"caseSensitive\":true,"
@@ -427,7 +427,7 @@ int e_parser_handle_request(const char *request, JsonWriter *response)
 unsigned long __stack = 32768;
 
 /** The version string, for the Shell command Version. */
-static const char version_tag[] __attribute__((used)) = "$VER: e_parser 1.0 (15.11.2026)";
+static const char version_tag[] __attribute__((used)) = "$VER: e_parser 1.1 (31.12.2026)";
 
 /**
  * @brief Check for Ctrl-C (e_parser_should_stop()); the signal is cleared.
