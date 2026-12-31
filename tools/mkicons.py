@@ -552,3 +552,8 @@ def mason_preview(path, names=MASON_PREVIEW, scale=3):
 if __name__ == '__main__':
     ai.write_samples(os.path.join(ROOT, 'icons'), SAMPLES, ROLES)
     mason_preview(os.path.join(ROOT, 'icons', 'masonicons.png'))
+    # the icon of the file template for Installer scripts: Sprout names it
+    # after the script; the user adds APPNAME, as icons are copied unchanged
+    ai.write_icon(os.path.join(ROOT, 'templates', 'InstallerScript', 'files', '{$FILE}'),
+                  'ModernIcons', 'install', WBPROJECT,
+                  default_tool='Installer', tooltypes=('(APPNAME=Program)', 'MINUSER=AVERAGE'))

@@ -150,7 +150,8 @@ History
    PixooCtl from PixooLib)
  - new parser: Installer scripts (highlighting, symbols, problems)
  - new project template: applet for BenchBar
- - new file template: desktop file (entry in a start menu)
+ - new file templates: desktop file (entry in a start menu), Installer
+   script
  - mdtoguide: makes an AmigaGuide file of Markdown files; the template for
    help pages can build both HTML pages and a guide
  - E-VO 3.10: its new variables are known, and the E template has a memory
@@ -335,7 +336,8 @@ Versionsgeschichte
    einem Pixoo-Display (mit PixooCtl aus PixooLib)
  - neuer Parser: Installer-Skripte (Hervorhebung, Symbole, Probleme)
  - neue Projektvorlage: Applet für BenchBar
- - neue Dateivorlage: Desktop-Datei (Eintrag in einem Startmenü)
+ - neue Dateivorlagen: Desktop-Datei (Eintrag in einem Startmenü),
+   Installer-Skript
  - mdtoguide: macht aus Markdown-Dateien eine AmigaGuide-Datei; die Vorlage
    für Hilfeseiten erstellt HTML-Seiten und auf Wunsch einen Guide
  - E-VO 3.10: Die neuen Variablen sind bekannt, und die E-Vorlage bietet

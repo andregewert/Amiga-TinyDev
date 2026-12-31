@@ -1,0 +1,132 @@
+; $VER: Install_{$NAME.ident} {$VERSION} ({$DATE.amiga})
+; Installer script for {$NAME}
+; Copyright (c) {$YEAR} {$AUTHOR}
+;
+; Start it with a double-click on its icon (default tool: Installer). Change
+; the tool type (APPNAME=Program) in the icon to APPNAME={$NAME}: the
+; Installer shows this name in its first window.
+;
+; Names starting with @ belong to the Installer, those with # are ours.
+; Paths of the files to install are relative to the drawer of this script.
+
+; 0 = English, 1 = German: picks a text with (select #l "English" "German")
+(set #l (if (= @language "deutsch") 1 0))
+(set @app-name "{$NAME}")
+(set @default-dest "{$DEST}")
+
+; ----- What the program needs -----
+; 39 = AmigaOS 3.0, 40 = 3.1, 47 = 3.2
+(set #need 47)
+(if (< (/ (getversion "intuition.library" (resident)) 65536) #need)
+    (abort
+        (select #l
+            "{$NAME} needs a newer version of AmigaOS."
+            "{$NAME} braucht eine neuere Version von AmigaOS.")))
+
+(welcome
+    (select #l
+        "Welcome to the installation of {$NAME} {$VERSION}. For an update, choose the same place again."
+        "Willkommen zur Installation von {$NAME} {$VERSION}. Für ein Update wählen Sie denselben Ort."))
+
+; ----- What to install -----
+; Bit 0 is the first choice, bit 1 the second one, and so on. "default" is
+; the sum of the chosen bits. Keep the choices shorter than 40 characters:
+; if one does not fit, the Installer shows them all in a small font.
+(set #parts
+    (askoptions
+        (prompt
+            (select #l
+                "Which parts do you want to install?"
+                "Welche Teile sollen installiert werden?"))
+        (help @askoptions-help)
+        (choices
+            (select #l "The program" "Das Programm")
+            (select #l "The documentation" "Die Dokumentation"))
+        (default 3)))
+
+; ----- Where to -----
+(set #dest
+    (askdir
+        (prompt
+            (select #l
+                "Where should {$NAME} go? A drawer \"{$NAME}\" will be created there."
+                "Wohin soll {$NAME}? Dort wird eine Schublade \"{$NAME}\" angelegt."))
+        (help @askdir-help)
+        (default @default-dest)))
+; for an update, the drawer itself may have been chosen
+(if (<> (fileonly #dest) "{$NAME}")
+    (set #dest (tackon #dest "{$NAME}")))
+(if (= (exists #dest) 0)
+    (makedir #dest (infos)))
+; the Installer names this place when it is done
+(set @default-dest #dest)
+
+; ----- The program, with its icon (infos) -----
+(if (IN #parts 0)
+    (copyfiles
+        (prompt (select #l "Copying {$NAME}" "{$NAME} wird kopiert"))
+        (help @copyfiles-help)
+        (source "{$NAME}")
+        (dest #dest)
+        (infos)))
+
+; ----- A shared library -----
+; "copylib" compares the versions and does not replace a newer one. Use it
+; for everything that goes to LIBS: or SYS:Classes. Without a library,
+; remove this part.
+(if (AND (IN #parts 0) (exists "Libs/example.library"))
+    (copylib
+        (prompt
+            (select #l
+                "Installing example.library"
+                "example.library wird installiert"))
+        (help @copylib-help)
+        (source "Libs/example.library")
+        (dest "LIBS:")
+        (confirm)))
+
+; ----- The documentation: a file, and a drawer with all it holds -----
+(if (AND (IN #parts 1) (exists "{$NAME}.readme"))
+    (copyfiles
+        (prompt (select #l "Copying the readme" "Die Readme wird kopiert"))
+        (help @copyfiles-help)
+        (source "{$NAME}.readme")
+        (dest #dest)
+        (infos)))
+(if (AND (IN #parts 1) (exists "Docs"))
+    (
+        (set #docs (tackon #dest "Docs"))
+        (if (= (exists #docs) 0)
+            (makedir #docs (infos)))
+        (copyfiles
+            (prompt
+                (select #l
+                    "Copying the documentation"
+                    "Die Dokumentation wird kopiert"))
+            (help @copyfiles-help)
+            (source "Docs")
+            (dest #docs)
+            (all)
+            (infos))))
+
+; ----- A question with yes or no -----
+; The Installer has no @askbool-help: write a help text of your own.
+(set #readme (tackon #dest "{$NAME}.readme"))
+(if (AND (IN #parts 1) (exists #readme))
+    (if (askbool
+            (prompt
+                (select #l
+                    "Do you want to read the readme now?"
+                    "Möchten Sie die Readme jetzt lesen?"))
+            (help
+                (select #l
+                    "Yes shows the readme in a window of its own, No only ends the installation."
+                    "Ja zeigt die Readme in einem eigenen Fenster, Nein beendet nur die Installation."))
+            (default 1))
+        ; "Run" lets the Installer go on without waiting
+        (run (cat "Run >NIL: <NIL: SYS:Utilities/MultiView \"" #readme "\""))))
+
+(exit
+    (select #l
+        "{$NAME} is installed."
+        "{$NAME} ist installiert."))

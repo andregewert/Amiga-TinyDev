@@ -320,7 +320,7 @@ below the tree's root.
   `benchbar_client.c` of Amiga-BenchBar, unchanged), SharedLibrary and GadgetClass;
   TemplateProject, a template for making templates; the file templates
   CModule, AsmModule, EModule, PascalUnit, ARexxFile, DosScript,
-  MakefileFile, DesktopFile, HtmlPage, MarkdownPage, AmigaGuide and AminetReadme) (`templates/<Id>/`
+  InstallerScript (its icon is made by `make icons`), MakefileFile, DesktopFile, HtmlPage, MarkdownPage, AmigaGuide and AminetReadme) (`templates/<Id>/`
   with `template.json` and `files/`, ISO-8859-1); the program projects in C, E and assembler
   build a `{$NAME}.debug` (ec: the program itself) with debug information
   (the Build command "Debug build"); the Debug action only starts the

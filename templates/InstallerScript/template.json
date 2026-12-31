@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "kind": "file",
+  "name": "Installer script",
+  "name[deutsch]": "Installer-Skript",
+  "description": "A script for the Amiga Installer in English and German, with its icon: checks the system, lets the user choose the parts and the place, copies the program, a library and the documentation.",
+  "description[deutsch]": "Ein Skript für den Amiga-Installer auf Englisch und Deutsch, mit Icon: prüft das System, lässt Bestandteile und Ziel wählen und kopiert Programm, Bibliothek und Dokumentation.",
+  "category": "Scripts",
+  "category[deutsch]": "Skripte",
+  "icon": { "type": "script" },
+  "placeholders": [
+    { "key": "NAME", "label": "Program name", "label[deutsch]": "Programmname", "required": true,
+      "description": "The program to install, named like its file",
+      "description[deutsch]": "Das zu installierende Programm, benannt wie seine Datei" },
+    { "key": "FILE", "label": "Script name", "label[deutsch]": "Skriptname", "default": "Install", "required": true,
+      "description": "The name of the script; its icon is named after it",
+      "description[deutsch]": "Der Name des Skripts; sein Icon heißt danach" },
+    { "key": "VERSION", "label": "Version", "default": "1.0" },
+    { "key": "DEST", "label": "Suggested place", "label[deutsch]": "Zielvorschlag", "default": "Work:",
+      "description": "Where the installer suggests to create the program's drawer",
+      "description[deutsch]": "Wo der Installer die Schublade des Programms anlegen will" },
+    { "key": "AUTHOR", "label": "Author", "label[deutsch]": "Autor" }
+  ],
+  "open": ["{$FILE}"]
+}
