@@ -16,7 +16,7 @@
 import os, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mkicons import ROOT, PARSER_C, PARSER_DOS, PARSER_MAKE, PARSER_MD, PARSER_JSON, PARSER_MARKUP, PARSER_AREXX, PARSER_ASM, PARSER_E, PARSER_ACE, PARSER_PASCAL, PARSER_GUIDE, WBDRAWER, WBTOOL, WBPROJECT  # noqa: E402  (registers the motifs)
+from mkicons import ROOT, PARSER_C, PARSER_DOS, PARSER_MAKE, PARSER_MD, PARSER_JSON, PARSER_MARKUP, PARSER_AREXX, PARSER_ASM, PARSER_E, PARSER_ACE, PARSER_PASCAL, PARSER_GUIDE, PARSER_INSTALLER, WBDRAWER, WBTOOL, WBPROJECT  # noqa: E402  (registers the motifs)
 from distlib import copy, copytree, latin1_copy, package_icons, pack, to_latin1_text  # noqa: E402
 
 NAME = 'TinyDev'
@@ -80,7 +80,7 @@ def main():
               os.path.join('parsers', 'markup_parser'), os.path.join('parsers', 'arexx_parser'),
               os.path.join('parsers', 'asm_parser'),
               os.path.join('parsers', 'e_parser'), os.path.join('parsers', 'ace_parser'), os.path.join('parsers', 'pascal_parser'),
-              os.path.join('parsers', 'guide_parser')):
+              os.path.join('parsers', 'guide_parser'), os.path.join('parsers', 'installer_parser')):
         copy(b('bin', f), os.path.join(PKG, f))
     for d in ('Classes', 'Catalogs', 'Help', 'Fonts', 'Images'):
         copytree(b('bin', d), os.path.join(PKG, d))
@@ -122,6 +122,7 @@ def main():
              ('parsers/ace_parser', PARSER_ACE, WBTOOL, dict(stack=16384)),
              ('parsers/pascal_parser', PARSER_PASCAL, WBTOOL, dict(stack=16384)),
              ('parsers/guide_parser', PARSER_GUIDE, WBTOOL, dict(stack=16384)),
+             ('parsers/installer_parser', PARSER_INSTALLER, WBTOOL, dict(stack=16384)),
              ('HelpViewer', 'helpviewer', WBTOOL,
               dict(stack=32768, tooltypes=('(TTF)', '(FONTSET=Vera)', '(SIZE=10)'))),
              (NAME + '.readme', 'readme', WBPROJECT, dict(default_tool=MULTIVIEW)),

@@ -31,7 +31,7 @@ now Claude Opus 5.5 only). I will try to manually check and improve the generate
 - File and project templates
 - Syntax highlighting and simple code analysis for various languages  
   Currently: ACE BASIC, AmigaDOS, AmigaE, AmigaGuide, ARexx, Assembler, C,
-  Free Pascal, HTML, JSON, Makefile, Markdown, XML
+  Free Pascal, HTML, Installer, JSON, Makefile, Markdown, XML
 - Two monospaced bitmap fonts for the screen: Holstein (sizes 16 and 17,
   derived from DejaVu Sans Mono) and Tamzen (15 and 16)
 - Bookmark management

@@ -1,0 +1,27 @@
+; Sample script of the Installer parser's tests: no problems in it
+(set #l (if (= @language "deutsch") 1 0))
+(set @app-name "Sample")
+(set #count 5
+     #text 'say "quoted"')
+
+(procedure P_COPY #file #where
+    (if (exists #file (noreq))
+        (copyfiles (source #file) (dest #where) (infos) (optional "force" "askuser"))
+        (
+            (message (cat #file " is missing\n"
+                          "and \"quoted\" ; no comment
+over two lines"))
+            (working ("%s: %ld of %3ld%%" #file #count $1F))
+        )))
+
+(welcome)
+(set @default-dest
+    (askdir (prompt "Where?") (help @askdir-help) (default "Work:") (newpath)))
+(P_COPY "Sample" @default-dest)
+(delopts "force")
+(foreach "Docs" "#?.txt" (P_COPY (tackon "Docs" @each-name) @default-dest))
+(set #parts (askoptions (prompt "What?") (help @askoptions-help) (choices "a" "b") (default -1)))
+(if (IN #parts 0)
+    (startup "Sample" (command "Assign Sample: \"" @default-dest "\"\n")))
+(symbolset "dynamic" %101)
+(exit (quiet))

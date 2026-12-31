@@ -387,6 +387,11 @@ below the tree's root.
   and macros first, then the checks: @database, nodes, commands in their
   place, arguments, dead links; the OS 3.2 command `@{IMG}`; commands as
   tokens, the nodes as symbols of kind heading, the macros of kind macro) and `guide_parser_rpc.c`;
+  the Installer parser is `installer_parser.c` (scripts of the Amiga
+  Installer: a flat tree of clauses, the procedures and variables first,
+  then the checks from tables of the commands and parameters; Installer 47
+  of AmigaOS 3.2, with `trace`, `retrace` and `back` of V44) and
+  `installer_parser_rpc.c`;
   `include/scout_protocol.h` holds the protocol's numbers (kinds,
   severities, error codes) for Scout and all parsers.
 - `include/editor.h`: shared application types and cross-module declarations.
@@ -433,6 +438,8 @@ below the tree's root.
   (samples in `tests/data/pascal_parser/`, ISO-8859-1).
 - `tests/test_guide_parser.c`: host-native tests of the AmigaGuide parser
   (sample in `tests/data/guide_parser/`, ISO-8859-1).
+- `tests/test_installer_parser.c`: host-native tests of the Installer script
+  parser (sample in `tests/data/installer_parser/`, ISO-8859-1).
 - `amiga-devkit/`: git submodule (pinned tag) with shared Amiga tools and AI
   guidelines; see `CLAUDE.md`. Do not edit files inside the submodule.
 - `external/reaction_gadgets/`: git submodule (the project
@@ -566,6 +573,7 @@ make test
   `bin/parsers/ace_parser`,
   `bin/parsers/pascal_parser`,
   `bin/parsers/guide_parser`,
+  `bin/parsers/installer_parser`,
   `bin/Classes/Gadgets/<name>.gadget` (also `html.gadget`),
   `bin/Catalogs/<language>/TinyDev.catalog`, `bin/HelpViewer`,
   `bin/Sprout`, `bin/mdtohtml`, `bin/mdtoguide`, `bin/Templates/`,

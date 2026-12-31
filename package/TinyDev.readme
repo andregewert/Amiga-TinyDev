@@ -38,7 +38,7 @@ Features
  - File and project templates
  - Syntax highlighting and simple code analysis for various languages
    Currently: ACE BASIC, AmigaDOS, AmigaE, AmigaGuide, ARexx, Assembler, C,
-   Free Pascal, HTML, JSON, Makefile, Markdown, XML
+   Free Pascal, HTML, Installer, JSON, Makefile, Markdown, XML
  - Two monospaced bitmap fonts for the screen: Holstein (sizes 16 and 17,
    derived from DejaVu Sans Mono) and Tamzen (15 and 16)
  - Bookmark management
@@ -94,7 +94,7 @@ Contents
  TinyDev-Scout        source analysis commodity (ARexx port TINYDEV_SCOUT)
  parsers/             Scout's parsers: C, scripts, Makefiles, Markdown,
                       JSON, HTML, XML, ARexx, Assembler, AmigaE, ACE, Pascal,
-                      AmigaGuide
+                      AmigaGuide, Installer
  HelpViewer           the help viewer
  Sprout               creates projects from templates (Shell)
  Templates/           the templates of new projects and files
@@ -148,6 +148,7 @@ History
  - notifications at the end of Build and of Git Fetch, Pull, Push and Clone,
    while another program is active: with Herald, or on a Pixoo display (with
    PixooCtl from PixooLib)
+ - new parser: Installer scripts (highlighting, symbols, problems)
  - new project template: applet for BenchBar
  - new file template: desktop file (entry in a start menu)
  - mdtoguide: makes an AmigaGuide file of Markdown files; the template for
@@ -211,7 +212,7 @@ Funktionen
  - Datei- und Projekt-Vorlagen
  - Syntax-Highlighting und einfache Code-Analyse für verschiedene Sprachen
    Aktuell: ACE BASIC, AmigaDOS, AmigaE, AmigaGuide, ARexx, Assembler, C,
-   Free Pascal, HTML, JSON, Makefile, Markdown, XML
+   Free Pascal, HTML, Installer, JSON, Makefile, Markdown, XML
  - Zwei Bitmap-Schriften mit fester Zeichenbreite für den Bildschirm:
    Holstein (Größen 16 und 17, abgeleitet von DejaVu Sans Mono) und
    Tamzen (15 und 16)
@@ -273,7 +274,7 @@ Inhalt
                       TINYDEV_SCOUT)
  parsers/             Scouts Parser: C, Skripte, Makefiles, Markdown,
                       JSON, HTML, XML, ARexx, Assembler, AmigaE, ACE, Pascal,
-                      AmigaGuide
+                      AmigaGuide, Installer
  HelpViewer           der Hilfe-Betrachter
  Sprout               erstellt Projekte aus Vorlagen (Shell)
  Templates/           die Vorlagen für neue Projekte und Dateien
@@ -331,6 +332,7 @@ Versionsgeschichte
  - Benachrichtigungen am Ende von Erstellen und von Git Fetch, Pull, Push
    und Clone, solange ein anderes Programm aktiv ist: über Herald oder auf
    einem Pixoo-Display (mit PixooCtl aus PixooLib)
+ - neuer Parser: Installer-Skripte (Hervorhebung, Symbole, Probleme)
  - neue Projektvorlage: Applet für BenchBar
  - neue Dateivorlage: Desktop-Datei (Eintrag in einem Startmenü)
  - mdtoguide: macht aus Markdown-Dateien eine AmigaGuide-Datei; die Vorlage

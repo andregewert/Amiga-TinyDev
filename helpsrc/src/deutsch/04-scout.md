@@ -23,6 +23,7 @@ Ihren aktuellen Zustand zeigt das Ampelsymbol in der
 - ACE BASIC
 - ARexx
 - AmigaDOS-Skripte
+- Installer-Skripte
 - Makefiles
 - HTML und XML
 - Markdown
