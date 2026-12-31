@@ -16,13 +16,98 @@
 <hr>
 
 <h1 id="analysis-functions">Analysis Functions</h1>
-<p><code>TinyDev-Scout</code> is a commodity that analyses source code for editors. It
-runs language parsers, small standalone programs (one per language, in
-<code>Parsers/</code>), keeps their results and answers questions through its ARexx
-port <code>TINYDEV_SCOUT</code>, in JSON: symbols, diagnostics, &quot;go to definition&quot;,
-completion and highlighting. Its ideas come from the Language Server
-Protocol, but it is not LSP.</p>
-<p>Tool types of its icon (or Shell arguments of the same names):</p>
+<p>Besides syntax highlighting, the source analysis offers further functions:
+it recognises the definitions of symbols, finds (simple) errors in the
+source text, completes names in the editor and jumps to definitions or
+included files.</p>
+<p>The analysis is done by Scout, a commodity. TinyDev starts it automatically
+when it is needed, so there is no need to copy it into the drawer
+<code>WBStartup</code> (starting it with the Workbench would rarely be useful).</p>
+<p>The analysis can be switched off in <em>Settings / Advanced</em>. The traffic light
+at the right of the status line shows its current state: green (ready),
+yellow (working), red (Scout could not be started) or off.</p>
+<h2 id="supported-languages">Supported languages</h2>
+<ul>
+<li>C</li>
+<li>Assembler (68k, Motorola syntax)</li>
+<li>AmigaE</li>
+<li>Free Pascal</li>
+<li>ACE BASIC</li>
+<li>ARexx</li>
+<li>AmigaDOS scripts</li>
+<li>Installer scripts</li>
+<li>Makefiles</li>
+<li>HTML and XML</li>
+<li>Markdown</li>
+<li>AmigaGuide</li>
+<li>JSON</li>
+</ul>
+<p>Further languages can be added with parsers of your own.</p>
+<h2 id="syntax-highlighting">Syntax highlighting</h2>
+<p>Comments, strings and keywords are coloured at once while you type. The names
+of types, functions, macros and variables follow after a short pause in
+typing, as Scout has to analyse the source text for them first. The colours
+are set in <em>Settings / Colours</em>.</p>
+<h2 id="symbol-list">Symbol list</h2>
+<p>The window <em>View / Symbol List</em> shows the definitions found in the current
+file or in the whole project, for example functions, structures and macros,
+or the headings of Markdown and HTML files. The list can be filtered by name
+and kind. <em>Go to</em> jumps to the place in the source text.</p>
+<h2 id="problem-list">Problem list</h2>
+<p>The window <em>View / Problem List</em> lists the places where a parser suspects an
+error. In the editor they are also marked in the left margin.</p>
+<p>The parsers do not replace a compiler: they check the source text only
+superficially and are far from finding every error. In rare cases they also
+report a problem where there is none.</p>
+<h2 id="navigation">Navigation</h2>
+<ul>
+<li><em>Go to Definition</em> (Amiga+T) jumps to the definition of the name at the
+cursor. If there are several definitions, each further call goes to the
+next one.</li>
+<li><em>Open Included File</em> (Amiga+H) opens the file that is included or linked
+in the current line.</li>
+<li><em>Go Back</em> (Amiga+U) returns to the previous place, also in another file.</li>
+</ul>
+<p>For definitions in the system&#x27;s include files to be found, their drawers have
+to be entered in the <a href="03-projects.html">project settings</a>.</p>
+<h2 id="completion">Completion</h2>
+<p><em>Complete</em> (Amiga+L) opens a list of matching names at the cursor. It contains
+local variables, symbols of the file and the project, keywords and other
+words of the current document.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cursor up, Cursor down</td>
+<td>Select an entry</td>
+</tr>
+<tr>
+<td>Return, Tab</td>
+<td>Insert the entry</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Close the list</td>
+</tr>
+<tr>
+<td>Typing on, Backspace</td>
+<td>Narrow or widen the selection</td>
+</tr>
+</tbody>
+</table>
+<p>Below the list, the full declaration of the selected entry is shown. There is
+no selection by context, for example only the fields of a structure after
+<code>-&gt;</code>.</p>
+<h2 id="scouts-window-and-tool-types">Scout&#x27;s window and tool types</h2>
+<p>Ctrl+Alt+S, the program <em>Exchange</em> or starting Scout again opens its window.
+It shows the current state, the sessions and the parsers found.</p>
+<p>The following settings can be given as tool types of the icon of
+<code>TinyDev-Scout</code>, or as Shell arguments of the same names:</p>
 <table>
 <thead>
 <tr>
@@ -35,50 +120,42 @@ Protocol, but it is not LSP.</p>
 <tr>
 <td><code>TEMPDIR</code></td>
 <td><code>T:</code></td>
-<td>drawer for temporary files</td>
+<td>Drawer for temporary files</td>
 </tr>
 <tr>
 <td><code>PARSERS</code></td>
 <td><code>PROGDIR:Parsers</code></td>
-<td>drawer of the parsers</td>
+<td>Drawer of the parsers</td>
 </tr>
 <tr>
 <td><code>TIMEOUT</code></td>
 <td><code>10</code></td>
-<td>seconds a parser may take per file</td>
+<td>Seconds a parser may take per file</td>
 </tr>
 <tr>
 <td><code>MINFREE</code></td>
 <td><code>1024</code></td>
-<td>free memory (KB) below which idle sessions are closed, 0: never</td>
+<td>Free memory in KB below which unused sessions are closed (0: never)</td>
 </tr>
 <tr>
 <td><code>CX_POPKEY</code></td>
 <td><code>ctrl alt s</code></td>
-<td>hotkey that shows Scout&#x27;s window</td>
+<td>Hotkey that opens the window</td>
 </tr>
 <tr>
 <td><code>CX_POPUP</code></td>
 <td><code>NO</code></td>
-<td><code>YES</code> shows the window at the start</td>
+<td><code>YES</code> opens the window at the start</td>
 </tr>
 <tr>
 <td><code>CX_PRIORITY</code></td>
 <td><code>0</code></td>
-<td>commodity priority</td>
+<td>Priority of the commodity</td>
 </tr>
 </tbody>
 </table>
-<p><code>scripts/tdscout_query.rexx</code> sends a command and shows the result, e.g.
-<code>rx scripts/tdscout_query.rexx STATUS</code>; <code>rx scripts/test_scout.rexx</code> tests
-the commands with the sample sources of <code>tests/data/c_parser/</code> (it starts
-<code>bin/TinyDev-Scout</code> if needed).</p>
-<p>TinyDev starts Scout (from its own drawer) at its own start, opens a
-session for the project and has the open documents analysed (status
-line, symbol list, problems). Scout notices files of the project that
-change on disk. A lamp at the right of the status line shows whether it
-is still working (yellow), done (green) or could not be started (red). Its window (Exchange&#x27;s Show, or its hotkey) shows what
-it does, its sessions and parsers.</p>
+<p>Other programs can use Scout, too: its ARexx port <code>TINYDEV_SCOUT</code> answers in
+JSON.</p>
 
 
 <br>
