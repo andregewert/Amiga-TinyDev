@@ -1346,6 +1346,13 @@ void bookmarks_refresh(EditorApp *app, Document *doc);
  */
 void bookmarks_poll(EditorApp *app);
 /**
+ * @brief Notice a bookmark the user has toggled in the editor with Amiga+M
+ *        and save the project's bookmarks then. Called for every IntuiTick;
+ *        looks at the active document about twice a second.
+ * @param app The application state.
+ */
+void bookmarks_tick(EditorApp *app);
+/**
  * @brief A directory was opened in the folder tree, or the project was
  *        closed: save the bookmarks of the previous project and read those
  *        of the new one (if any).

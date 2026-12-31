@@ -35,12 +35,12 @@ Programm verändert, lädt TinyDev sie neu. Enthält das Dokument ungespeicherte
 |Amiga+A|Alles auswählen|
 |Amiga+P|Zeilen kommentieren oder Kommentar entfernen|
 |Amiga+F, Amiga+G|Suchen, Weitersuchen|
-|Amiga+M|Gehe zu Zeile|
+|Amiga+.|Gehe zu Zeile|
 |Amiga+T|Gehe zu Definition|
 |Amiga+H|Eingebundene Datei öffnen|
 |Amiga+U|Zurückspringen|
 |Amiga+L|Vervollständigen|
-|Amiga+B|Lesezeichen setzen oder entfernen|
+|Amiga+B, Amiga+M|Lesezeichen setzen oder entfernen|
 |Amiga+J, Amiga+K|Nächstes, vorheriges Lesezeichen|
 |Amiga+E, Amiga+R, Amiga+D|Projekt erstellen, ausführen, debuggen|
 

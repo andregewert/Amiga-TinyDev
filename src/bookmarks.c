@@ -22,6 +22,9 @@
  * editor; ActivateLayoutGadget() gives it back (with the editor object,
  * not its ID), otherwise its cursor is not shown.
  *
+ * Amiga+M toggles a bookmark too, but is handled by the editor itself and
+ * tells nobody: bookmarks_tick() finds the change.
+ *
  * Next/Previous bookmark are done here and not with GOTOBOOKMARK, which
  * scrolls to the bookmark but leaves the cursor where it was: the cursor
  * is set to the line instead.
@@ -244,6 +247,22 @@ void bookmarks_poll(EditorApp *app)
     SetGadgetAttrs((struct Gadget *)doc->editor, app->window, NULL,
                    GA_TEXTEDITOR_CursorY, (ULONG)line, GA_TEXTEDITOR_CursorX, 0, TAG_END);
     bookmarks_command(app, MID_BM_TOGGLE);
+}
+
+/** IntuiTicks (ten per second) between two looks at the editor's bookmarks. */
+#define BOOKMARK_TICKS 5
+
+void bookmarks_tick(EditorApp *app)
+{
+    static int ticks = 0;
+    Document *doc = app->active;
+    long before;
+    if (++ticks < BOOKMARK_TICKS) return;
+    ticks = 0;
+    if (doc == NULL || doc->bm_apply) return;   /* not yet set by apply_project() */
+    before = doc->bm_count;
+    /* moved lines are saved with the document */
+    if (read_bookmarks(doc) && doc->bm_count != before) bookmarks_save(app);
 }
 
 /* ---- the project's bookmarks file ------------------------------------ */

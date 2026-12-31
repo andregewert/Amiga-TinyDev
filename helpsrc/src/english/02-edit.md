@@ -31,12 +31,12 @@ again. If the document has unsaved changes, TinyDev asks first.
 |Amiga+A|Select all|
 |Amiga+P|Comment or uncomment lines|
 |Amiga+F, Amiga+G|Find, find next|
-|Amiga+M|Go to line|
+|Amiga+.|Go to line|
 |Amiga+T|Go to definition|
 |Amiga+H|Open included file|
 |Amiga+U|Go back|
 |Amiga+L|Complete|
-|Amiga+B|Set or remove a bookmark|
+|Amiga+B, Amiga+M|Set or remove a bookmark|
 |Amiga+J, Amiga+K|Next, previous bookmark|
 |Amiga+E, Amiga+R, Amiga+D|Build, run, debug the project|
 

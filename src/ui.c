@@ -249,7 +249,12 @@ static void close_editor_colors(EditorApp *app)
 
 /** The menu; the texts are filled in from menu_texts[] (catalog). The
  *  File Type menu has a slot per language (NM_IGNORE until Scout names
- *  them, ui_update_file_types()). */
+ *  them, ui_update_file_types()).
+ *
+ *  All letters but M are taken as shortcuts. texteditor.gadget (47.51,
+ *  looked up in its machine code) handles the right Amiga key with C, V, X,
+ *  Y, Z and M itself, before the menu sees it: M toggles a bookmark, so no
+ *  menu item may use it. Digits and punctuation reach the menu. */
 static struct NewMenu menus[] = {
     {NM_TITLE, NULL, NULL, 0, 0, NULL},
     {NM_ITEM, NULL, "N", 0, 0, UD(MID_NEW)},
@@ -293,7 +298,7 @@ static struct NewMenu menus[] = {
     {NM_ITEM, NM_BARLABEL, NULL, 0, 0, NULL},
     {NM_ITEM, NULL, "F", 0, 0, UD(MID_FIND)},
     {NM_ITEM, NULL, "G", 0, 0, UD(MID_FIND_NEXT)},
-    {NM_ITEM, NULL, "M", 0, 0, UD(MID_GOTO_LINE)},
+    {NM_ITEM, NULL, ".", 0, 0, UD(MID_GOTO_LINE)},
     {NM_ITEM, NM_BARLABEL, NULL, 0, 0, NULL},
     {NM_ITEM, NULL, "T", 0, 0, UD(MID_DEFINITION)},
     {NM_ITEM, NULL, "H", 0, 0, UD(MID_REFERENCE)},
@@ -1821,7 +1826,11 @@ int ui_run(EditorApp *app)
                 menu_action(app, MID_TREE_FROM_TEMPLATE + ((result & WMHI_GADGETMASK) - GID_TREE_FROM_TEMPLATE));
             else if (kind == WMHI_GADGETUP && (result & WMHI_GADGETMASK) == GID_VSCROLL) document_scroll_finish(app, 0);
             else if (kind == WMHI_GADGETUP && (result & WMHI_GADGETMASK) == GID_HSCROLL) document_scroll_finish(app, 1);
-            else if (kind == WMHI_INTUITICK) { document_scroll_tick(app); document_change_tick(app); }
+            else if (kind == WMHI_INTUITICK) {
+                document_scroll_tick(app);
+                document_change_tick(app);
+                bookmarks_tick(app);
+            }
             else if (kind == WMHI_ACTIVE) {
                 /* back from another program or window: files may have changed */
                 file_check_disk(app);

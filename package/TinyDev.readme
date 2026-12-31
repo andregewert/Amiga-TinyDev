@@ -156,6 +156,8 @@ History
    help pages can build both HTML pages and a guide
  - E-VO 3.10: its new variables are known, and the E template has a memory
    check and line numbers for exceptions
+ - Edit/Go to Line has the shortcut Amiga+. now, as the editor uses Amiga+M
+   for bookmarks
  - the help is more complete, and fully available in English
  - the source code is no longer in the archive, but on GitHub
  - Masonicons: a set of icons by Martin "Mason" Merz, preset in the installer;
@@ -342,6 +344,8 @@ Versionsgeschichte
    für Hilfeseiten erstellt HTML-Seiten und auf Wunsch einen Guide
  - E-VO 3.10: Die neuen Variablen sind bekannt, und die E-Vorlage bietet
    eine Speicherprüfung und Zeilennummern bei Ausnahmen
+ - Bearbeiten/Gehe zu Zeile hat jetzt das Kürzel Amiga+., da der Editor
+   Amiga+M für Lesezeichen benutzt
  - die Hilfe ist vollständiger und komplett auf Englisch verfügbar
  - der Quellcode liegt nicht mehr im Archiv, sondern auf GitHub
  - Masonicons: ein Icon-Satz von Martin "Mason" Merz, im Installer

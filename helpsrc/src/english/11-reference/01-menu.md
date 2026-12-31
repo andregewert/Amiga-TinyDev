@@ -49,7 +49,7 @@ The submenu *Folder Tree* refers to the entry selected in the folder tree:
 |Comment Lines|Amiga+P|Comments lines or removes the comment|
 |Find...|Amiga+F|Opens the window for finding and replacing|
 |Find Next|Amiga+G|Jumps to the next match|
-|Go to Line...|Amiga+M|Jumps to a line, e.g. `12`, or `12:5` with a column|
+|Go to Line...|Amiga+.|Jumps to a line, e.g. `12`, or `12:5` with a column|
 |Go to Definition|Amiga+T|Jumps to the definition of the name at the cursor|
 |Open Included File|Amiga+H|Opens the include or link of the line|
 |Go Back|Amiga+U|Returns to the previous place|
@@ -67,7 +67,7 @@ The submenu *Folder Tree* refers to the entry selected in the folder tree:
 
 |Menu item|Shortcut|Function|
 |---|---|---|
-|Set/Remove Bookmark|Amiga+B|Toggles the bookmark of the current line|
+|Set/Remove Bookmark|Amiga+B|Toggles the bookmark of the current line (in the editor also Amiga+M)|
 |Next Bookmark|Amiga+J|Jumps forward|
 |Previous Bookmark|Amiga+K|Jumps backward|
 |Remove All in This File||Deletes all bookmarks of the document|

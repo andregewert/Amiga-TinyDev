@@ -43,9 +43,6 @@
  *
  * Untested assumption: the Shell started by SystemTags() keeps SYS_Output
  * as cli_StandardOutput (Stop relies on it).
- *
- * Amiga+M is not used for Build: texteditor.gadget takes it itself (it
- * sets a bookmark) before the menu sees it.
  */
 #include "editor.h"
 #include "projconf.h"

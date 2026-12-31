@@ -50,7 +50,7 @@ Verzeichnisbaum ausgewählt ist:
 |Zeilen kommentieren|Amiga+P|Kommentiert Zeilen oder entfernt den Kommentar|
 |Suchen...|Amiga+F|Öffnet das Fenster zum Suchen und Ersetzen|
 |Weitersuchen|Amiga+G|Springt zum nächsten Treffer|
-|Gehe zu Zeile...|Amiga+M|Springt zu einer Zeile, z. B. `12` oder `12:5` mit Spalte|
+|Gehe zu Zeile...|Amiga+.|Springt zu einer Zeile, z. B. `12` oder `12:5` mit Spalte|
 |Gehe zu Definition|Amiga+T|Springt zur Definition des Namens am Cursor|
 |Eingebundene Datei öffnen|Amiga+H|Öffnet das Include oder den Link der Zeile|
 |Zurückspringen|Amiga+U|Kehrt zur vorherigen Stelle zurück|
@@ -68,7 +68,7 @@ Verzeichnisbaum ausgewählt ist:
 
 |Menüpunkt|Kürzel|Funktion|
 |---|---|---|
-|Lesezeichen setzen/entfernen|Amiga+B|Schaltet das Lesezeichen der aktuellen Zeile um|
+|Lesezeichen setzen/entfernen|Amiga+B|Schaltet das Lesezeichen der aktuellen Zeile um (im Editor auch Amiga+M)|
 |Nächstes Lesezeichen|Amiga+J|Springt vorwärts|
 |Vorheriges Lesezeichen|Amiga+K|Springt rückwärts|
 |Alle in dieser Datei entfernen||Löscht alle Lesezeichen des Dokumentes|
